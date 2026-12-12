@@ -4,5 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=/mnt/user-data/outputs/bda-sync
 mkdir -p "$OUT"
-git bundle create "$OUT/cloud.bundle" --all >/dev/null 2>&1
-echo "$OUT/cloud.bundle $(git rev-parse --short HEAD)"
+SHA="$(git rev-parse --short HEAD)"
+git bundle create "$OUT/cloud-$SHA.bundle" --all >/dev/null 2>&1
+echo "$OUT/cloud-$SHA.bundle"
