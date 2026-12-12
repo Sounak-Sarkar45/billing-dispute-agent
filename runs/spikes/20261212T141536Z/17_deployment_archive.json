@@ -1,0 +1,49 @@
+{
+  "step": "17_deployment_archive",
+  "request": null,
+  "response": {
+    "id": "depl_016MmVrtvWUcWo4TTVMMakgW",
+    "agent": {
+      "id": "agent_018hzDi82zJrq2S4tnYhes3g",
+      "type": "agent",
+      "version": 1
+    },
+    "archived_at": "2026-12-12T14:16:20.714241Z",
+    "async_tools": {
+      "type": "disabled"
+    },
+    "created_at": "2026-12-12T14:16:20.354446Z",
+    "environment_id": "env_01FoFHqSxHJsrLZfCcrrebM2",
+    "initial_events": [
+      {
+        "content": [
+          {
+            "text": "Run the nightly repeated-error scan.",
+            "type": "text"
+          }
+        ],
+        "type": "user.message"
+      }
+    ],
+    "metadata": {},
+    "name": "bda-probe-nightly-20261212T141536Z",
+    "resources": [],
+    "schedule": {
+      "expression": "30 1 * * *",
+      "timezone": "Asia/Kolkata",
+      "type": "cron",
+      "upcoming_runs_at": []
+    },
+    "status": "active",
+    "type": "deployment",
+    "updated_at": "2026-12-12T14:16:20.714241Z",
+    "vault_ids": [],
+    "budget": {
+      "max_list_cost": {
+        "amount": "10",
+        "currency": "USD"
+      },
+      "type": "limit"
+    }
+  }
+}

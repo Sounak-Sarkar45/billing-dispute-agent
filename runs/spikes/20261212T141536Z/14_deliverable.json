@@ -1,0 +1,14 @@
+{
+  "step": "14_deliverable",
+  "request": null,
+  "response": {
+    "proration.json": {
+      "unused_credit": 15.0,
+      "new_charge": 40.0,
+      "net_amount": 25.0,
+      "requires_approval": false,
+      "currency": "USD",
+      "formula": "Daily proration: amount * remaining_days / days_in_period (30-day period, 15 days remaining), rounded to 2dp ROUND_HALF_UP; net = new_charge - unused_credit; requires_approval if unused_credit > 50.00"
+    }
+  }
+}

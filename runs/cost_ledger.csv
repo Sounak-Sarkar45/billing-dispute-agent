@@ -1,0 +1,2 @@
+utc_time,run_id,purpose,session_id,model,input_tokens,output_tokens,cache_read_tokens,active_seconds,list_cost_cents
+2026-12-12T14:16:21+00:00,20261212T141536Z,phase1-probe,sesn_01GMgPmXYE7Zi6Pg6fJBBj65,claude-haiku-5-5,50,6065,157165,39.081,1

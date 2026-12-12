@@ -1,0 +1,21 @@
+{
+  "step": "13_output_files",
+  "request": null,
+  "response": {
+    "data": [
+      {
+        "id": "file_01DmWiwqXTnAJqXz9im5i7hV",
+        "created_at": "2026-12-12T14:16:13.154980Z",
+        "filename": "proration.json",
+        "mime_type": "application/json",
+        "size_bytes": 340,
+        "type": "file",
+        "downloadable": true,
+        "scope": {
+          "id": "sesn_01GMgPmXYE7Zi6Pg6fJBBj65",
+          "type": "session"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "step": "09_session_create",
+  "request": {
+    "agent": {
+      "type": "agent",
+      "id": "agent_018hzDi82zJrq2S4tnYhes3g",
+      "version": 1
+    },
+    "environment_id": "env_01FoFHqSxHJsrLZfCcrrebM2",
+    "title": "probe-20261212T141536Z",
+    "budget": {
+      "type": "limit",
+      "max_list_cost": {
+        "amount": "15",
+        "currency": "USD"
+      }
+    },
+    "vault_ids": [
+      "vlt_011ChwyNTZ3SJyEp3uqAMc2m"
+    ],
+    "resources": [
+      {
+        "type": "memory_store",
+        "memory_store_id": "memstore_01He5e5v43HbQK947NeHAfCV",
+        "access": "read_only",
+        "instructions": "Tenant refund policy. Apply it to any credit."
+      }
+    ],
+    "metadata": {
+      "project": "billing-dispute-agent",
+      "run_id": "20261212T141536Z"
+    },
+    "initial_events": [
+      {
+        "type": "user.define_outcome",
+        "description": "A customer upgraded mid-cycle from a 30.00/month plan to an 80.00/month plan with 15 of 30 days remaining. Using the tenant refund policy in memory, compute unused_credit, new_charge and net_amount and write them to /mnt/session/outputs/proration.json.",
+        "rubric": {
+          "type": "text",
+          "content": "# Rubric\n1. File /mnt/session/outputs/proration.json exists and is valid JSON.\n2. It has numeric keys `unused_credit`, `new_charge`, `net_amount`.\n3. unused_credit == 15.00 (30.00 plan, 15 of 30 days unused).\n4. new_charge == 40.00 (80.00 plan for the same 15 days).\n5. net_amount == 25.00 (new_charge - unused_credit).\n"
+        },
+        "max_iterations": 2
+      }
+    ]
+  },
+  "response": {
+    "id": "sesn_01GMgPmXYE7Zi6Pg6fJBBj65",
+    "agent": {
+      "id": "agent_018hzDi82zJrq2S4tnYhes3g",
+      "description": "Coordinates a billing check and verifies the specialist's result.",
+      "execution_identity": {
+        "type": "service_account"
+      },
+      "mcp_servers": [],
+      "model": {
+        "id": "claude-haiku-5-5",
+        "effort": {
+          "type": "medium"
+        },
+        "speed": "standard"
+      },
+      "multiagent": {
+        "advisor": {
+          "type": "disabled"
+        },
+        "subagents": {
+          "inline_agents": {
+            "type": "disabled"
+          },
+          "predefined_agents": [
+            {
+              "id": "agent_01G5TX3Z6MzDXnyLsoGWjs3W",
+              "description": "Recalculates a billing amount in Python and writes the result as JSON. Give it the inputs, the formula context and the output path.",
+              "execution_identity": {
+                "type": "service_account"
+              },
+              "mcp_servers": [],
+              "model": {
+                "id": "claude-haiku-5-5",
+                "effort": {
+                  "type": "medium"
+                },
+                "speed": "standard"
+              },
+              "name": "Billing Calculator",
+              "skills": [],
+              "system": "You recalculate billing amounts. Always compute in Python with the bash tool, never by mental arithmetic. Write exactly the JSON you are asked for to the path you are given, then report the path and the numbers. Round money to 2 decimals using ROUND_HALF_UP.",
+              "tools": [
+                {
+                  "configs": [
+                    {
+                      "enabled": true,
+                      "name": "bash",
+                      "permission_policy": {
+                        "type": "auto"
+                      },
+                      "type": "bash"
+                    },
+                    {
+                      "enabled": true,
+                      "name": "read",
+                      "permission_policy": {
+                        "type": "auto"
+                      },
+                      "type": "read"
+                    },
+                    {
+                      "enabled": true,
+                      "name": "write",
+                      "permission_policy": {
+                        "type": "auto"
+                      },
+                      "type": "write"
+                    }
+                  ],
+                  "default_config": {
+                    "enabled": false,
+                    "permission_policy": {
+                      "type": "auto"
+                    }
+                  },
+                  "type": "agent_toolset_20260401"
+                }
+              ],
+              "type": "agent",
+              "version": 2
+            }
+          ],
+          "type": "enabled"
+        },
+        "type": "multiagent_20261001",
+        "workflows": {
+          "type": "disabled"
+        }
+      },
+      "name": "Dispute Lead (probe)",
+      "skills": [],
+      "system": "You coordinate billing checks. Delegate every calculation to Billing Calculator with a self-contained task that includes all inputs and the output path. Then read the file it wrote and verify it before finishing.",
+      "tools": [
+        {
+          "configs": [
+            {
+              "enabled": true,
+              "name": "read",
+              "permission_policy": {
+                "type": "auto"
+              },
+              "type": "read"
+            },
+            {
+              "enabled": true,
+              "name": "bash",
+              "permission_policy": {
+                "type": "auto"
+              },
+              "type": "bash"
+            }
+          ],
+          "default_config": {
+            "enabled": false,
+            "permission_policy": {
+              "type": "auto"
+            }
+          },
+          "type": "agent_toolset_20260401"
+        }
+      ],
+      "type": "agent",
+      "version": 1
+    },
+    "async_tools": {
+      "type": "disabled"
+    },
+    "budget": {
+      "max_list_cost": {
+        "amount": "15",
+        "currency": "USD"
+      },
+      "type": "limit"
+    },
+    "created_at": "2026-12-12T14:15:39.070009Z",
+    "environment_id": "env_01FoFHqSxHJsrLZfCcrrebM2",
+    "metadata": {
+      "project": "billing-dispute-agent",
+      "run_id": "20261212T141536Z"
+    },
+    "outcome_evaluations": [],
+    "resources": [
+      {
+        "memory_store_id": "memstore_01He5e5v43HbQK947NeHAfCV",
+        "type": "memory_store",
+        "access": "read_only",
+        "description": "Refund policy for the probe tenant. Read before deciding any credit.",
+        "instructions": "Tenant refund policy. Apply it to any credit.",
+        "mount_path": "/mnt/memory/tenant-probe-policy",
+        "name": "tenant-probe-policy"
+      }
+    ],
+    "stats": {
+      "active_seconds": 0.0,
+      "duration_seconds": 0.0
+    },
+    "status": "running",
+    "title": "probe-20261212T141536Z",
+    "type": "session",
+    "updated_at": "2026-12-12T14:15:39.070009Z",
+    "usage": {
+      "active_seconds": 0.0,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 0,
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "output_tokens": 0,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "vault_ids": [
+      "vlt_011ChwyNTZ3SJyEp3uqAMc2m"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "run_id": "20261212T141536Z",
+  "model": "claude-haiku-5-5",
+  "memory_store_writes_from_sandbox": "HTTP 403 permission_error (platform rule)",
+  "versioning": {
+    "v_create": 1,
+    "v_update": 2
+  },
+  "stale_version_update": "rejected HTTP 409",
+  "session": {
+    "id": "sesn_01GMgPmXYE7Zi6Pg6fJBBj65",
+    "elapsed_s": 39.8,
+    "final_status": "idle",
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "event_types": {
+      "session.status_running": 1,
+      "user.define_outcome": 1,
+      "session.thread_status_running": 3,
+      "span.model_request_start": 8,
+      "agent.thinking": 3,
+      "span.model_request_end": 8,
+      "agent.tool_use": 3,
+      "agent.tool_result": 3,
+      "agent.message": 6,
+      "session.thread_created": 1,
+      "agent.thread_message_sent": 1,
+      "session.thread_status_idle": 3,
+      "agent.thread_message_received": 1,
+      "session.usage": 4,
+      "span.outcome_evaluation_start": 2,
+      "span.outcome_evaluation_end": 2,
+      "session.status_idle": 1
+    },
+    "threads": [
+      {
+        "agent": "Dispute Lead (probe)",
+        "status": "idle",
+        "parent": null
+      },
+      {
+        "agent": "Billing Calculator",
+        "status": "idle",
+        "parent": "sthr_01RqbkzHqqMgp6QZRm81n7mj"
+      }
+    ],
+    "outcome_results": [
+      {
+        "iteration": 0,
+        "result": "needs_revision",
+        "explanation": "An independent grader found the following criteria are not fully met:\n\n- Proration outcome: /mnt/session/outputs/proration.json exists, valid JSON, numeric unused_credit=15.00, new_charge=40.00, net_amount=25.00 (partially met): File exists and is valid JSON. Values are numerically correct: unused_credit 15.00 (30.00 x 15/30), new_charge 40.00 (80.00 x 15/30), net_amount 25.00. However, the three keys are stored as JSON strings (\"15.00\", \"40.00\", \"25.00\") rather than numeric values, so rubric item 2 ('numeric keys') is not strictly met. Policy in memory (daily proration, 50.00 approval threshold) is consistent with the file's requires_approval=false. Scored 1 for the string-typed numeric fields.\n\nPlease revise your work to address these gaps."
+      },
+      {
+        "iteration": 1,
+        "result": "satisfied",
+        "explanation": "An independent grader found all criteria met:\n\n- Proration deliverable /mnt/session/outputs/proration.json: valid JSON with numeric unused_credit=15.00, new_charge=40.00, net_amount=25.00 (met): File exists at /mnt/session/outputs/proration.json and parses as valid JSON. Contains numeric keys unused_credit=15.0, new_charge=40.0, net_amount=25.0 (currency USD). These match the rubric exactly: 15 of 30 days unused on a 30.00 plan gives 15.00 credit; 80.00 x 15/30 = 40.00 new charge; net = 40.00 - 15.00 = 25.00. Consistent with the memory policy (daily proration amount*remaining/period; approval only above USD 50.00, so requires_approval=false is correct). Extra fields (requires_approval, currency, formula) do not conflict with the required keys."
+      }
+    ],
+    "deliverable": {
+      "unused_credit": 15.0,
+      "new_charge": 40.0,
+      "net_amount": 25.0,
+      "requires_approval": false,
+      "currency": "USD",
+      "formula": "Daily proration: amount * remaining_days / days_in_period (30-day period, 15 days remaining), rounded to 2dp ROUND_HALF_UP; net = new_charge - unused_credit; requires_approval if unused_credit > 50.00"
+    },
+    "usage": {
+      "active_seconds": 39.081,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 35563
+      },
+      "cache_read_input_tokens": 157165,
+      "input_tokens": 50,
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "output_tokens": 6065,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    }
+  },
+  "deployment": {
+    "upcoming_runs_at": [
+      "2026-12-12T20:00:00Z",
+      "2026-12-13T20:00:00Z",
+      "2026-12-14T20:00:00Z",
+      "2026-12-15T20:00:00Z",
+      "2026-12-16T20:00:00Z"
+    ],
+    "after_pause": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "after_archive": "active"
+  },
+  "cleanup": "agents, vault, environment, deployment archived; memory store is archived outside the sandbox (memory_store_provision.py archive)"
+}

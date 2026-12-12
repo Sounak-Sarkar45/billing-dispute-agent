@@ -1,0 +1,103 @@
+{
+  "step": "02_specialist_create",
+  "request": {
+    "name": "Billing Calculator",
+    "description": "Recalculates a billing amount in Python and writes the result as JSON. Give it the inputs, the formula context and the output path.",
+    "model": "claude-haiku-5-5",
+    "system": "You recalculate billing amounts. Always compute in Python with the bash tool, never by mental arithmetic. Write exactly the JSON you are asked for to the path you are given, then report the path and the numbers.",
+    "tools": [
+      {
+        "type": "agent_toolset_20260401",
+        "default_config": {
+          "enabled": false,
+          "permission_policy": {
+            "type": "auto"
+          }
+        },
+        "configs": [
+          {
+            "name": "bash",
+            "enabled": true
+          },
+          {
+            "name": "read",
+            "enabled": true
+          },
+          {
+            "name": "write",
+            "enabled": true
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "project": "billing-dispute-agent",
+      "phase": "1-probe",
+      "run_id": "20261212T141536Z"
+    }
+  },
+  "response": {
+    "id": "agent_01G5TX3Z6MzDXnyLsoGWjs3W",
+    "created_at": "2026-12-12T14:15:36.931967Z",
+    "description": "Recalculates a billing amount in Python and writes the result as JSON. Give it the inputs, the formula context and the output path.",
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "mcp_servers": [],
+    "metadata": {
+      "phase": "1-probe",
+      "project": "billing-dispute-agent",
+      "run_id": "20261212T141536Z"
+    },
+    "model": {
+      "id": "claude-haiku-5-5",
+      "effort": {
+        "type": "medium"
+      },
+      "speed": "standard"
+    },
+    "name": "Billing Calculator",
+    "skills": [],
+    "system": "You recalculate billing amounts. Always compute in Python with the bash tool, never by mental arithmetic. Write exactly the JSON you are asked for to the path you are given, then report the path and the numbers.",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": true,
+            "name": "bash",
+            "permission_policy": {
+              "type": "auto"
+            },
+            "type": "bash"
+          },
+          {
+            "enabled": true,
+            "name": "read",
+            "permission_policy": {
+              "type": "auto"
+            },
+            "type": "read"
+          },
+          {
+            "enabled": true,
+            "name": "write",
+            "permission_policy": {
+              "type": "auto"
+            },
+            "type": "write"
+          }
+        ],
+        "default_config": {
+          "enabled": false,
+          "permission_policy": {
+            "type": "auto"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-12T14:15:36.931967Z",
+    "version": 1
+  }
+}

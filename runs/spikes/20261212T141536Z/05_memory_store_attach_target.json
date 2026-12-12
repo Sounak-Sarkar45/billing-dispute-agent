@@ -1,0 +1,13 @@
+{
+  "step": "05_memory_store_attach_target",
+  "request": null,
+  "response": {
+    "id": "memstore_01He5e5v43HbQK947NeHAfCV",
+    "created_at": "2026-12-12T14:15:03.460126Z",
+    "description": "Refund policy for the probe tenant. Read before deciding any credit.",
+    "metadata": {},
+    "name": "tenant-probe-policy",
+    "type": "memory_store",
+    "updated_at": "2026-12-12T14:15:03.460126Z"
+  }
+}
