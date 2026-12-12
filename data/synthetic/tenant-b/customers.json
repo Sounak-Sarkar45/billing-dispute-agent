@@ -1,0 +1,222 @@
+[
+  {
+    "id": "cus_syn_b_0001",
+    "name": "Lumen Robotics",
+    "email": "billing@lumenrobotics.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {
+      "region": "eu"
+    }
+  },
+  {
+    "id": "cus_syn_b_0002",
+    "name": "Quartz Collective",
+    "email": "billing@quartzcollective.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {
+      "region": "eu"
+    }
+  },
+  {
+    "id": "cus_syn_b_0003",
+    "name": "Cedar Logistics",
+    "email": "billing@cedarlogistics.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {
+      "region": "eu"
+    }
+  },
+  {
+    "id": "cus_syn_b_0004",
+    "name": "Cedar Labs",
+    "email": "billing@cedarlabs.example.com",
+    "address": {
+      "country": "US",
+      "state": "TX"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0005",
+    "name": "Pioneer Works",
+    "email": "billing@pioneerworks.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0006",
+    "name": "Orbit Systems",
+    "email": "billing@orbitsystems.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0007",
+    "name": "Lumen Media",
+    "email": "billing@lumenmedia.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0008",
+    "name": "Juniper Learning",
+    "email": "billing@juniperlearning.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {
+      "region": "eu"
+    }
+  },
+  {
+    "id": "cus_syn_b_0009",
+    "name": "Juniper Foods",
+    "email": "billing@juniperfoods.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "4444"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0010",
+    "name": "Orbit Learning",
+    "email": "billing@orbitlearning.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  }
+]

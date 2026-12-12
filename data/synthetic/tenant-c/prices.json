@@ -1,0 +1,41 @@
+[
+  {
+    "id": "price_syn_c_0001",
+    "lookup_key": "pro",
+    "product": "prod_syn_c_0001",
+    "currency": "usd",
+    "unit_amount": 600000,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "year",
+      "usage_type": "licensed"
+    },
+    "nickname": "Pro annual"
+  },
+  {
+    "id": "price_syn_c_0002",
+    "lookup_key": "enterprise",
+    "product": "prod_syn_c_0002",
+    "currency": "usd",
+    "unit_amount": 1200000,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "year",
+      "usage_type": "licensed"
+    },
+    "nickname": "Enterprise annual"
+  },
+  {
+    "id": "price_syn_c_0003",
+    "lookup_key": "premium_support",
+    "product": "prod_syn_c_0003",
+    "currency": "usd",
+    "unit_amount": 120000,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "year",
+      "usage_type": "licensed"
+    },
+    "nickname": "Premium support (annual)"
+  }
+]

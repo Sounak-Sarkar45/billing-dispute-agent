@@ -1,0 +1,41 @@
+[
+  {
+    "id": "price_syn_a_0001",
+    "lookup_key": "starter",
+    "product": "prod_syn_a_0001",
+    "currency": "usd",
+    "unit_amount": 1200,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "month",
+      "usage_type": "licensed"
+    },
+    "nickname": "Starter seat"
+  },
+  {
+    "id": "price_syn_a_0002",
+    "lookup_key": "team",
+    "product": "prod_syn_a_0002",
+    "currency": "usd",
+    "unit_amount": 2500,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "month",
+      "usage_type": "licensed"
+    },
+    "nickname": "Team seat"
+  },
+  {
+    "id": "price_syn_a_0003",
+    "lookup_key": "business",
+    "product": "prod_syn_a_0003",
+    "currency": "usd",
+    "unit_amount": 4000,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "month",
+      "usage_type": "licensed"
+    },
+    "nickname": "Business seat"
+  }
+]

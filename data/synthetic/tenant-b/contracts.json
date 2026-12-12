@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ctr_syn_b_0001",
+    "customer": "cus_syn_b_0001",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0002",
+    "customer": "cus_syn_b_0002",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0003",
+    "customer": "cus_syn_b_0003",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0004",
+    "customer": "cus_syn_b_0004",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0005",
+    "customer": "cus_syn_b_0005",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0006",
+    "customer": "cus_syn_b_0006",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0007",
+    "customer": "cus_syn_b_0007",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0008",
+    "customer": "cus_syn_b_0008",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0009",
+    "customer": "cus_syn_b_0009",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  },
+  {
+    "id": "ctr_syn_b_0010",
+    "customer": "cus_syn_b_0010",
+    "terms": [
+      "Invoice on the 1st of month M = base fee for M (in advance) + overage for M-1 (in arrears).",
+      "Overage = max(0, calls_in_month - included_calls) x USD 0.0004, rounded half-up to the cent.",
+      "A usage event belongs to the calendar day (UTC) on which it occurred.",
+      "Plan changes take effect immediately; base fee prorated daily and invoiced immediately."
+    ]
+  }
+]

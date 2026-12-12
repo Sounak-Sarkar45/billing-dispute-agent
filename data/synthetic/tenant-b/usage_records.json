@@ -1,0 +1,6518 @@
+[
+  {
+    "id": "mtr_syn_b_0001",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 4725,
+    "ingestion_batch": "batch_20261001_00001",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0002",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 4741,
+    "ingestion_batch": "batch_20261002_00002",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0003",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 2411,
+    "ingestion_batch": "batch_20261003_00003",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0004",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 4112,
+    "ingestion_batch": "batch_20261004_00004",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0005",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 4965,
+    "ingestion_batch": "batch_20261005_00005",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0006",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 6070,
+    "ingestion_batch": "batch_20261006_00006",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0007",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 4078,
+    "ingestion_batch": "batch_20261007_00007",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0008",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 4744,
+    "ingestion_batch": "batch_20261008_00008",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0009",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 6841,
+    "ingestion_batch": "batch_20261009_00009",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0010",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 1966,
+    "ingestion_batch": "batch_20261010_00010",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0011",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 3994,
+    "ingestion_batch": "batch_20261011_00011",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0012",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 7271,
+    "ingestion_batch": "batch_20261012_00012",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0013",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 7484,
+    "ingestion_batch": "batch_20261013_00013",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0014",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 4426,
+    "ingestion_batch": "batch_20261014_00014",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0015",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 6802,
+    "ingestion_batch": "batch_20261015_00015",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0016",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 6771,
+    "ingestion_batch": "batch_20261016_00016",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0017",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 4063,
+    "ingestion_batch": "batch_20261017_00017",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0018",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 2310,
+    "ingestion_batch": "batch_20261018_00018",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0019",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 7529,
+    "ingestion_batch": "batch_20261019_00019",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0020",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 3992,
+    "ingestion_batch": "batch_20261020_00020",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0021",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 3787,
+    "ingestion_batch": "batch_20261021_00021",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0022",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 4593,
+    "ingestion_batch": "batch_20261022_00022",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0023",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 5422,
+    "ingestion_batch": "batch_20261023_00023",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0024",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 2965,
+    "ingestion_batch": "batch_20261024_00024",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0025",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 3392,
+    "ingestion_batch": "batch_20261025_00025",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0026",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 6231,
+    "ingestion_batch": "batch_20261026_00026",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0027",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 7530,
+    "ingestion_batch": "batch_20261027_00027",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0028",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 4126,
+    "ingestion_batch": "batch_20261028_00028",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0029",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 5318,
+    "ingestion_batch": "batch_20261029_00029",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0030",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 4654,
+    "ingestion_batch": "batch_20261030_00030",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0031",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 2687,
+    "ingestion_batch": "batch_20261031_00031",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0032",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 3023,
+    "ingestion_batch": "batch_20261101_00032",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0033",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 4415,
+    "ingestion_batch": "batch_20261102_00033",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0034",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 5878,
+    "ingestion_batch": "batch_20261103_00034",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0035",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 7803,
+    "ingestion_batch": "batch_20261104_00035",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0036",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 8302,
+    "ingestion_batch": "batch_20261105_00036",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0037",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 8217,
+    "ingestion_batch": "batch_20261106_00037",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0038",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 3005,
+    "ingestion_batch": "batch_20261107_00038",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0039",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 2959,
+    "ingestion_batch": "batch_20261108_00039",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0040",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 6871,
+    "ingestion_batch": "batch_20261109_00040",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0041",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 8101,
+    "ingestion_batch": "batch_20261110_00041",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0042",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 5655,
+    "ingestion_batch": "batch_20261111_00042",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0043",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 5495,
+    "ingestion_batch": "batch_20261112_00043",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0044",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 5831,
+    "ingestion_batch": "batch_20261113_00044",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0045",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 9000,
+    "ingestion_batch": "batch_20261114_00045",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0046",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 9000,
+    "ingestion_batch": "batch_20261114_00045",
+    "ingested_at": "2026-11-15T00:47:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0047",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 5110,
+    "ingestion_batch": "batch_20261115_00046",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0048",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 4311,
+    "ingestion_batch": "batch_20261116_00047",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0049",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 8184,
+    "ingestion_batch": "batch_20261117_00048",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0050",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 6132,
+    "ingestion_batch": "batch_20261118_00049",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0051",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 7791,
+    "ingestion_batch": "batch_20261119_00050",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0052",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 8639,
+    "ingestion_batch": "batch_20261120_00051",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0053",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 3923,
+    "ingestion_batch": "batch_20261121_00052",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0054",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 4375,
+    "ingestion_batch": "batch_20261122_00053",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0055",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 6917,
+    "ingestion_batch": "batch_20261123_00054",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0056",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 4171,
+    "ingestion_batch": "batch_20261124_00055",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0057",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 5756,
+    "ingestion_batch": "batch_20261125_00056",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0058",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 8855,
+    "ingestion_batch": "batch_20261126_00057",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0059",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 7419,
+    "ingestion_batch": "batch_20261127_00058",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0060",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 4108,
+    "ingestion_batch": "batch_20261128_00059",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0061",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 2400,
+    "ingestion_batch": "batch_20261129_00060",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0062",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 7354,
+    "ingestion_batch": "batch_20261130_00061",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0063",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 5286,
+    "ingestion_batch": "batch_20261201_00062",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0064",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 4215,
+    "ingestion_batch": "batch_20261202_00063",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0065",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 8615,
+    "ingestion_batch": "batch_20261203_00064",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0066",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 5774,
+    "ingestion_batch": "batch_20261204_00065",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0067",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 3893,
+    "ingestion_batch": "batch_20261205_00066",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0068",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 3217,
+    "ingestion_batch": "batch_20261206_00067",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0069",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 6453,
+    "ingestion_batch": "batch_20261207_00068",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0070",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 7025,
+    "ingestion_batch": "batch_20261208_00069",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0071",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 8440,
+    "ingestion_batch": "batch_20261209_00070",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0072",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 9421,
+    "ingestion_batch": "batch_20261210_00071",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0073",
+    "customer": "cus_syn_b_0001",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 6061,
+    "ingestion_batch": "batch_20261211_00072",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0074",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 4357,
+    "ingestion_batch": "batch_20261001_00073",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0075",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 3238,
+    "ingestion_batch": "batch_20261002_00074",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0076",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 2671,
+    "ingestion_batch": "batch_20261003_00075",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0077",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 3000,
+    "ingestion_batch": "batch_20261004_00076",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0078",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 4233,
+    "ingestion_batch": "batch_20261005_00077",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0079",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 5664,
+    "ingestion_batch": "batch_20261006_00078",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0080",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 5321,
+    "ingestion_batch": "batch_20261007_00079",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0081",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 3483,
+    "ingestion_batch": "batch_20261008_00080",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0082",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 4162,
+    "ingestion_batch": "batch_20261009_00081",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0083",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 1990,
+    "ingestion_batch": "batch_20261010_00082",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0084",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 2307,
+    "ingestion_batch": "batch_20261011_00083",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0085",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 5466,
+    "ingestion_batch": "batch_20261012_00084",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0086",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 5242,
+    "ingestion_batch": "batch_20261013_00085",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0087",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 5734,
+    "ingestion_batch": "batch_20261014_00086",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0088",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 5145,
+    "ingestion_batch": "batch_20261015_00087",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0089",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 5023,
+    "ingestion_batch": "batch_20261016_00088",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0090",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 1672,
+    "ingestion_batch": "batch_20261017_00089",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0091",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 2833,
+    "ingestion_batch": "batch_20261018_00090",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0092",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 5301,
+    "ingestion_batch": "batch_20261019_00091",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0093",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 3112,
+    "ingestion_batch": "batch_20261020_00092",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0094",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 3359,
+    "ingestion_batch": "batch_20261021_00093",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0095",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 3890,
+    "ingestion_batch": "batch_20261022_00094",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0096",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 4618,
+    "ingestion_batch": "batch_20261023_00095",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0097",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 2612,
+    "ingestion_batch": "batch_20261024_00096",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0098",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 2945,
+    "ingestion_batch": "batch_20261025_00097",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0099",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 2947,
+    "ingestion_batch": "batch_20261026_00098",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0100",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 5063,
+    "ingestion_batch": "batch_20261027_00099",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0101",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 3625,
+    "ingestion_batch": "batch_20261028_00100",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0102",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 3658,
+    "ingestion_batch": "batch_20261029_00101",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0103",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 5080,
+    "ingestion_batch": "batch_20261030_00102",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0104",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 2249,
+    "ingestion_batch": "batch_20261031_00103",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0105",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 1947,
+    "ingestion_batch": "batch_20261101_00104",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0106",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 6174,
+    "ingestion_batch": "batch_20261102_00105",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0107",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 6768,
+    "ingestion_batch": "batch_20261103_00106",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0108",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 5408,
+    "ingestion_batch": "batch_20261104_00107",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0109",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 6627,
+    "ingestion_batch": "batch_20261105_00108",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0110",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 3734,
+    "ingestion_batch": "batch_20261106_00109",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0111",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 3876,
+    "ingestion_batch": "batch_20261107_00110",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0112",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 2557,
+    "ingestion_batch": "batch_20261108_00111",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0113",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 7608,
+    "ingestion_batch": "batch_20261109_00112",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0114",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 3555,
+    "ingestion_batch": "batch_20261110_00113",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0115",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 5899,
+    "ingestion_batch": "batch_20261111_00114",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0116",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 6256,
+    "ingestion_batch": "batch_20261112_00115",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0117",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 4607,
+    "ingestion_batch": "batch_20261113_00116",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0118",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 6500,
+    "ingestion_batch": "batch_20261114_00117",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0119",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 6500,
+    "ingestion_batch": "batch_20261114_00117",
+    "ingested_at": "2026-11-15T00:47:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0120",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 3572,
+    "ingestion_batch": "batch_20261115_00118",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0121",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 4824,
+    "ingestion_batch": "batch_20261116_00119",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0122",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 3384,
+    "ingestion_batch": "batch_20261117_00120",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0123",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 4439,
+    "ingestion_batch": "batch_20261118_00121",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0124",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 4396,
+    "ingestion_batch": "batch_20261119_00122",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0125",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 4624,
+    "ingestion_batch": "batch_20261120_00123",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0126",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 2995,
+    "ingestion_batch": "batch_20261121_00124",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0127",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 3591,
+    "ingestion_batch": "batch_20261122_00125",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0128",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 4292,
+    "ingestion_batch": "batch_20261123_00126",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0129",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 5875,
+    "ingestion_batch": "batch_20261124_00127",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0130",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 4404,
+    "ingestion_batch": "batch_20261125_00128",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0131",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 3972,
+    "ingestion_batch": "batch_20261126_00129",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0132",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 6272,
+    "ingestion_batch": "batch_20261127_00130",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0133",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 1889,
+    "ingestion_batch": "batch_20261128_00131",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0134",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 4217,
+    "ingestion_batch": "batch_20261129_00132",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0135",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 5738,
+    "ingestion_batch": "batch_20261130_00133",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0136",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 6764,
+    "ingestion_batch": "batch_20261201_00134",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0137",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 3542,
+    "ingestion_batch": "batch_20261202_00135",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0138",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 4468,
+    "ingestion_batch": "batch_20261203_00136",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0139",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 6390,
+    "ingestion_batch": "batch_20261204_00137",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0140",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 3563,
+    "ingestion_batch": "batch_20261205_00138",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0141",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 3757,
+    "ingestion_batch": "batch_20261206_00139",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0142",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 4522,
+    "ingestion_batch": "batch_20261207_00140",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0143",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 5623,
+    "ingestion_batch": "batch_20261208_00141",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0144",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 5719,
+    "ingestion_batch": "batch_20261209_00142",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0145",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 4333,
+    "ingestion_batch": "batch_20261210_00143",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0146",
+    "customer": "cus_syn_b_0002",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 4519,
+    "ingestion_batch": "batch_20261211_00144",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0147",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 54151,
+    "ingestion_batch": "batch_20261001_00145",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0148",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 81765,
+    "ingestion_batch": "batch_20261002_00146",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0149",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 31158,
+    "ingestion_batch": "batch_20261003_00147",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0150",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 38252,
+    "ingestion_batch": "batch_20261004_00148",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0151",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 88083,
+    "ingestion_batch": "batch_20261005_00149",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0152",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 48665,
+    "ingestion_batch": "batch_20261006_00150",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0153",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 65016,
+    "ingestion_batch": "batch_20261007_00151",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0154",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 94449,
+    "ingestion_batch": "batch_20261008_00152",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0155",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 69545,
+    "ingestion_batch": "batch_20261009_00153",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0156",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 46188,
+    "ingestion_batch": "batch_20261010_00154",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0157",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 28360,
+    "ingestion_batch": "batch_20261011_00155",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0158",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 46335,
+    "ingestion_batch": "batch_20261012_00156",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0159",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 81768,
+    "ingestion_batch": "batch_20261013_00157",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0160",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 82194,
+    "ingestion_batch": "batch_20261014_00158",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0161",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 73796,
+    "ingestion_batch": "batch_20261015_00159",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0162",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 69055,
+    "ingestion_batch": "batch_20261016_00160",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0163",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 27323,
+    "ingestion_batch": "batch_20261017_00161",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0164",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 37804,
+    "ingestion_batch": "batch_20261018_00162",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0165",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 91756,
+    "ingestion_batch": "batch_20261019_00163",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0166",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 55956,
+    "ingestion_batch": "batch_20261020_00164",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0167",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 48812,
+    "ingestion_batch": "batch_20261021_00165",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0168",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 48552,
+    "ingestion_batch": "batch_20261022_00166",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0169",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 77347,
+    "ingestion_batch": "batch_20261023_00167",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0170",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 53394,
+    "ingestion_batch": "batch_20261024_00168",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0171",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 28566,
+    "ingestion_batch": "batch_20261025_00169",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0172",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 50254,
+    "ingestion_batch": "batch_20261026_00170",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0173",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 74495,
+    "ingestion_batch": "batch_20261027_00171",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0174",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 97583,
+    "ingestion_batch": "batch_20261028_00172",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0175",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 87193,
+    "ingestion_batch": "batch_20261029_00173",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0176",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 86430,
+    "ingestion_batch": "batch_20261030_00174",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0177",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 35755,
+    "ingestion_batch": "batch_20261031_00175",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0178",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 45804,
+    "ingestion_batch": "batch_20261101_00176",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0179",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 84968,
+    "ingestion_batch": "batch_20261102_00177",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0180",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 74441,
+    "ingestion_batch": "batch_20261103_00178",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0181",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 68625,
+    "ingestion_batch": "batch_20261104_00179",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0182",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 92276,
+    "ingestion_batch": "batch_20261105_00180",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0183",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 48335,
+    "ingestion_batch": "batch_20261106_00181",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0184",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 23619,
+    "ingestion_batch": "batch_20261107_00182",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0185",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 30527,
+    "ingestion_batch": "batch_20261108_00183",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0186",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 80147,
+    "ingestion_batch": "batch_20261109_00184",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0187",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 77227,
+    "ingestion_batch": "batch_20261110_00185",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0188",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 77524,
+    "ingestion_batch": "batch_20261111_00186",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0189",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 66057,
+    "ingestion_batch": "batch_20261112_00187",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0190",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 71440,
+    "ingestion_batch": "batch_20261113_00188",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0191",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 600000,
+    "ingestion_batch": "batch_20261114_00189",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0192",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 600000,
+    "ingestion_batch": "batch_20261114_00189",
+    "ingested_at": "2026-11-15T00:47:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0193",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 44422,
+    "ingestion_batch": "batch_20261115_00190",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0194",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 72790,
+    "ingestion_batch": "batch_20261116_00191",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0195",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 73349,
+    "ingestion_batch": "batch_20261117_00192",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0196",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 78311,
+    "ingestion_batch": "batch_20261118_00193",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0197",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 41855,
+    "ingestion_batch": "batch_20261119_00194",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0198",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 47287,
+    "ingestion_batch": "batch_20261120_00195",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0199",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 40021,
+    "ingestion_batch": "batch_20261121_00196",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0200",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 32478,
+    "ingestion_batch": "batch_20261122_00197",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0201",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 91962,
+    "ingestion_batch": "batch_20261123_00198",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0202",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 75552,
+    "ingestion_batch": "batch_20261124_00199",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0203",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 91539,
+    "ingestion_batch": "batch_20261125_00200",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0204",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 52066,
+    "ingestion_batch": "batch_20261126_00201",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0205",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 65945,
+    "ingestion_batch": "batch_20261127_00202",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0206",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 50386,
+    "ingestion_batch": "batch_20261128_00203",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0207",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 47101,
+    "ingestion_batch": "batch_20261129_00204",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0208",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 53946,
+    "ingestion_batch": "batch_20261130_00205",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0209",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 51212,
+    "ingestion_batch": "batch_20261201_00206",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0210",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 74760,
+    "ingestion_batch": "batch_20261202_00207",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0211",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 79576,
+    "ingestion_batch": "batch_20261203_00208",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0212",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 99124,
+    "ingestion_batch": "batch_20261204_00209",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0213",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 40856,
+    "ingestion_batch": "batch_20261205_00210",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0214",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 45913,
+    "ingestion_batch": "batch_20261206_00211",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0215",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 112102,
+    "ingestion_batch": "batch_20261207_00212",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0216",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 114763,
+    "ingestion_batch": "batch_20261208_00213",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0217",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 115270,
+    "ingestion_batch": "batch_20261209_00214",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0218",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 88091,
+    "ingestion_batch": "batch_20261210_00215",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0219",
+    "customer": "cus_syn_b_0003",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 90333,
+    "ingestion_batch": "batch_20261211_00216",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0220",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 5177,
+    "ingestion_batch": "batch_20261001_00217",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0221",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 7015,
+    "ingestion_batch": "batch_20261002_00218",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0222",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 2937,
+    "ingestion_batch": "batch_20261003_00219",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0223",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 3492,
+    "ingestion_batch": "batch_20261004_00220",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0224",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 6504,
+    "ingestion_batch": "batch_20261005_00221",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0225",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 5381,
+    "ingestion_batch": "batch_20261006_00222",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0226",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 6412,
+    "ingestion_batch": "batch_20261007_00223",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0227",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 6348,
+    "ingestion_batch": "batch_20261008_00224",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0228",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 4766,
+    "ingestion_batch": "batch_20261009_00225",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0229",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 2259,
+    "ingestion_batch": "batch_20261010_00226",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0230",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 2068,
+    "ingestion_batch": "batch_20261011_00227",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0231",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 4175,
+    "ingestion_batch": "batch_20261012_00228",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0232",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 3579,
+    "ingestion_batch": "batch_20261013_00229",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0233",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 5755,
+    "ingestion_batch": "batch_20261014_00230",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0234",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 6324,
+    "ingestion_batch": "batch_20261015_00231",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0235",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 4370,
+    "ingestion_batch": "batch_20261016_00232",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0236",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 1803,
+    "ingestion_batch": "batch_20261017_00233",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0237",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 3663,
+    "ingestion_batch": "batch_20261018_00234",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0238",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 3722,
+    "ingestion_batch": "batch_20261019_00235",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0239",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 5361,
+    "ingestion_batch": "batch_20261020_00236",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0240",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 4152,
+    "ingestion_batch": "batch_20261021_00237",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0241",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 4748,
+    "ingestion_batch": "batch_20261022_00238",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0242",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 4120,
+    "ingestion_batch": "batch_20261023_00239",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0243",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 3613,
+    "ingestion_batch": "batch_20261024_00240",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0244",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 2179,
+    "ingestion_batch": "batch_20261025_00241",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0245",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 5448,
+    "ingestion_batch": "batch_20261026_00242",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0246",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 6021,
+    "ingestion_batch": "batch_20261027_00243",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0247",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 5096,
+    "ingestion_batch": "batch_20261028_00244",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0248",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 5911,
+    "ingestion_batch": "batch_20261029_00245",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0249",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 5906,
+    "ingestion_batch": "batch_20261030_00246",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0250",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 1695,
+    "ingestion_batch": "batch_20261031_00247",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0251",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 5395,
+    "ingestion_batch": "batch_20261101_00248",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0252",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 7829,
+    "ingestion_batch": "batch_20261102_00249",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0253",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 6467,
+    "ingestion_batch": "batch_20261103_00250",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0254",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 12475,
+    "ingestion_batch": "batch_20261104_00251",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0255",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 7208,
+    "ingestion_batch": "batch_20261105_00252",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0256",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 10295,
+    "ingestion_batch": "batch_20261106_00253",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0257",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 5806,
+    "ingestion_batch": "batch_20261107_00254",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0258",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 6646,
+    "ingestion_batch": "batch_20261108_00255",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0259",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 9150,
+    "ingestion_batch": "batch_20261109_00256",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0260",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 10361,
+    "ingestion_batch": "batch_20261110_00257",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0261",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 11833,
+    "ingestion_batch": "batch_20261111_00258",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0262",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 12005,
+    "ingestion_batch": "batch_20261112_00259",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0263",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 10393,
+    "ingestion_batch": "batch_20261113_00260",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0264",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 4133,
+    "ingestion_batch": "batch_20261114_00261",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0265",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 5900,
+    "ingestion_batch": "batch_20261115_00262",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0266",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 9392,
+    "ingestion_batch": "batch_20261116_00263",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0267",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 5972,
+    "ingestion_batch": "batch_20261117_00264",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0268",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 12458,
+    "ingestion_batch": "batch_20261118_00265",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0269",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 10331,
+    "ingestion_batch": "batch_20261119_00266",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0270",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 41000,
+    "ingestion_batch": "batch_20261120_00267",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0271",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 38500,
+    "ingestion_batch": "batch_20261121_00268",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0272",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 5459,
+    "ingestion_batch": "batch_20261122_00269",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0273",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 8003,
+    "ingestion_batch": "batch_20261123_00270",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0274",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 5875,
+    "ingestion_batch": "batch_20261124_00271",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0275",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 8869,
+    "ingestion_batch": "batch_20261125_00272",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0276",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 11440,
+    "ingestion_batch": "batch_20261126_00273",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0277",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 6052,
+    "ingestion_batch": "batch_20261127_00274",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0278",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 4223,
+    "ingestion_batch": "batch_20261128_00275",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0279",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 6327,
+    "ingestion_batch": "batch_20261129_00276",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0280",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 10203,
+    "ingestion_batch": "batch_20261130_00277",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0281",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 14550,
+    "ingestion_batch": "batch_20261201_00278",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0282",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 9820,
+    "ingestion_batch": "batch_20261202_00279",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0283",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 15225,
+    "ingestion_batch": "batch_20261203_00280",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0284",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 9998,
+    "ingestion_batch": "batch_20261204_00281",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0285",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 8295,
+    "ingestion_batch": "batch_20261205_00282",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0286",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 4405,
+    "ingestion_batch": "batch_20261206_00283",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0287",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 7740,
+    "ingestion_batch": "batch_20261207_00284",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0288",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 13576,
+    "ingestion_batch": "batch_20261208_00285",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0289",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 6819,
+    "ingestion_batch": "batch_20261209_00286",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0290",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 13103,
+    "ingestion_batch": "batch_20261210_00287",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0291",
+    "customer": "cus_syn_b_0004",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 14269,
+    "ingestion_batch": "batch_20261211_00288",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0292",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 3654,
+    "ingestion_batch": "batch_20261001_00289",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0293",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 3578,
+    "ingestion_batch": "batch_20261002_00290",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0294",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 1934,
+    "ingestion_batch": "batch_20261003_00291",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0295",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 1897,
+    "ingestion_batch": "batch_20261004_00292",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0296",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 2047,
+    "ingestion_batch": "batch_20261005_00293",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0297",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 2811,
+    "ingestion_batch": "batch_20261006_00294",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0298",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 3251,
+    "ingestion_batch": "batch_20261007_00295",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0299",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 3455,
+    "ingestion_batch": "batch_20261008_00296",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0300",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 1924,
+    "ingestion_batch": "batch_20261009_00297",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0301",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 1931,
+    "ingestion_batch": "batch_20261010_00298",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0302",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 962,
+    "ingestion_batch": "batch_20261011_00299",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0303",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 3014,
+    "ingestion_batch": "batch_20261012_00300",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0304",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 4013,
+    "ingestion_batch": "batch_20261013_00301",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0305",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 3263,
+    "ingestion_batch": "batch_20261014_00302",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0306",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 3126,
+    "ingestion_batch": "batch_20261015_00303",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0307",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 3059,
+    "ingestion_batch": "batch_20261016_00304",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0308",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 2103,
+    "ingestion_batch": "batch_20261017_00305",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0309",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 1120,
+    "ingestion_batch": "batch_20261018_00306",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0310",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 3379,
+    "ingestion_batch": "batch_20261019_00307",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0311",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 2206,
+    "ingestion_batch": "batch_20261020_00308",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0312",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 3925,
+    "ingestion_batch": "batch_20261021_00309",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0313",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 2657,
+    "ingestion_batch": "batch_20261022_00310",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0314",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 2630,
+    "ingestion_batch": "batch_20261023_00311",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0315",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 1128,
+    "ingestion_batch": "batch_20261024_00312",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0316",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 1720,
+    "ingestion_batch": "batch_20261025_00313",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0317",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 3127,
+    "ingestion_batch": "batch_20261026_00314",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0318",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 2636,
+    "ingestion_batch": "batch_20261027_00315",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0319",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 2955,
+    "ingestion_batch": "batch_20261028_00316",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0320",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 2925,
+    "ingestion_batch": "batch_20261029_00317",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0321",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 2554,
+    "ingestion_batch": "batch_20261030_00318",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0322",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 1016,
+    "ingestion_batch": "batch_20261031_00319",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0323",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 1817,
+    "ingestion_batch": "batch_20261101_00320",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0324",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 4220,
+    "ingestion_batch": "batch_20261102_00321",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0325",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 2671,
+    "ingestion_batch": "batch_20261103_00322",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0326",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 4297,
+    "ingestion_batch": "batch_20261104_00323",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0327",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 4050,
+    "ingestion_batch": "batch_20261105_00324",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0328",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 2400,
+    "ingestion_batch": "batch_20261106_00325",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0329",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 1686,
+    "ingestion_batch": "batch_20261107_00326",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0330",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 1650,
+    "ingestion_batch": "batch_20261108_00327",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0331",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 4396,
+    "ingestion_batch": "batch_20261109_00328",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0332",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 3569,
+    "ingestion_batch": "batch_20261110_00329",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0333",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 4347,
+    "ingestion_batch": "batch_20261111_00330",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0334",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 2593,
+    "ingestion_batch": "batch_20261112_00331",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0335",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 2383,
+    "ingestion_batch": "batch_20261113_00332",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0336",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 2061,
+    "ingestion_batch": "batch_20261114_00333",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0337",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 1449,
+    "ingestion_batch": "batch_20261115_00334",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0338",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 2885,
+    "ingestion_batch": "batch_20261116_00335",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0339",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 4813,
+    "ingestion_batch": "batch_20261117_00336",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0340",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 3635,
+    "ingestion_batch": "batch_20261118_00337",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0341",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 4136,
+    "ingestion_batch": "batch_20261119_00338",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0342",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 2872,
+    "ingestion_batch": "batch_20261120_00339",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0343",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 1766,
+    "ingestion_batch": "batch_20261121_00340",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0344",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 2227,
+    "ingestion_batch": "batch_20261122_00341",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0345",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 4160,
+    "ingestion_batch": "batch_20261123_00342",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0346",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 4044,
+    "ingestion_batch": "batch_20261124_00343",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0347",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 3611,
+    "ingestion_batch": "batch_20261125_00344",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0348",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 3313,
+    "ingestion_batch": "batch_20261126_00345",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0349",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 2114,
+    "ingestion_batch": "batch_20261127_00346",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0350",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 2641,
+    "ingestion_batch": "batch_20261128_00347",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0351",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 2046,
+    "ingestion_batch": "batch_20261129_00348",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0352",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 2148,
+    "ingestion_batch": "batch_20261130_00349",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0353",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 4849,
+    "ingestion_batch": "batch_20261201_00350",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0354",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 3515,
+    "ingestion_batch": "batch_20261202_00351",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0355",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 2660,
+    "ingestion_batch": "batch_20261203_00352",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0356",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 3774,
+    "ingestion_batch": "batch_20261204_00353",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0357",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 1693,
+    "ingestion_batch": "batch_20261205_00354",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0358",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 1471,
+    "ingestion_batch": "batch_20261206_00355",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0359",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 3082,
+    "ingestion_batch": "batch_20261207_00356",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0360",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 3615,
+    "ingestion_batch": "batch_20261208_00357",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0361",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 2846,
+    "ingestion_batch": "batch_20261209_00358",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0362",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 2580,
+    "ingestion_batch": "batch_20261210_00359",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0363",
+    "customer": "cus_syn_b_0005",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 4115,
+    "ingestion_batch": "batch_20261211_00360",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0364",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 3451,
+    "ingestion_batch": "batch_20261001_00361",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0365",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 4478,
+    "ingestion_batch": "batch_20261002_00362",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0366",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 2130,
+    "ingestion_batch": "batch_20261003_00363",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0367",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 3344,
+    "ingestion_batch": "batch_20261004_00364",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0368",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 3573,
+    "ingestion_batch": "batch_20261005_00365",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0369",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 5252,
+    "ingestion_batch": "batch_20261006_00366",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0370",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 6566,
+    "ingestion_batch": "batch_20261007_00367",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0371",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 7751,
+    "ingestion_batch": "batch_20261008_00368",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0372",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 6789,
+    "ingestion_batch": "batch_20261009_00369",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0373",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 2425,
+    "ingestion_batch": "batch_20261010_00370",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0374",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 2433,
+    "ingestion_batch": "batch_20261011_00371",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0375",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 5950,
+    "ingestion_batch": "batch_20261012_00372",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0376",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 5110,
+    "ingestion_batch": "batch_20261013_00373",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0377",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 7497,
+    "ingestion_batch": "batch_20261014_00374",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0378",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 7386,
+    "ingestion_batch": "batch_20261015_00375",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0379",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 7827,
+    "ingestion_batch": "batch_20261016_00376",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0380",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 4162,
+    "ingestion_batch": "batch_20261017_00377",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0381",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 4101,
+    "ingestion_batch": "batch_20261018_00378",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0382",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 3565,
+    "ingestion_batch": "batch_20261019_00379",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0383",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 7754,
+    "ingestion_batch": "batch_20261020_00380",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0384",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 5370,
+    "ingestion_batch": "batch_20261021_00381",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0385",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 5476,
+    "ingestion_batch": "batch_20261022_00382",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0386",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 4205,
+    "ingestion_batch": "batch_20261023_00383",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0387",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 2841,
+    "ingestion_batch": "batch_20261024_00384",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0388",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 2768,
+    "ingestion_batch": "batch_20261025_00385",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0389",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 7086,
+    "ingestion_batch": "batch_20261026_00386",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0390",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 7308,
+    "ingestion_batch": "batch_20261027_00387",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0391",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 5205,
+    "ingestion_batch": "batch_20261028_00388",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0392",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 6805,
+    "ingestion_batch": "batch_20261029_00389",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0393",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 7365,
+    "ingestion_batch": "batch_20261030_00390",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0394",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 4027,
+    "ingestion_batch": "batch_20261031_00391",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0395",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 6863,
+    "ingestion_batch": "batch_20261101_00392",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0396",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 11256,
+    "ingestion_batch": "batch_20261102_00393",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0397",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 13102,
+    "ingestion_batch": "batch_20261103_00394",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0398",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 10975,
+    "ingestion_batch": "batch_20261104_00395",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0399",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 12814,
+    "ingestion_batch": "batch_20261105_00396",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0400",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 13156,
+    "ingestion_batch": "batch_20261106_00397",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0401",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 6348,
+    "ingestion_batch": "batch_20261107_00398",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0402",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 6696,
+    "ingestion_batch": "batch_20261108_00399",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0403",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 9537,
+    "ingestion_batch": "batch_20261109_00400",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0404",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 6300,
+    "ingestion_batch": "batch_20261110_00401",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0405",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 6389,
+    "ingestion_batch": "batch_20261111_00402",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0406",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 7206,
+    "ingestion_batch": "batch_20261112_00403",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0407",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 10245,
+    "ingestion_batch": "batch_20261113_00404",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0408",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 6027,
+    "ingestion_batch": "batch_20261114_00405",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0409",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 7069,
+    "ingestion_batch": "batch_20261115_00406",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0410",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 9662,
+    "ingestion_batch": "batch_20261116_00407",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0411",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 8320,
+    "ingestion_batch": "batch_20261117_00408",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0412",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 9674,
+    "ingestion_batch": "batch_20261118_00409",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0413",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 9061,
+    "ingestion_batch": "batch_20261119_00410",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0414",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 7641,
+    "ingestion_batch": "batch_20261120_00411",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0415",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 4687,
+    "ingestion_batch": "batch_20261121_00412",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0416",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 4673,
+    "ingestion_batch": "batch_20261122_00413",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0417",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 12174,
+    "ingestion_batch": "batch_20261123_00414",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0418",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 8322,
+    "ingestion_batch": "batch_20261124_00415",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0419",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 6997,
+    "ingestion_batch": "batch_20261125_00416",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0420",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 7718,
+    "ingestion_batch": "batch_20261126_00417",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0421",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 7741,
+    "ingestion_batch": "batch_20261127_00418",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0422",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 3591,
+    "ingestion_batch": "batch_20261128_00419",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0423",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 3228,
+    "ingestion_batch": "batch_20261129_00420",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0424",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 12528,
+    "ingestion_batch": "batch_20261130_00421",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0425",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 12000,
+    "ingestion_batch": "batch_20261201_00422",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0426",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 7003,
+    "ingestion_batch": "batch_20261202_00423",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0427",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 6796,
+    "ingestion_batch": "batch_20261203_00424",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0428",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 7525,
+    "ingestion_batch": "batch_20261204_00425",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0429",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 3533,
+    "ingestion_batch": "batch_20261205_00426",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0430",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 4910,
+    "ingestion_batch": "batch_20261206_00427",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0431",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 13184,
+    "ingestion_batch": "batch_20261207_00428",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0432",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 9402,
+    "ingestion_batch": "batch_20261208_00429",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0433",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 8014,
+    "ingestion_batch": "batch_20261209_00430",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0434",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 12036,
+    "ingestion_batch": "batch_20261210_00431",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0435",
+    "customer": "cus_syn_b_0006",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 10597,
+    "ingestion_batch": "batch_20261211_00432",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0436",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 1750,
+    "ingestion_batch": "batch_20261001_00433",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0437",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 2075,
+    "ingestion_batch": "batch_20261002_00434",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0438",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 1226,
+    "ingestion_batch": "batch_20261003_00435",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0439",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 1755,
+    "ingestion_batch": "batch_20261004_00436",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0440",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 3338,
+    "ingestion_batch": "batch_20261005_00437",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0441",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 2013,
+    "ingestion_batch": "batch_20261006_00438",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0442",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 3093,
+    "ingestion_batch": "batch_20261007_00439",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0443",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 1492,
+    "ingestion_batch": "batch_20261008_00440",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0444",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 2184,
+    "ingestion_batch": "batch_20261009_00441",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0445",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 1869,
+    "ingestion_batch": "batch_20261010_00442",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0446",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 1612,
+    "ingestion_batch": "batch_20261011_00443",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0447",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 3100,
+    "ingestion_batch": "batch_20261012_00444",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0448",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 3125,
+    "ingestion_batch": "batch_20261013_00445",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0449",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 1592,
+    "ingestion_batch": "batch_20261014_00446",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0450",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 2477,
+    "ingestion_batch": "batch_20261015_00447",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0451",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 3363,
+    "ingestion_batch": "batch_20261016_00448",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0452",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 1446,
+    "ingestion_batch": "batch_20261017_00449",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0453",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 1362,
+    "ingestion_batch": "batch_20261018_00450",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0454",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 3384,
+    "ingestion_batch": "batch_20261019_00451",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0455",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 3401,
+    "ingestion_batch": "batch_20261020_00452",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0456",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 3370,
+    "ingestion_batch": "batch_20261021_00453",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0457",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 1972,
+    "ingestion_batch": "batch_20261022_00454",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0458",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 1834,
+    "ingestion_batch": "batch_20261023_00455",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0459",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 1429,
+    "ingestion_batch": "batch_20261024_00456",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0460",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 1616,
+    "ingestion_batch": "batch_20261025_00457",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0461",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 2935,
+    "ingestion_batch": "batch_20261026_00458",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0462",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 2404,
+    "ingestion_batch": "batch_20261027_00459",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0463",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 1505,
+    "ingestion_batch": "batch_20261028_00460",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0464",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 2923,
+    "ingestion_batch": "batch_20261029_00461",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0465",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 3342,
+    "ingestion_batch": "batch_20261030_00462",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0466",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 1013,
+    "ingestion_batch": "batch_20261031_00463",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0467",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 776,
+    "ingestion_batch": "batch_20261101_00464",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0468",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 1594,
+    "ingestion_batch": "batch_20261102_00465",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0469",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 3180,
+    "ingestion_batch": "batch_20261103_00466",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0470",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 1636,
+    "ingestion_batch": "batch_20261104_00467",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0471",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 1557,
+    "ingestion_batch": "batch_20261105_00468",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0472",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 3207,
+    "ingestion_batch": "batch_20261106_00469",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0473",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 792,
+    "ingestion_batch": "batch_20261107_00470",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0474",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 1576,
+    "ingestion_batch": "batch_20261108_00471",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0475",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 2497,
+    "ingestion_batch": "batch_20261109_00472",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0476",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 1572,
+    "ingestion_batch": "batch_20261110_00473",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0477",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 2389,
+    "ingestion_batch": "batch_20261111_00474",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0478",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 2748,
+    "ingestion_batch": "batch_20261112_00475",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0479",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 2707,
+    "ingestion_batch": "batch_20261113_00476",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0480",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 1700,
+    "ingestion_batch": "batch_20261114_00477",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0481",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 1479,
+    "ingestion_batch": "batch_20261115_00478",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0482",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 2579,
+    "ingestion_batch": "batch_20261116_00479",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0483",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 1612,
+    "ingestion_batch": "batch_20261117_00480",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0484",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 1935,
+    "ingestion_batch": "batch_20261118_00481",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0485",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 2173,
+    "ingestion_batch": "batch_20261119_00482",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0486",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 2291,
+    "ingestion_batch": "batch_20261120_00483",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0487",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 1698,
+    "ingestion_batch": "batch_20261121_00484",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0488",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 1648,
+    "ingestion_batch": "batch_20261122_00485",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0489",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 2991,
+    "ingestion_batch": "batch_20261123_00486",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0490",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 1521,
+    "ingestion_batch": "batch_20261124_00487",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0491",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 1959,
+    "ingestion_batch": "batch_20261125_00488",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0492",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 2934,
+    "ingestion_batch": "batch_20261126_00489",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0493",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 2914,
+    "ingestion_batch": "batch_20261127_00490",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0494",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 1404,
+    "ingestion_batch": "batch_20261128_00491",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0495",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 1157,
+    "ingestion_batch": "batch_20261129_00492",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0496",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 1774,
+    "ingestion_batch": "batch_20261130_00493",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0497",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 4845,
+    "ingestion_batch": "batch_20261201_00494",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0498",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 3940,
+    "ingestion_batch": "batch_20261202_00495",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0499",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 3711,
+    "ingestion_batch": "batch_20261203_00496",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0500",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 2183,
+    "ingestion_batch": "batch_20261204_00497",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0501",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 2595,
+    "ingestion_batch": "batch_20261205_00498",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0502",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 2325,
+    "ingestion_batch": "batch_20261206_00499",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0503",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 4246,
+    "ingestion_batch": "batch_20261207_00500",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0504",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 4468,
+    "ingestion_batch": "batch_20261208_00501",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0505",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 2891,
+    "ingestion_batch": "batch_20261209_00502",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0506",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 4085,
+    "ingestion_batch": "batch_20261210_00503",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0507",
+    "customer": "cus_syn_b_0007",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 4711,
+    "ingestion_batch": "batch_20261211_00504",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0508",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 3889,
+    "ingestion_batch": "batch_20261001_00505",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0509",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 2964,
+    "ingestion_batch": "batch_20261002_00506",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0510",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 2063,
+    "ingestion_batch": "batch_20261003_00507",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0511",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 1715,
+    "ingestion_batch": "batch_20261004_00508",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0512",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 3434,
+    "ingestion_batch": "batch_20261005_00509",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0513",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 4188,
+    "ingestion_batch": "batch_20261006_00510",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0514",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 3202,
+    "ingestion_batch": "batch_20261007_00511",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0515",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 2899,
+    "ingestion_batch": "batch_20261008_00512",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0516",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 2179,
+    "ingestion_batch": "batch_20261009_00513",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0517",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 2300,
+    "ingestion_batch": "batch_20261010_00514",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0518",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 1347,
+    "ingestion_batch": "batch_20261011_00515",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0519",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 3755,
+    "ingestion_batch": "batch_20261012_00516",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0520",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 1854,
+    "ingestion_batch": "batch_20261013_00517",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0521",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 2228,
+    "ingestion_batch": "batch_20261014_00518",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0522",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 1911,
+    "ingestion_batch": "batch_20261015_00519",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0523",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 3387,
+    "ingestion_batch": "batch_20261016_00520",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0524",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 1810,
+    "ingestion_batch": "batch_20261017_00521",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0525",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 1309,
+    "ingestion_batch": "batch_20261018_00522",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0526",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 2060,
+    "ingestion_batch": "batch_20261019_00523",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0527",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 4189,
+    "ingestion_batch": "batch_20261020_00524",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0528",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 3891,
+    "ingestion_batch": "batch_20261021_00525",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0529",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 3713,
+    "ingestion_batch": "batch_20261022_00526",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0530",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 3926,
+    "ingestion_batch": "batch_20261023_00527",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0531",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 2200,
+    "ingestion_batch": "batch_20261024_00528",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0532",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 1359,
+    "ingestion_batch": "batch_20261025_00529",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0533",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 3040,
+    "ingestion_batch": "batch_20261026_00530",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0534",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 3759,
+    "ingestion_batch": "batch_20261027_00531",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0535",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 4071,
+    "ingestion_batch": "batch_20261028_00532",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0536",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 2011,
+    "ingestion_batch": "batch_20261029_00533",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0537",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 2922,
+    "ingestion_batch": "batch_20261030_00534",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0538",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 1425,
+    "ingestion_batch": "batch_20261031_00535",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0539",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 1768,
+    "ingestion_batch": "batch_20261101_00536",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0540",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 4042,
+    "ingestion_batch": "batch_20261102_00537",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0541",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 3981,
+    "ingestion_batch": "batch_20261103_00538",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0542",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 4309,
+    "ingestion_batch": "batch_20261104_00539",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0543",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 2992,
+    "ingestion_batch": "batch_20261105_00540",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0544",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 4322,
+    "ingestion_batch": "batch_20261106_00541",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0545",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 1564,
+    "ingestion_batch": "batch_20261107_00542",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0546",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 1617,
+    "ingestion_batch": "batch_20261108_00543",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0547",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 2236,
+    "ingestion_batch": "batch_20261109_00544",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0548",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 3088,
+    "ingestion_batch": "batch_20261110_00545",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0549",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 2900,
+    "ingestion_batch": "batch_20261111_00546",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0550",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 2331,
+    "ingestion_batch": "batch_20261112_00547",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0551",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 4432,
+    "ingestion_batch": "batch_20261113_00548",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0552",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 4000,
+    "ingestion_batch": "batch_20261114_00549",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0553",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 4000,
+    "ingestion_batch": "batch_20261114_00549",
+    "ingested_at": "2026-11-15T00:47:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0554",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 2084,
+    "ingestion_batch": "batch_20261115_00550",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0555",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 3957,
+    "ingestion_batch": "batch_20261116_00551",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0556",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 3067,
+    "ingestion_batch": "batch_20261117_00552",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0557",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 2802,
+    "ingestion_batch": "batch_20261118_00553",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0558",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 3900,
+    "ingestion_batch": "batch_20261119_00554",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0559",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 2844,
+    "ingestion_batch": "batch_20261120_00555",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0560",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 1567,
+    "ingestion_batch": "batch_20261121_00556",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0561",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 1556,
+    "ingestion_batch": "batch_20261122_00557",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0562",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 3708,
+    "ingestion_batch": "batch_20261123_00558",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0563",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 4526,
+    "ingestion_batch": "batch_20261124_00559",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0564",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 4117,
+    "ingestion_batch": "batch_20261125_00560",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0565",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 2801,
+    "ingestion_batch": "batch_20261126_00561",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0566",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 3362,
+    "ingestion_batch": "batch_20261127_00562",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0567",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 1385,
+    "ingestion_batch": "batch_20261128_00563",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0568",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 1196,
+    "ingestion_batch": "batch_20261129_00564",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0569",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 3546,
+    "ingestion_batch": "batch_20261130_00565",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0570",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 4748,
+    "ingestion_batch": "batch_20261201_00566",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0571",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 3024,
+    "ingestion_batch": "batch_20261202_00567",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0572",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 3453,
+    "ingestion_batch": "batch_20261203_00568",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0573",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 2280,
+    "ingestion_batch": "batch_20261204_00569",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0574",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 1569,
+    "ingestion_batch": "batch_20261205_00570",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0575",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 1819,
+    "ingestion_batch": "batch_20261206_00571",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0576",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 4617,
+    "ingestion_batch": "batch_20261207_00572",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0577",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 4210,
+    "ingestion_batch": "batch_20261208_00573",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0578",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 3497,
+    "ingestion_batch": "batch_20261209_00574",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0579",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 2195,
+    "ingestion_batch": "batch_20261210_00575",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0580",
+    "customer": "cus_syn_b_0008",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 2788,
+    "ingestion_batch": "batch_20261211_00576",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0581",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 18420,
+    "ingestion_batch": "batch_20261001_00577",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0582",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 15650,
+    "ingestion_batch": "batch_20261002_00578",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0583",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 7897,
+    "ingestion_batch": "batch_20261003_00579",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0584",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 9351,
+    "ingestion_batch": "batch_20261004_00580",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0585",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 17796,
+    "ingestion_batch": "batch_20261005_00581",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0586",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 18047,
+    "ingestion_batch": "batch_20261006_00582",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0587",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 10171,
+    "ingestion_batch": "batch_20261007_00583",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0588",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 14139,
+    "ingestion_batch": "batch_20261008_00584",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0589",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 12215,
+    "ingestion_batch": "batch_20261009_00585",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0590",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 6054,
+    "ingestion_batch": "batch_20261010_00586",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0591",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 8659,
+    "ingestion_batch": "batch_20261011_00587",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0592",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 13012,
+    "ingestion_batch": "batch_20261012_00588",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0593",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 8363,
+    "ingestion_batch": "batch_20261013_00589",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0594",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 18281,
+    "ingestion_batch": "batch_20261014_00590",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0595",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 15656,
+    "ingestion_batch": "batch_20261015_00591",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0596",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 8780,
+    "ingestion_batch": "batch_20261016_00592",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0597",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 9372,
+    "ingestion_batch": "batch_20261017_00593",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0598",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 4708,
+    "ingestion_batch": "batch_20261018_00594",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0599",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 16410,
+    "ingestion_batch": "batch_20261019_00595",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0600",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 17195,
+    "ingestion_batch": "batch_20261020_00596",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0601",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 13440,
+    "ingestion_batch": "batch_20261021_00597",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0602",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 15788,
+    "ingestion_batch": "batch_20261022_00598",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0603",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 18968,
+    "ingestion_batch": "batch_20261023_00599",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0604",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 9562,
+    "ingestion_batch": "batch_20261024_00600",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0605",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 8274,
+    "ingestion_batch": "batch_20261025_00601",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0606",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 16523,
+    "ingestion_batch": "batch_20261026_00602",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0607",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 10758,
+    "ingestion_batch": "batch_20261027_00603",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0608",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 8520,
+    "ingestion_batch": "batch_20261028_00604",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0609",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 16255,
+    "ingestion_batch": "batch_20261029_00605",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0610",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 14162,
+    "ingestion_batch": "batch_20261030_00606",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0611",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 8480,
+    "ingestion_batch": "batch_20261031_00607",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0612",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 9004,
+    "ingestion_batch": "batch_20261101_00608",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0613",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 21129,
+    "ingestion_batch": "batch_20261102_00609",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0614",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 14953,
+    "ingestion_batch": "batch_20261103_00610",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0615",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 13009,
+    "ingestion_batch": "batch_20261104_00611",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0616",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 12823,
+    "ingestion_batch": "batch_20261105_00612",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0617",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 13151,
+    "ingestion_batch": "batch_20261106_00613",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0618",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 7852,
+    "ingestion_batch": "batch_20261107_00614",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0619",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 10236,
+    "ingestion_batch": "batch_20261108_00615",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0620",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 13519,
+    "ingestion_batch": "batch_20261109_00616",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0621",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 10676,
+    "ingestion_batch": "batch_20261110_00617",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0622",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 10261,
+    "ingestion_batch": "batch_20261111_00618",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0623",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 15564,
+    "ingestion_batch": "batch_20261112_00619",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0624",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 15982,
+    "ingestion_batch": "batch_20261113_00620",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0625",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 9495,
+    "ingestion_batch": "batch_20261114_00621",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0626",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 6175,
+    "ingestion_batch": "batch_20261115_00622",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0627",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 16237,
+    "ingestion_batch": "batch_20261116_00623",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0628",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 20783,
+    "ingestion_batch": "batch_20261117_00624",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0629",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 15095,
+    "ingestion_batch": "batch_20261118_00625",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0630",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 21260,
+    "ingestion_batch": "batch_20261119_00626",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0631",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 20659,
+    "ingestion_batch": "batch_20261120_00627",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0632",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 9356,
+    "ingestion_batch": "batch_20261121_00628",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0633",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 9865,
+    "ingestion_batch": "batch_20261122_00629",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0634",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 12865,
+    "ingestion_batch": "batch_20261123_00630",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0635",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 18399,
+    "ingestion_batch": "batch_20261124_00631",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0636",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 12527,
+    "ingestion_batch": "batch_20261125_00632",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0637",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 11519,
+    "ingestion_batch": "batch_20261126_00633",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0638",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 11095,
+    "ingestion_batch": "batch_20261127_00634",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0639",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 10257,
+    "ingestion_batch": "batch_20261128_00635",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0640",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 7259,
+    "ingestion_batch": "batch_20261129_00636",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0641",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 18602,
+    "ingestion_batch": "batch_20261130_00637",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0642",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 13727,
+    "ingestion_batch": "batch_20261201_00638",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0643",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 19803,
+    "ingestion_batch": "batch_20261202_00639",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0644",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 17522,
+    "ingestion_batch": "batch_20261203_00640",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0645",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 11373,
+    "ingestion_batch": "batch_20261204_00641",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0646",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 9584,
+    "ingestion_batch": "batch_20261205_00642",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0647",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 7351,
+    "ingestion_batch": "batch_20261206_00643",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0648",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 14096,
+    "ingestion_batch": "batch_20261207_00644",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0649",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 20443,
+    "ingestion_batch": "batch_20261208_00645",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0650",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 14014,
+    "ingestion_batch": "batch_20261209_00646",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0651",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 14532,
+    "ingestion_batch": "batch_20261210_00647",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0652",
+    "customer": "cus_syn_b_0009",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 9405,
+    "ingestion_batch": "batch_20261211_00648",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0653",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-01",
+    "value": 4993,
+    "ingestion_batch": "batch_20261001_00649",
+    "ingested_at": "2026-10-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0654",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-02",
+    "value": 3634,
+    "ingestion_batch": "batch_20261002_00650",
+    "ingested_at": "2026-10-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0655",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-03",
+    "value": 4193,
+    "ingestion_batch": "batch_20261003_00651",
+    "ingested_at": "2026-10-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0656",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-04",
+    "value": 3956,
+    "ingestion_batch": "batch_20261004_00652",
+    "ingested_at": "2026-10-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0657",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-05",
+    "value": 5414,
+    "ingestion_batch": "batch_20261005_00653",
+    "ingested_at": "2026-10-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0658",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-06",
+    "value": 6180,
+    "ingestion_batch": "batch_20261006_00654",
+    "ingested_at": "2026-10-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0659",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-07",
+    "value": 5049,
+    "ingestion_batch": "batch_20261007_00655",
+    "ingested_at": "2026-10-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0660",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-08",
+    "value": 7472,
+    "ingestion_batch": "batch_20261008_00656",
+    "ingested_at": "2026-10-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0661",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-09",
+    "value": 3841,
+    "ingestion_batch": "batch_20261009_00657",
+    "ingested_at": "2026-10-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0662",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-10",
+    "value": 4153,
+    "ingestion_batch": "batch_20261010_00658",
+    "ingested_at": "2026-10-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0663",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-11",
+    "value": 2487,
+    "ingestion_batch": "batch_20261011_00659",
+    "ingested_at": "2026-10-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0664",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-12",
+    "value": 4462,
+    "ingestion_batch": "batch_20261012_00660",
+    "ingested_at": "2026-10-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0665",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-13",
+    "value": 7509,
+    "ingestion_batch": "batch_20261013_00661",
+    "ingested_at": "2026-10-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0666",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-14",
+    "value": 6730,
+    "ingestion_batch": "batch_20261014_00662",
+    "ingested_at": "2026-10-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0667",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-15",
+    "value": 6355,
+    "ingestion_batch": "batch_20261015_00663",
+    "ingested_at": "2026-10-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0668",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-16",
+    "value": 7937,
+    "ingestion_batch": "batch_20261016_00664",
+    "ingested_at": "2026-10-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0669",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-17",
+    "value": 3170,
+    "ingestion_batch": "batch_20261017_00665",
+    "ingested_at": "2026-10-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0670",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-18",
+    "value": 3524,
+    "ingestion_batch": "batch_20261018_00666",
+    "ingested_at": "2026-10-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0671",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-19",
+    "value": 5448,
+    "ingestion_batch": "batch_20261019_00667",
+    "ingested_at": "2026-10-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0672",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-20",
+    "value": 5101,
+    "ingestion_batch": "batch_20261020_00668",
+    "ingested_at": "2026-10-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0673",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-21",
+    "value": 6398,
+    "ingestion_batch": "batch_20261021_00669",
+    "ingested_at": "2026-10-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0674",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-22",
+    "value": 3623,
+    "ingestion_batch": "batch_20261022_00670",
+    "ingested_at": "2026-10-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0675",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-23",
+    "value": 5391,
+    "ingestion_batch": "batch_20261023_00671",
+    "ingested_at": "2026-10-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0676",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-24",
+    "value": 3303,
+    "ingestion_batch": "batch_20261024_00672",
+    "ingested_at": "2026-10-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0677",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-25",
+    "value": 3870,
+    "ingestion_batch": "batch_20261025_00673",
+    "ingested_at": "2026-10-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0678",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-26",
+    "value": 3925,
+    "ingestion_batch": "batch_20261026_00674",
+    "ingested_at": "2026-10-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0679",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-27",
+    "value": 6376,
+    "ingestion_batch": "batch_20261027_00675",
+    "ingested_at": "2026-10-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0680",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-28",
+    "value": 8189,
+    "ingestion_batch": "batch_20261028_00676",
+    "ingested_at": "2026-10-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0681",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-29",
+    "value": 3802,
+    "ingestion_batch": "batch_20261029_00677",
+    "ingested_at": "2026-10-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0682",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-30",
+    "value": 7658,
+    "ingestion_batch": "batch_20261030_00678",
+    "ingested_at": "2026-10-31T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0683",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-10-31",
+    "value": 3826,
+    "ingestion_batch": "batch_20261031_00679",
+    "ingested_at": "2026-11-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0684",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-01",
+    "value": 2104,
+    "ingestion_batch": "batch_20261101_00680",
+    "ingested_at": "2026-11-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0685",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-02",
+    "value": 2998,
+    "ingestion_batch": "batch_20261102_00681",
+    "ingested_at": "2026-11-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0686",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-03",
+    "value": 3435,
+    "ingestion_batch": "batch_20261103_00682",
+    "ingested_at": "2026-11-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0687",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-04",
+    "value": 3144,
+    "ingestion_batch": "batch_20261104_00683",
+    "ingested_at": "2026-11-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0688",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-05",
+    "value": 4967,
+    "ingestion_batch": "batch_20261105_00684",
+    "ingested_at": "2026-11-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0689",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-06",
+    "value": 3991,
+    "ingestion_batch": "batch_20261106_00685",
+    "ingested_at": "2026-11-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0690",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-07",
+    "value": 1750,
+    "ingestion_batch": "batch_20261107_00686",
+    "ingested_at": "2026-11-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0691",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-08",
+    "value": 2573,
+    "ingestion_batch": "batch_20261108_00687",
+    "ingested_at": "2026-11-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0692",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-09",
+    "value": 4829,
+    "ingestion_batch": "batch_20261109_00688",
+    "ingested_at": "2026-11-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0693",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-10",
+    "value": 4096,
+    "ingestion_batch": "batch_20261110_00689",
+    "ingested_at": "2026-11-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0694",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-11",
+    "value": 4358,
+    "ingestion_batch": "batch_20261111_00690",
+    "ingested_at": "2026-11-12T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0695",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-12",
+    "value": 2423,
+    "ingestion_batch": "batch_20261112_00691",
+    "ingested_at": "2026-11-13T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0696",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-13",
+    "value": 3392,
+    "ingestion_batch": "batch_20261113_00692",
+    "ingested_at": "2026-11-14T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0697",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-14",
+    "value": 2520,
+    "ingestion_batch": "batch_20261114_00693",
+    "ingested_at": "2026-11-15T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0698",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-15",
+    "value": 2041,
+    "ingestion_batch": "batch_20261115_00694",
+    "ingested_at": "2026-11-16T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0699",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-16",
+    "value": 2986,
+    "ingestion_batch": "batch_20261116_00695",
+    "ingested_at": "2026-11-17T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0700",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-17",
+    "value": 4462,
+    "ingestion_batch": "batch_20261117_00696",
+    "ingested_at": "2026-11-18T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0701",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-18",
+    "value": 4806,
+    "ingestion_batch": "batch_20261118_00697",
+    "ingested_at": "2026-11-19T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0702",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-19",
+    "value": 3689,
+    "ingestion_batch": "batch_20261119_00698",
+    "ingested_at": "2026-11-20T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0703",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-20",
+    "value": 5110,
+    "ingestion_batch": "batch_20261120_00699",
+    "ingested_at": "2026-11-21T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0704",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-21",
+    "value": 1941,
+    "ingestion_batch": "batch_20261121_00700",
+    "ingested_at": "2026-11-22T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0705",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-22",
+    "value": 1699,
+    "ingestion_batch": "batch_20261122_00701",
+    "ingested_at": "2026-11-23T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0706",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-23",
+    "value": 3628,
+    "ingestion_batch": "batch_20261123_00702",
+    "ingested_at": "2026-11-24T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0707",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-24",
+    "value": 3562,
+    "ingestion_batch": "batch_20261124_00703",
+    "ingested_at": "2026-11-25T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0708",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-25",
+    "value": 4639,
+    "ingestion_batch": "batch_20261125_00704",
+    "ingested_at": "2026-11-26T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0709",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-26",
+    "value": 3941,
+    "ingestion_batch": "batch_20261126_00705",
+    "ingested_at": "2026-11-27T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0710",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-27",
+    "value": 4879,
+    "ingestion_batch": "batch_20261127_00706",
+    "ingested_at": "2026-11-28T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0711",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-28",
+    "value": 1473,
+    "ingestion_batch": "batch_20261128_00707",
+    "ingested_at": "2026-11-29T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0712",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-29",
+    "value": 2665,
+    "ingestion_batch": "batch_20261129_00708",
+    "ingested_at": "2026-11-30T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0713",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-11-30",
+    "value": 4995,
+    "ingestion_batch": "batch_20261130_00709",
+    "ingested_at": "2026-12-01T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0714",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-01",
+    "value": 2572,
+    "ingestion_batch": "batch_20261201_00710",
+    "ingested_at": "2026-12-02T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0715",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-02",
+    "value": 3979,
+    "ingestion_batch": "batch_20261202_00711",
+    "ingested_at": "2026-12-03T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0716",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-03",
+    "value": 4986,
+    "ingestion_batch": "batch_20261203_00712",
+    "ingested_at": "2026-12-04T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0717",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-04",
+    "value": 3757,
+    "ingestion_batch": "batch_20261204_00713",
+    "ingested_at": "2026-12-05T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0718",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-05",
+    "value": 2552,
+    "ingestion_batch": "batch_20261205_00714",
+    "ingested_at": "2026-12-06T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0719",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-06",
+    "value": 1807,
+    "ingestion_batch": "batch_20261206_00715",
+    "ingested_at": "2026-12-07T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0720",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-07",
+    "value": 2975,
+    "ingestion_batch": "batch_20261207_00716",
+    "ingested_at": "2026-12-08T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0721",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-08",
+    "value": 3344,
+    "ingestion_batch": "batch_20261208_00717",
+    "ingested_at": "2026-12-09T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0722",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-09",
+    "value": 5181,
+    "ingestion_batch": "batch_20261209_00718",
+    "ingested_at": "2026-12-10T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0723",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-10",
+    "value": 5109,
+    "ingestion_batch": "batch_20261210_00719",
+    "ingested_at": "2026-12-11T00:15:00Z"
+  },
+  {
+    "id": "mtr_syn_b_0724",
+    "customer": "cus_syn_b_0010",
+    "meter": "api_calls",
+    "date": "2026-12-11",
+    "value": 2914,
+    "ingestion_batch": "batch_20261211_00720",
+    "ingested_at": "2026-12-12T00:15:00Z"
+  }
+]

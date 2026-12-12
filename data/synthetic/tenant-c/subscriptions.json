@@ -1,0 +1,134 @@
+[
+  {
+    "id": "sub_syn_c_0001",
+    "customer": "cus_syn_c_0001",
+    "status": "active",
+    "start_date": "2025-12-01",
+    "items": [
+      {
+        "price": "price_syn_c_0001",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0002",
+    "customer": "cus_syn_c_0002",
+    "status": "active",
+    "start_date": "2026-04-01",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-04-01",
+        "change": "created",
+        "plan": "pro"
+      },
+      {
+        "date": "2026-11-16",
+        "change": "upgrade",
+        "from": "pro",
+        "to": "enterprise",
+        "effective": "immediate",
+        "actor": "vp-ops@customer"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_c_0003",
+    "customer": "cus_syn_c_0003",
+    "status": "active",
+    "start_date": "2026-01-15",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-01-15",
+        "change": "created",
+        "plan": "pro"
+      },
+      {
+        "date": "2026-11-25",
+        "change": "upgrade",
+        "from": "pro",
+        "to": "enterprise",
+        "effective": "immediate",
+        "actor": "cfo@customer"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_c_0004",
+    "customer": "cus_syn_c_0004",
+    "status": "active",
+    "start_date": "2025-10-20",
+    "items": [
+      {
+        "price": "price_syn_c_0001",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0005",
+    "customer": "cus_syn_c_0005",
+    "status": "active",
+    "start_date": "2025-12-01",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0006",
+    "customer": "cus_syn_c_0006",
+    "status": "active",
+    "start_date": "2025-11-10",
+    "items": [
+      {
+        "price": "price_syn_c_0001",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0007",
+    "customer": "cus_syn_c_0007",
+    "status": "active",
+    "start_date": "2026-11-16",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0008",
+    "customer": "cus_syn_c_0008",
+    "status": "active",
+    "start_date": "2026-06-14",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  }
+]

@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "in_syn_a_0001",
+    "number": "A-202610-0001",
+    "customer": "cus_syn_a_0001",
+    "subscription": "sub_syn_a_0001",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0001",
+        "description": "Team plan x 10 seats (Oct 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0002",
+    "number": "A-202611-0002",
+    "customer": "cus_syn_a_0001",
+    "subscription": "sub_syn_a_0001",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0002",
+        "description": "Team plan x 10 seats (Nov 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0003",
+    "number": "A-202612-0003",
+    "customer": "cus_syn_a_0001",
+    "subscription": "sub_syn_a_0001",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0003",
+        "description": "Team plan x 10 seats (Dec 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0004",
+    "number": "A-202612-0004",
+    "customer": "cus_syn_a_0001",
+    "subscription": "sub_syn_a_0001",
+    "created": "2026-12-03",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0004",
+        "description": "Unused time on Team x 10 after 03 Dec 2026",
+        "amount": -24167,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-12-03",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "remaining_days": 29
+        }
+      },
+      {
+        "id": "il_syn_a_0005",
+        "description": "Remaining time on Business x 10 after 03 Dec 2026",
+        "amount": 38667,
+        "price": "price_syn_a_0003",
+        "quantity": 10,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-12-03",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "remaining_days": 29
+        }
+      }
+    ],
+    "subtotal": 14500,
+    "tax": 0,
+    "total": 14500,
+    "amount_paid": 14500,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0005",
+    "number": "A-202610-0005",
+    "customer": "cus_syn_a_0002",
+    "subscription": "sub_syn_a_0002",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0006",
+        "description": "Starter plan x 8 seats (Oct 2026)",
+        "amount": 9600,
+        "price": "price_syn_a_0001",
+        "quantity": 8,
+        "unit_amount": 1200,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 9600,
+    "tax": 0,
+    "total": 9600,
+    "amount_paid": 9600,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0006",
+    "number": "A-202611-0006",
+    "customer": "cus_syn_a_0002",
+    "subscription": "sub_syn_a_0002",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0007",
+        "description": "Starter plan x 8 seats (Nov 2026)",
+        "amount": 9600,
+        "price": "price_syn_a_0001",
+        "quantity": 8,
+        "unit_amount": 1200,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 9600,
+    "tax": 0,
+    "total": 9600,
+    "amount_paid": 19200,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0007",
+    "number": "A-202612-0007",
+    "customer": "cus_syn_a_0002",
+    "subscription": "sub_syn_a_0002",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0008",
+        "description": "Starter plan x 8 seats (Dec 2026)",
+        "amount": 9600,
+        "price": "price_syn_a_0001",
+        "quantity": 8,
+        "unit_amount": 1200,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 9600,
+    "tax": 0,
+    "total": 9600,
+    "amount_paid": 9600,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0008",
+    "number": "A-202610-0008",
+    "customer": "cus_syn_a_0003",
+    "subscription": "sub_syn_a_0003",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0009",
+        "description": "Team plan x 10 seats (Oct 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0009",
+    "number": "A-202611-0009",
+    "customer": "cus_syn_a_0003",
+    "subscription": "sub_syn_a_0003",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0010",
+        "description": "Team plan x 10 seats (Nov 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0010",
+    "number": "A-202612-0010",
+    "customer": "cus_syn_a_0003",
+    "subscription": "sub_syn_a_0003",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0011",
+        "description": "Team plan x 16 seats (Dec 2026)",
+        "amount": 40000,
+        "price": "price_syn_a_0002",
+        "quantity": 16,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 40000,
+    "tax": 0,
+    "total": 40000,
+    "amount_paid": 40000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0011",
+    "number": "A-202611-0011",
+    "customer": "cus_syn_a_0003",
+    "subscription": "sub_syn_a_0003",
+    "created": "2026-11-05",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0012",
+        "description": "Remaining time on Team x 6 after 05 Nov 2026",
+        "amount": 13000,
+        "price": "price_syn_a_0002",
+        "quantity": 6,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-11-05",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "remaining_days": 26
+        }
+      }
+    ],
+    "subtotal": 13000,
+    "tax": 0,
+    "total": 13000,
+    "amount_paid": 13000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0012",
+    "number": "A-202610-0012",
+    "customer": "cus_syn_a_0004",
+    "subscription": "sub_syn_a_0004",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0013",
+        "description": "Business plan x 5 seats (Oct 2026)",
+        "amount": 20000,
+        "price": "price_syn_a_0003",
+        "quantity": 5,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 20000,
+    "tax": 0,
+    "total": 20000,
+    "amount_paid": 20000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0013",
+    "number": "A-202611-0013",
+    "customer": "cus_syn_a_0004",
+    "subscription": "sub_syn_a_0004",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0014",
+        "description": "Business plan x 5 seats (Nov 2026)",
+        "amount": 20000,
+        "price": "price_syn_a_0003",
+        "quantity": 5,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 20000,
+    "tax": 0,
+    "total": 20000,
+    "amount_paid": 20000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0014",
+    "number": "A-202612-0014",
+    "customer": "cus_syn_a_0004",
+    "subscription": "sub_syn_a_0004",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0015",
+        "description": "Business plan x 5 seats (Dec 2026)",
+        "amount": 20000,
+        "price": "price_syn_a_0003",
+        "quantity": 5,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 20000,
+    "tax": 0,
+    "total": 20000,
+    "amount_paid": 20000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0015",
+    "number": "A-202610-0015",
+    "customer": "cus_syn_a_0005",
+    "subscription": "sub_syn_a_0005",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0016",
+        "description": "Team plan x 12 seats (Oct 2026)",
+        "amount": 30000,
+        "price": "price_syn_a_0002",
+        "quantity": 12,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 30000,
+    "tax": 0,
+    "total": 30000,
+    "amount_paid": 30000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0016",
+    "number": "A-202611-0016",
+    "customer": "cus_syn_a_0005",
+    "subscription": "sub_syn_a_0005",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0017",
+        "description": "Team plan x 12 seats (Nov 2026)",
+        "amount": 30000,
+        "price": "price_syn_a_0002",
+        "quantity": 12,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 30000,
+    "tax": 0,
+    "total": 30000,
+    "amount_paid": 30000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0017",
+    "number": "A-202612-0017",
+    "customer": "cus_syn_a_0005",
+    "subscription": "sub_syn_a_0005",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0018",
+        "description": "Team plan x 10 seats (Dec 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0018",
+    "number": "A-202610-0018",
+    "customer": "cus_syn_a_0006",
+    "subscription": "sub_syn_a_0006",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0019",
+        "description": "Team plan x 6 seats (Oct 2026)",
+        "amount": 15000,
+        "price": "price_syn_a_0002",
+        "quantity": 6,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 15000,
+    "tax": 0,
+    "total": 15000,
+    "amount_paid": 15000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0019",
+    "number": "A-202611-0019",
+    "customer": "cus_syn_a_0006",
+    "subscription": "sub_syn_a_0006",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0020",
+        "description": "Business plan x 6 seats (Nov 2026)",
+        "amount": 24000,
+        "price": "price_syn_a_0003",
+        "quantity": 6,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 24000,
+    "tax": 0,
+    "total": 24000,
+    "amount_paid": 24000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0020",
+    "number": "A-202612-0020",
+    "customer": "cus_syn_a_0006",
+    "subscription": "sub_syn_a_0006",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0021",
+        "description": "Business plan x 6 seats (Dec 2026)",
+        "amount": 24000,
+        "price": "price_syn_a_0003",
+        "quantity": 6,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 24000,
+    "tax": 0,
+    "total": 24000,
+    "amount_paid": 24000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0021",
+    "number": "A-202610-0021",
+    "customer": "cus_syn_a_0006",
+    "subscription": "sub_syn_a_0006",
+    "created": "2026-10-10",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0022",
+        "description": "Unused time on Team x 6 after 10 Oct 2026",
+        "amount": -11000,
+        "price": "price_syn_a_0002",
+        "quantity": 6,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-10-10",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "remaining_days": 22
+        }
+      },
+      {
+        "id": "il_syn_a_0023",
+        "description": "Remaining time on Business x 6 after 10 Oct 2026",
+        "amount": 17600,
+        "price": "price_syn_a_0003",
+        "quantity": 6,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-10-10",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "remaining_days": 22
+        }
+      }
+    ],
+    "subtotal": 6600,
+    "tax": 0,
+    "total": 6600,
+    "amount_paid": 6600,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0022",
+    "number": "A-202610-0022",
+    "customer": "cus_syn_a_0007",
+    "subscription": "sub_syn_a_0007",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0024",
+        "description": "Team plan x 10 seats (Oct 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0023",
+    "number": "A-202611-0023",
+    "customer": "cus_syn_a_0007",
+    "subscription": "sub_syn_a_0007",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0025",
+        "description": "Team plan x 10 seats (Nov 2026)",
+        "amount": 25000,
+        "price": "price_syn_a_0002",
+        "quantity": 10,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 25000,
+    "tax": 0,
+    "total": 25000,
+    "amount_paid": 25000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0024",
+    "number": "A-202612-0024",
+    "customer": "cus_syn_a_0007",
+    "subscription": "sub_syn_a_0007",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0026",
+        "description": "Team plan x 12 seats (Dec 2026)",
+        "amount": 30000,
+        "price": "price_syn_a_0002",
+        "quantity": 12,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 30000,
+    "tax": 0,
+    "total": 30000,
+    "amount_paid": 30000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0025",
+    "number": "A-202611-0025",
+    "customer": "cus_syn_a_0007",
+    "subscription": "sub_syn_a_0007",
+    "created": "2026-11-09",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0027",
+        "description": "Remaining time on Team x 2 after 09 Nov 2026",
+        "amount": 3667,
+        "price": "price_syn_a_0002",
+        "quantity": 2,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-11-09",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "remaining_days": 22
+        }
+      }
+    ],
+    "subtotal": 3667,
+    "tax": 0,
+    "total": 3667,
+    "amount_paid": 3667,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0026",
+    "number": "A-202610-0026",
+    "customer": "cus_syn_a_0008",
+    "subscription": "sub_syn_a_0008",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0028",
+        "description": "Business plan x 6 seats (Oct 2026)",
+        "amount": 24000,
+        "price": "price_syn_a_0003",
+        "quantity": 6,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 24000,
+    "tax": 0,
+    "total": 24000,
+    "amount_paid": 24000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0027",
+    "number": "A-202611-0027",
+    "customer": "cus_syn_a_0008",
+    "subscription": "sub_syn_a_0008",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0029",
+        "description": "Business plan x 6 seats (Nov 2026)",
+        "amount": 24000,
+        "price": "price_syn_a_0003",
+        "quantity": 6,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 24000,
+    "tax": 0,
+    "total": 24000,
+    "amount_paid": 24000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0028",
+    "number": "A-202612-0028",
+    "customer": "cus_syn_a_0008",
+    "subscription": "sub_syn_a_0008",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0030",
+        "description": "Business plan x 6 seats (Dec 2026)",
+        "amount": 24000,
+        "price": "price_syn_a_0003",
+        "quantity": 6,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 24000,
+    "tax": 0,
+    "total": 24000,
+    "amount_paid": 24000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0029",
+    "number": "A-202610-0029",
+    "customer": "cus_syn_a_0009",
+    "subscription": "sub_syn_a_0009",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0031",
+        "description": "Business plan x 11 seats (Oct 2026)",
+        "amount": 44000,
+        "price": "price_syn_a_0003",
+        "quantity": 11,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 44000,
+    "tax": 0,
+    "total": 44000,
+    "amount_paid": 44000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0030",
+    "number": "A-202611-0030",
+    "customer": "cus_syn_a_0009",
+    "subscription": "sub_syn_a_0009",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0032",
+        "description": "Business plan x 11 seats (Nov 2026)",
+        "amount": 44000,
+        "price": "price_syn_a_0003",
+        "quantity": 11,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 44000,
+    "tax": 0,
+    "total": 44000,
+    "amount_paid": 44000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0031",
+    "number": "A-202612-0031",
+    "customer": "cus_syn_a_0009",
+    "subscription": "sub_syn_a_0009",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0033",
+        "description": "Business plan x 11 seats (Dec 2026)",
+        "amount": 44000,
+        "price": "price_syn_a_0003",
+        "quantity": 11,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 44000,
+    "tax": 0,
+    "total": 44000,
+    "amount_paid": 44000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0032",
+    "number": "A-202610-0032",
+    "customer": "cus_syn_a_0010",
+    "subscription": "sub_syn_a_0010",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0034",
+        "description": "Business plan x 20 seats (Oct 2026)",
+        "amount": 80000,
+        "price": "price_syn_a_0003",
+        "quantity": 20,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 80000,
+    "tax": 0,
+    "total": 80000,
+    "amount_paid": 80000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0033",
+    "number": "A-202611-0033",
+    "customer": "cus_syn_a_0010",
+    "subscription": "sub_syn_a_0010",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0035",
+        "description": "Business plan x 20 seats (Nov 2026)",
+        "amount": 80000,
+        "price": "price_syn_a_0003",
+        "quantity": 20,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 80000,
+    "tax": 0,
+    "total": 80000,
+    "amount_paid": 80000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0034",
+    "number": "A-202612-0034",
+    "customer": "cus_syn_a_0010",
+    "subscription": "sub_syn_a_0010",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0036",
+        "description": "Business plan x 20 seats (Dec 2026)",
+        "amount": 80000,
+        "price": "price_syn_a_0003",
+        "quantity": 20,
+        "unit_amount": 4000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 80000,
+    "tax": 0,
+    "total": 80000,
+    "amount_paid": 80000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0035",
+    "number": "A-202610-0035",
+    "customer": "cus_syn_a_0011",
+    "subscription": "sub_syn_a_0011",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0037",
+        "description": "Starter plan x 7 seats (Oct 2026)",
+        "amount": 8400,
+        "price": "price_syn_a_0001",
+        "quantity": 7,
+        "unit_amount": 1200,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 8400,
+    "tax": 0,
+    "total": 8400,
+    "amount_paid": 8400,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0036",
+    "number": "A-202611-0036",
+    "customer": "cus_syn_a_0011",
+    "subscription": "sub_syn_a_0011",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0038",
+        "description": "Starter plan x 7 seats (Nov 2026)",
+        "amount": 8400,
+        "price": "price_syn_a_0001",
+        "quantity": 7,
+        "unit_amount": 1200,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 8400,
+    "tax": 0,
+    "total": 8400,
+    "amount_paid": 8400,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0037",
+    "number": "A-202612-0037",
+    "customer": "cus_syn_a_0011",
+    "subscription": "sub_syn_a_0011",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0039",
+        "description": "Starter plan x 7 seats (Dec 2026)",
+        "amount": 8400,
+        "price": "price_syn_a_0001",
+        "quantity": 7,
+        "unit_amount": 1200,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 8400,
+    "tax": 0,
+    "total": 8400,
+    "amount_paid": 8400,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0038",
+    "number": "A-202610-0038",
+    "customer": "cus_syn_a_0012",
+    "subscription": "sub_syn_a_0012",
+    "created": "2026-10-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0040",
+        "description": "Team plan x 6 seats (Oct 2026)",
+        "amount": 15000,
+        "price": "price_syn_a_0002",
+        "quantity": 6,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 15000,
+    "tax": 0,
+    "total": 15000,
+    "amount_paid": 15000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0039",
+    "number": "A-202611-0039",
+    "customer": "cus_syn_a_0012",
+    "subscription": "sub_syn_a_0012",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0041",
+        "description": "Team plan x 6 seats (Nov 2026)",
+        "amount": 15000,
+        "price": "price_syn_a_0002",
+        "quantity": 6,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 15000,
+    "tax": 0,
+    "total": 15000,
+    "amount_paid": 15000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_a_0040",
+    "number": "A-202612-0040",
+    "customer": "cus_syn_a_0012",
+    "subscription": "sub_syn_a_0012",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_a_0042",
+        "description": "Team plan x 6 seats (Dec 2026)",
+        "amount": 15000,
+        "price": "price_syn_a_0002",
+        "quantity": 6,
+        "unit_amount": 2500,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 15000,
+    "tax": 0,
+    "total": 15000,
+    "amount_paid": 15000,
+    "status": "paid",
+    "description": null
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "sub_syn_a_0001",
+    "customer": "cus_syn_a_0001",
+    "status": "active",
+    "start_date": "2026-06-01",
+    "items": [
+      {
+        "price": "price_syn_a_0003",
+        "quantity": 10
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-06-01",
+        "change": "created",
+        "plan": "team",
+        "seats": 10
+      },
+      {
+        "date": "2026-12-03",
+        "change": "upgrade",
+        "from": "team",
+        "to": "business",
+        "seats": 10,
+        "actor": "admin@customer",
+        "effective": "immediate"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_a_0002",
+    "customer": "cus_syn_a_0002",
+    "status": "active",
+    "start_date": "2026-03-01",
+    "items": [
+      {
+        "price": "price_syn_a_0001",
+        "quantity": 8
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_a_0003",
+    "customer": "cus_syn_a_0003",
+    "status": "active",
+    "start_date": "2026-02-01",
+    "items": [
+      {
+        "price": "price_syn_a_0002",
+        "quantity": 16
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-02-01",
+        "change": "created",
+        "plan": "team",
+        "seats": 10
+      },
+      {
+        "date": "2026-11-05",
+        "change": "seats_added",
+        "from_seats": 10,
+        "to_seats": 16,
+        "actor": "it-admin@customer",
+        "effective": "immediate"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_a_0004",
+    "customer": "cus_syn_a_0004",
+    "status": "active",
+    "start_date": "2026-05-01",
+    "items": [
+      {
+        "price": "price_syn_a_0001",
+        "quantity": 5
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-05-01",
+        "change": "created",
+        "plan": "business",
+        "seats": 5
+      },
+      {
+        "date": "2026-11-12",
+        "change": "downgrade_scheduled",
+        "from": "business",
+        "to": "starter",
+        "seats": 5,
+        "effective": "2026-12-01",
+        "actor": "owner@customer"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_a_0005",
+    "customer": "cus_syn_a_0005",
+    "status": "active",
+    "start_date": "2026-07-01",
+    "items": [
+      {
+        "price": "price_syn_a_0002",
+        "quantity": 10
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-07-01",
+        "change": "created",
+        "plan": "team",
+        "seats": 12
+      },
+      {
+        "date": "2026-10-28",
+        "change": "seats_removed",
+        "from_seats": 12,
+        "to_seats": 10,
+        "effective": "next_invoice",
+        "actor": "owner@customer"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_a_0006",
+    "customer": "cus_syn_a_0006",
+    "status": "active",
+    "start_date": "2026-04-01",
+    "items": [
+      {
+        "price": "price_syn_a_0003",
+        "quantity": 6
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-04-01",
+        "change": "created",
+        "plan": "team",
+        "seats": 6
+      },
+      {
+        "date": "2026-10-10",
+        "change": "upgrade",
+        "from": "team",
+        "to": "business",
+        "seats": 6,
+        "effective": "immediate",
+        "actor": "admin@customer"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_a_0007",
+    "customer": "cus_syn_a_0007",
+    "status": "active",
+    "start_date": "2026-01-01",
+    "items": [
+      {
+        "price": "price_syn_a_0002",
+        "quantity": 12
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-01-01",
+        "change": "created",
+        "plan": "team",
+        "seats": 10
+      },
+      {
+        "date": "2026-11-09",
+        "change": "seats_added",
+        "from_seats": 10,
+        "to_seats": 12,
+        "effective": "immediate",
+        "actor": "admin@customer"
+      }
+    ]
+  },
+  {
+    "id": "sub_syn_a_0008",
+    "customer": "cus_syn_a_0008",
+    "status": "active",
+    "start_date": "2026-09-01",
+    "items": [
+      {
+        "price": "price_syn_a_0003",
+        "quantity": 6
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_a_0009",
+    "customer": "cus_syn_a_0009",
+    "status": "active",
+    "start_date": "2026-06-01",
+    "items": [
+      {
+        "price": "price_syn_a_0003",
+        "quantity": 11
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_a_0010",
+    "customer": "cus_syn_a_0010",
+    "status": "active",
+    "start_date": "2026-03-01",
+    "items": [
+      {
+        "price": "price_syn_a_0003",
+        "quantity": 20
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_a_0011",
+    "customer": "cus_syn_a_0011",
+    "status": "active",
+    "start_date": "2026-04-01",
+    "items": [
+      {
+        "price": "price_syn_a_0001",
+        "quantity": 7
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_a_0012",
+    "customer": "cus_syn_a_0012",
+    "status": "active",
+    "start_date": "2026-03-01",
+    "items": [
+      {
+        "price": "price_syn_a_0002",
+        "quantity": 6
+      }
+    ],
+    "history": []
+  }
+]

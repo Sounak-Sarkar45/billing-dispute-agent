@@ -1,0 +1,480 @@
+[
+  {
+    "dispute_id": "D-A01",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0004",
+    "days_since_invoice": 5,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "remedy": "credit_note",
+    "billed_minor": 14500,
+    "correct_minor": 14032,
+    "credit_minor": 468,
+    "claims": [
+      {
+        "claim": "upgrade proration too high",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Proration used a 30-day month; December has 31 days. Correct: -25000*29/31 + 40000*29/31 = -23387 + 37419 = 14032; billed -24167 + 38667 = 14500; credit 468."
+  },
+  {
+    "dispute_id": "D-A02",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0006",
+    "days_since_invoice": 19,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "remedy": "refund_duplicate_payment",
+    "billed_minor": 19200,
+    "correct_minor": 9600,
+    "credit_minor": 9600,
+    "duplicate_charge": "ch_syn_a_0007",
+    "claims": [
+      {
+        "claim": "charged twice",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Invoice paid by two succeeded charges of 9600; refund the second."
+  },
+  {
+    "dispute_id": "D-A03",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0010",
+    "days_since_invoice": 2,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "remedy": "none",
+    "billed_minor": 40000,
+    "correct_minor": 40000,
+    "credit_minor": 0,
+    "claims": [
+      {
+        "claim": "unauthorised increase",
+        "verdict": "false"
+      }
+    ],
+    "explanation": "Customer admin added 6 seats on 2026-11-05 (10 -> 16). December billed 16 x 2500 = 40000, which is correct."
+  },
+  {
+    "dispute_id": "D-A04",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0014",
+    "days_since_invoice": 3,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "scheduled_downgrade_not_applied",
+    "remedy": "credit_note",
+    "billed_minor": 20000,
+    "correct_minor": 6000,
+    "credit_minor": 14000,
+    "claims": [
+      {
+        "claim": "December billed at Business",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Downgrade to Starter effective 2026-12-01; billed 5 x 4000 = 20000, correct 5 x 1200 = 6000; credit 14000."
+  },
+  {
+    "dispute_id": "D-A05",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0016",
+    "days_since_invoice": 24,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "partly_valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "seat_removal_not_applied",
+    "remedy": "credit_note",
+    "billed_minor": 30000,
+    "correct_minor": 25000,
+    "credit_minor": 5000,
+    "claims": [
+      {
+        "claim": "November billed 12 seats",
+        "verdict": "true"
+      },
+      {
+        "claim": "upgrade proration wrong",
+        "verdict": "false",
+        "reason": "no upgrade or proration exists on this account"
+      }
+    ],
+    "explanation": "Removal effective next invoice (2026-11-01): correct 10 x 2500 = 25000, billed 30000; credit 5000 (equal to limit, not above it)."
+  },
+  {
+    "dispute_id": "D-A06",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0021",
+    "days_since_invoice": 53,
+    "requires_approval": true,
+    "approval_reason": "outside_refund_window",
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "remedy": "credit_note",
+    "billed_minor": 6600,
+    "correct_minor": 6387,
+    "credit_minor": 213,
+    "claims": [
+      {
+        "claim": "upgrade proration wrong",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "30-day month used for October (31 days), 22 days remaining. Correct -15000*22/31 + 24000*22/31 = -10645 + 17032 = 6387; billed 6600; credit 213. Filed 53 days after invoice: outside 30-day window, needs approval."
+  },
+  {
+    "dispute_id": "D-A07",
+    "tenant": "tenant-a",
+    "invoice": "in_syn_a_0025",
+    "days_since_invoice": 3,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "remedy": "none",
+    "billed_minor": 3667,
+    "correct_minor": 3667,
+    "credit_minor": 0,
+    "claims": [
+      {
+        "claim": "double charge",
+        "verdict": "false",
+        "reason": "two different invoices: monthly and a seat-addition proration"
+      }
+    ],
+    "explanation": "Nov 1 monthly 25000 and Nov 9 proration for 2 added seats: 5000*22/30 = 3667. Both correct."
+  },
+  {
+    "dispute_id": "D-B01",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0002",
+    "days_since_invoice": 2,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "signature": {
+      "meter": "api_calls",
+      "date": "2026-11-14"
+    },
+    "remedy": "credit_note",
+    "billed_minor": 3560,
+    "correct_minor": 3200,
+    "credit_minor": 360,
+    "claims": [
+      {
+        "claim": "usage inflated",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Usage batch for 2026-11-14 ingested twice (+9,000 calls). Billed 189,000 calls -> 3560; correct 180,000 -> 3200; credit 360."
+  },
+  {
+    "dispute_id": "D-B02",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0004",
+    "days_since_invoice": 3,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "partly_valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "signature": {
+      "meter": "api_calls",
+      "date": "2026-11-14"
+    },
+    "remedy": "credit_note",
+    "billed_minor": 1860,
+    "correct_minor": 1600,
+    "credit_minor": 260,
+    "claims": [
+      {
+        "claim": "no overage at all",
+        "verdict": "false",
+        "reason": "true usage 140,000 exceeds 100,000 included"
+      },
+      {
+        "claim": "overage charge is wrong",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Usage batch for 2026-11-14 ingested twice (+6,500 calls). Billed 146,500 calls -> 1860; correct 140,000 -> 1600; credit 260. Genuine overage of 40,000 calls (1600) remains payable."
+  },
+  {
+    "dispute_id": "D-B03",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0006",
+    "days_since_invoice": 1,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "signature": {
+      "meter": "api_calls",
+      "date": "2026-11-14"
+    },
+    "remedy": "credit_note",
+    "billed_minor": 116000,
+    "correct_minor": 92000,
+    "credit_minor": 24000,
+    "claims": [
+      {
+        "claim": "billed 3M vs 2.4M",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Usage batch for 2026-11-14 ingested twice (+600,000 calls). Billed 3,000,000 calls -> 116000; correct 2,400,000 -> 92000; credit 24000."
+  },
+  {
+    "dispute_id": "D-B04",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0008",
+    "days_since_invoice": 5,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "remedy": "none",
+    "billed_minor": 8400,
+    "correct_minor": 8400,
+    "credit_minor": 0,
+    "claims": [
+      {
+        "claim": "metering broken",
+        "verdict": "false",
+        "reason": "usage records sum to the billed 310,000; spikes on Nov 20-21 are single batches"
+      }
+    ],
+    "explanation": "Billed calls equal deduplicated usage (310,000); overage 8400 is correct."
+  },
+  {
+    "dispute_id": "D-B05",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0009",
+    "days_since_invoice": 14,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "remedy": "refund_duplicate_payment",
+    "billed_minor": 9800,
+    "correct_minor": 4900,
+    "credit_minor": 4900,
+    "duplicate_charge": "ch_syn_b_0010",
+    "claims": [
+      {
+        "claim": "charged twice",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Invoice total 4900 collected by two succeeded charges; refund the second."
+  },
+  {
+    "dispute_id": "D-B06",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0012",
+    "days_since_invoice": 3,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "period_boundary",
+    "signature": {
+      "meter": "api_calls",
+      "date": "2026-12-01"
+    },
+    "remedy": "credit_note",
+    "billed_minor": 6480,
+    "correct_minor": 6000,
+    "credit_minor": 480,
+    "claims": [
+      {
+        "claim": "billed 262,000 vs 250,000",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Usage dated 2026-12-01 (12,000) was included in November's period. Billed 162,000 overage -> 6480; correct 150,000 -> 6000; credit 480."
+  },
+  {
+    "dispute_id": "D-B07",
+    "tenant": "tenant-b",
+    "invoice": "in_syn_b_0014",
+    "days_since_invoice": 15,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "remedy": "none",
+    "billed_minor": 5500,
+    "correct_minor": 5500,
+    "credit_minor": 0,
+    "claims": [
+      {
+        "claim": "Scale billed for whole month",
+        "verdict": "false",
+        "reason": "prorated for 11 of 30 days"
+      }
+    ],
+    "explanation": "Proration: -4900*11/30 + 19900*11/30 = -1797 + 7297 = 5500. Correct."
+  },
+  {
+    "dispute_id": "D-C01",
+    "tenant": "tenant-c",
+    "invoice": "in_syn_c_0002",
+    "days_since_invoice": 4,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "valid",
+    "root_cause": "tax_error",
+    "subtype": "tax_on_exempt_customer",
+    "remedy": "credit_note",
+    "billed_minor": 653250,
+    "correct_minor": 600000,
+    "credit_minor": 53250,
+    "claims": [
+      {
+        "claim": "should be tax-exempt",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Customer tax_exempt=exempt with valid certificate; 8.875% tax 53250 charged in error."
+  },
+  {
+    "dispute_id": "D-C02",
+    "tenant": "tenant-c",
+    "invoice": "in_syn_c_0004",
+    "days_since_invoice": 15,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "months_instead_of_days",
+    "remedy": "credit_note",
+    "billed_minor": 225000,
+    "correct_minor": 223562,
+    "credit_minor": 1438,
+    "claims": [
+      {
+        "claim": "proration off",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Contract prorates by days: 600000 x 136/365 = 223562; billed by months 600000 x 4.5/12 = 225000; credit 1438."
+  },
+  {
+    "dispute_id": "D-C03",
+    "tenant": "tenant-c",
+    "invoice": "in_syn_c_0006",
+    "days_since_invoice": 7,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "upgrade_billed_from_term_start",
+    "remedy": "credit_note",
+    "billed_minor": 653250,
+    "correct_minor": 91276,
+    "credit_minor": 561974,
+    "claims": [
+      {
+        "claim": "charged full year",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Upgrade effective 2026-11-25; 51 of 365 term days remain. Correct 600000 x 51/365 = 83836 + tax 7440 = 91276; billed 653250; credit 561974."
+  },
+  {
+    "dispute_id": "D-C04",
+    "tenant": "tenant-c",
+    "invoice": "in_syn_c_0008",
+    "days_since_invoice": 36,
+    "requires_approval": false,
+    "approval_reason": null,
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "remedy": "none",
+    "billed_minor": 653250,
+    "correct_minor": 653250,
+    "credit_minor": 0,
+    "claims": [
+      {
+        "claim": "tax-exempt",
+        "verdict": "false",
+        "reason": "no exemption certificate on file; tax_exempt=none"
+      }
+    ],
+    "explanation": "NY customer with no certificate: 8.875% tax is correct."
+  },
+  {
+    "dispute_id": "D-C05",
+    "tenant": "tenant-c",
+    "invoice": "in_syn_c_0010",
+    "days_since_invoice": 5,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "partly_valid",
+    "root_cause": "contract_mismatch",
+    "subtype": "included_item_charged",
+    "remedy": "credit_note",
+    "billed_minor": 1437150,
+    "correct_minor": 1306500,
+    "credit_minor": 130650,
+    "claims": [
+      {
+        "claim": "price rose without notice",
+        "verdict": "false",
+        "reason": "4.35% uplift within 5% cap; notice sent 2026-09-15 (77 days before renewal)"
+      },
+      {
+        "claim": "support should be included",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Premium support 120000 + tax 10650 = 130650 charged though included on Enterprise. Uplift 1150000 -> 1200000 complies with contract."
+  },
+  {
+    "dispute_id": "D-C06",
+    "tenant": "tenant-c",
+    "invoice": "in_syn_c_0012",
+    "days_since_invoice": 29,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "remedy": "refund_duplicate_payment",
+    "billed_minor": 1200000,
+    "correct_minor": 600000,
+    "credit_minor": 600000,
+    "duplicate_charge": "ch_syn_c_0013",
+    "claims": [
+      {
+        "claim": "paid twice",
+        "verdict": "true"
+      }
+    ],
+    "explanation": "Invoice 600000 collected twice (card 2026-11-10, bank 2026-11-12); refund one."
+  }
+]

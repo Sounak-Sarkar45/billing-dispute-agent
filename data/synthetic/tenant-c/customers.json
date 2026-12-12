@@ -1,0 +1,162 @@
+[
+  {
+    "id": "cus_syn_c_0001",
+    "name": "Saffron Logistics",
+    "email": "billing@saffronlogistics.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "exempt",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0002",
+    "name": "Lumen Collective",
+    "email": "billing@lumencollective.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0003",
+    "name": "Cedar Works",
+    "email": "billing@cedarworks.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0004",
+    "name": "Harbor Labs",
+    "email": "billing@harborlabs.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "discover",
+          "last4": "1117"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0005",
+    "name": "Tidewater Collective",
+    "email": "billing@tidewatercollective.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0006",
+    "name": "Vantage Media",
+    "email": "billing@vantagemedia.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0007",
+    "name": "Pioneer Media",
+    "email": "billing@pioneermedia.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0008",
+    "name": "Vantage Systems",
+    "email": "billing@vantagesystems.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "discover",
+          "last4": "1117"
+        }
+      }
+    },
+    "metadata": {}
+  }
+]

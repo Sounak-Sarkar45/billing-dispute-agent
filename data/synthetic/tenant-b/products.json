@@ -1,0 +1,14 @@
+[
+  {
+    "id": "prod_syn_b_0001",
+    "name": "Growth platform fee"
+  },
+  {
+    "id": "prod_syn_b_0002",
+    "name": "Scale platform fee"
+  },
+  {
+    "id": "prod_syn_b_0003",
+    "name": "API calls (overage)"
+  }
+]

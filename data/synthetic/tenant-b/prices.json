@@ -1,0 +1,41 @@
+[
+  {
+    "id": "price_syn_b_0001",
+    "lookup_key": "growth_base",
+    "product": "prod_syn_b_0001",
+    "currency": "usd",
+    "unit_amount": 4900,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "month",
+      "usage_type": "licensed"
+    },
+    "nickname": "Growth platform fee"
+  },
+  {
+    "id": "price_syn_b_0002",
+    "lookup_key": "scale_base",
+    "product": "prod_syn_b_0002",
+    "currency": "usd",
+    "unit_amount": 19900,
+    "unit_amount_decimal": null,
+    "recurring": {
+      "interval": "month",
+      "usage_type": "licensed"
+    },
+    "nickname": "Scale platform fee"
+  },
+  {
+    "id": "price_syn_b_0003",
+    "lookup_key": "api_calls",
+    "product": "prod_syn_b_0003",
+    "currency": "usd",
+    "unit_amount": null,
+    "unit_amount_decimal": "0.04",
+    "recurring": {
+      "interval": "month",
+      "usage_type": "metered"
+    },
+    "nickname": "API calls (overage)"
+  }
+]

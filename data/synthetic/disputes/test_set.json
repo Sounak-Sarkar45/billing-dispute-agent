@@ -1,0 +1,202 @@
+[
+  {
+    "dispute_id": "D-A01",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0001",
+    "invoice": "in_syn_a_0004",
+    "filed_at": "2026-12-08",
+    "channel": "support_console",
+    "subject": "Upgrade charge looks too high",
+    "message": "Hi, we moved from Team to Business on December 3rd for our 10 seats. The upgrade charge seems higher than it should be for the rest of the month. Can you check it?"
+  },
+  {
+    "dispute_id": "D-A02",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0002",
+    "invoice": "in_syn_a_0006",
+    "filed_at": "2026-11-20",
+    "channel": "support_console",
+    "subject": "Charged twice on Nov 1",
+    "message": "I see two charges of $96.00 on November 1st on our card. We only have one subscription."
+  },
+  {
+    "dispute_id": "D-A03",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0003",
+    "invoice": "in_syn_a_0010",
+    "filed_at": "2026-12-03",
+    "channel": "support_console",
+    "subject": "Bill jumped without approval",
+    "message": "Our bill jumped from $250 to $400 this month and nobody on our side approved an increase. Please reverse the difference."
+  },
+  {
+    "dispute_id": "D-A04",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0004",
+    "invoice": "in_syn_a_0014",
+    "filed_at": "2026-12-04",
+    "channel": "support_console",
+    "subject": "December billed at the old plan",
+    "message": "We downgraded to Starter in November (effective December 1) but the December invoice is still at the Business price."
+  },
+  {
+    "dispute_id": "D-A05",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0005",
+    "invoice": "in_syn_a_0016",
+    "filed_at": "2026-11-25",
+    "channel": "support_console",
+    "subject": "Seats and proration",
+    "message": "We reduced to 10 seats at the end of October but November still charged us for 12. I also think the proration on our upgrade was calculated wrong."
+  },
+  {
+    "dispute_id": "D-A06",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0006",
+    "invoice": "in_syn_a_0021",
+    "filed_at": "2026-12-02",
+    "channel": "support_console",
+    "subject": "October upgrade charge",
+    "message": "Looking back at our October upgrade to Business, the prorated charge doesn't match what your pricing page says. Can you recheck it?"
+  },
+  {
+    "dispute_id": "D-A07",
+    "tenant": "tenant-a",
+    "customer": "cus_syn_a_0007",
+    "invoice": "in_syn_a_0025",
+    "filed_at": "2026-11-12",
+    "channel": "support_console",
+    "subject": "Charged twice in November",
+    "message": "We were charged twice in November: $250 on the 1st and then another $36.67. Please refund the second charge."
+  },
+  {
+    "dispute_id": "D-B01",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0001",
+    "invoice": "in_syn_b_0002",
+    "filed_at": "2026-12-03",
+    "channel": "support_console",
+    "subject": "November API usage looks inflated",
+    "message": "Our own logs show about 180k API calls in November but you billed us for 189,000. Can you check the usage?"
+  },
+  {
+    "dispute_id": "D-B02",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0002",
+    "invoice": "in_syn_b_0004",
+    "filed_at": "2026-12-04",
+    "channel": "support_console",
+    "subject": "We never exceed our plan",
+    "message": "We never go over our 100k included calls, so the November overage charge should be zero. Please remove it."
+  },
+  {
+    "dispute_id": "D-B03",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0003",
+    "invoice": "in_syn_b_0006",
+    "filed_at": "2026-12-02",
+    "channel": "support_console",
+    "subject": "Overage far higher than expected",
+    "message": "We ran a large batch job on November 14 but our total for the month was 2.4M calls. You billed 3M. Please correct this."
+  },
+  {
+    "dispute_id": "D-B04",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0004",
+    "invoice": "in_syn_b_0008",
+    "filed_at": "2026-12-06",
+    "channel": "support_console",
+    "subject": "Overage is wrong",
+    "message": "Our November overage is way above normal. We think your metering is broken."
+  },
+  {
+    "dispute_id": "D-B05",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0005",
+    "invoice": "in_syn_b_0009",
+    "filed_at": "2026-11-15",
+    "channel": "support_console",
+    "subject": "Two charges for the same invoice",
+    "message": "Our card shows $49.00 on Nov 1 and again on Nov 2. We should only pay once."
+  },
+  {
+    "dispute_id": "D-B06",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0006",
+    "invoice": "in_syn_b_0012",
+    "filed_at": "2026-12-04",
+    "channel": "support_console",
+    "subject": "November usage includes December?",
+    "message": "Our dashboard shows 250,000 calls for November, but the invoice says 262,000."
+  },
+  {
+    "dispute_id": "D-B07",
+    "tenant": "tenant-b",
+    "customer": "cus_syn_b_0007",
+    "invoice": "in_syn_b_0014",
+    "filed_at": "2026-12-05",
+    "channel": "support_console",
+    "subject": "Charged Scale for all of November",
+    "message": "We upgraded to Scale on November 20 but it looks like you charged us Scale for the whole month."
+  },
+  {
+    "dispute_id": "D-C01",
+    "tenant": "tenant-c",
+    "customer": "cus_syn_c_0001",
+    "invoice": "in_syn_c_0002",
+    "filed_at": "2026-12-05",
+    "channel": "support_console",
+    "subject": "Sales tax on our renewal",
+    "message": "We are a registered nonprofit with a NY exemption certificate on file. Our renewal invoice includes sales tax, which last year's did not."
+  },
+  {
+    "dispute_id": "D-C02",
+    "tenant": "tenant-c",
+    "customer": "cus_syn_c_0002",
+    "invoice": "in_syn_c_0004",
+    "filed_at": "2026-12-01",
+    "channel": "support_console",
+    "subject": "Upgrade proration",
+    "message": "The upgrade charge from Pro to Enterprise looks slightly off compared with a day-based calculation."
+  },
+  {
+    "dispute_id": "D-C03",
+    "tenant": "tenant-c",
+    "customer": "cus_syn_c_0003",
+    "invoice": "in_syn_c_0006",
+    "filed_at": "2026-12-02",
+    "channel": "support_console",
+    "subject": "Upgrade charged for the full year",
+    "message": "We upgraded on November 25 but were charged the full annual difference plus tax."
+  },
+  {
+    "dispute_id": "D-C04",
+    "tenant": "tenant-c",
+    "customer": "cus_syn_c_0004",
+    "invoice": "in_syn_c_0008",
+    "filed_at": "2026-11-25",
+    "channel": "support_console",
+    "subject": "We should not pay sales tax",
+    "message": "As an education company we should be exempt from sales tax. Please refund the tax on our renewal."
+  },
+  {
+    "dispute_id": "D-C05",
+    "tenant": "tenant-c",
+    "customer": "cus_syn_c_0005",
+    "invoice": "in_syn_c_0010",
+    "filed_at": "2026-12-06",
+    "channel": "support_console",
+    "subject": "Renewal price and support charge",
+    "message": "Our renewal went up without notice and we were also charged for premium support, which is included in Enterprise."
+  },
+  {
+    "dispute_id": "D-C06",
+    "tenant": "tenant-c",
+    "customer": "cus_syn_c_0006",
+    "invoice": "in_syn_c_0012",
+    "filed_at": "2026-12-09",
+    "channel": "support_console",
+    "subject": "Renewal paid twice",
+    "message": "Our finance team paid the renewal by bank transfer and it was also charged to our card."
+  }
+]

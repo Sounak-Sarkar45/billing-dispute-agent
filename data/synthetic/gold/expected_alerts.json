@@ -1,0 +1,42 @@
+{
+  "alerts": [
+    {
+      "tenant": "tenant-b",
+      "signature": {
+        "root_cause": "metering_bug",
+        "subtype": "duplicate_ingestion",
+        "meter": "api_calls",
+        "date": "2026-11-14"
+      },
+      "disputes": [
+        "D-B01",
+        "D-B02",
+        "D-B03"
+      ],
+      "count": 3,
+      "threshold": 3,
+      "notify": [
+        "finance",
+        "engineering"
+      ],
+      "note": "A fourth EU customer had the same duplicate batch with no billing impact (under included calls)."
+    }
+  ],
+  "near_misses": [
+    {
+      "tenant": "tenant-a",
+      "signature": {
+        "root_cause": "proration_error",
+        "subtype": "wrong_period_days"
+      },
+      "disputes": [
+        "D-A01",
+        "D-A06"
+      ],
+      "count": 2,
+      "threshold": 3,
+      "expected": "no_alert",
+      "reason": "below threshold; D-A06 is also 53 days older than D-A01"
+    }
+  ]
+}

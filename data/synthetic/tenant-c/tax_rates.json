@@ -1,0 +1,9 @@
+[
+  {
+    "id": "txr_syn_c_0001",
+    "display_name": "Sales tax",
+    "jurisdiction": "US-NY",
+    "percentage": "8.875",
+    "inclusive": false
+  }
+]

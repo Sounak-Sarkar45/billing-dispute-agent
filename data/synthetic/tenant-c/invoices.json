@@ -1,0 +1,508 @@
+[
+  {
+    "id": "in_syn_c_0001",
+    "number": "C-202512-0001",
+    "customer": "cus_syn_c_0001",
+    "subscription": "sub_syn_c_0001",
+    "created": "2025-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0001",
+        "description": "Pro annual (01 Dec 2025 - 01 Dec 2026)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2025-12-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 0,
+    "total": 600000,
+    "amount_paid": 600000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0002",
+    "number": "C-202612-0002",
+    "customer": "cus_syn_c_0001",
+    "subscription": "sub_syn_c_0001",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0002",
+        "description": "Pro annual (01 Dec 2026 - 01 Dec 2027)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-12-01"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 53250
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 53250,
+    "total": 653250,
+    "amount_paid": 653250,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0003",
+    "number": "C-202604-0003",
+    "customer": "cus_syn_c_0002",
+    "subscription": "sub_syn_c_0002",
+    "created": "2026-04-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0003",
+        "description": "Pro annual (01 Apr 2026 - 01 Apr 2027)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-04-01",
+          "end": "2027-04-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 0,
+    "total": 600000,
+    "amount_paid": 600000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0004",
+    "number": "C-202611-0004",
+    "customer": "cus_syn_c_0002",
+    "subscription": "sub_syn_c_0002",
+    "created": "2026-11-16",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0004",
+        "description": "Upgrade Pro -> Enterprise, remaining term after 16 Nov 2026",
+        "amount": 225000,
+        "price": "price_syn_c_0002",
+        "quantity": 1,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-11-16",
+          "end": "2027-04-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "method": "remaining_months=4.5"
+        }
+      }
+    ],
+    "subtotal": 225000,
+    "tax": 0,
+    "total": 225000,
+    "amount_paid": 225000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0005",
+    "number": "C-202601-0005",
+    "customer": "cus_syn_c_0003",
+    "subscription": "sub_syn_c_0003",
+    "created": "2026-01-15",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0005",
+        "description": "Pro annual (15 Jan 2026 - 15 Jan 2027)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-01-15",
+          "end": "2027-01-15"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 53250
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 53250,
+    "total": 653250,
+    "amount_paid": 653250,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0006",
+    "number": "C-202611-0006",
+    "customer": "cus_syn_c_0003",
+    "subscription": "sub_syn_c_0003",
+    "created": "2026-11-25",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0006",
+        "description": "Upgrade Pro -> Enterprise (15 Jan 2026 - 15 Jan 2027)",
+        "amount": 600000,
+        "price": "price_syn_c_0002",
+        "quantity": 1,
+        "unit_amount": null,
+        "unit_amount_decimal": null,
+        "proration": true,
+        "period": {
+          "start": "2026-01-15",
+          "end": "2027-01-15"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 53250
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 53250,
+    "total": 653250,
+    "amount_paid": 653250,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0007",
+    "number": "C-202510-0007",
+    "customer": "cus_syn_c_0004",
+    "subscription": "sub_syn_c_0004",
+    "created": "2025-10-20",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0007",
+        "description": "Pro annual (20 Oct 2025 - 20 Oct 2026)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2025-10-20",
+          "end": "2026-10-20"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 53250
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 53250,
+    "total": 653250,
+    "amount_paid": 653250,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0008",
+    "number": "C-202610-0008",
+    "customer": "cus_syn_c_0004",
+    "subscription": "sub_syn_c_0004",
+    "created": "2026-10-20",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0008",
+        "description": "Pro annual (20 Oct 2026 - 20 Oct 2027)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-10-20",
+          "end": "2027-10-20"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 53250
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 53250,
+    "total": 653250,
+    "amount_paid": 653250,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0009",
+    "number": "C-202512-0009",
+    "customer": "cus_syn_c_0005",
+    "subscription": "sub_syn_c_0005",
+    "created": "2025-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0009",
+        "description": "Enterprise annual (01 Dec 2025 - 01 Dec 2026)",
+        "amount": 1150000,
+        "price": "price_syn_c_0002",
+        "quantity": 1,
+        "unit_amount": 1150000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2025-12-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 102063
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 1150000,
+    "tax": 102063,
+    "total": 1252063,
+    "amount_paid": 1252063,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0010",
+    "number": "C-202612-0010",
+    "customer": "cus_syn_c_0005",
+    "subscription": "sub_syn_c_0005",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0010",
+        "description": "Enterprise annual (01 Dec 2026 - 01 Dec 2027)",
+        "amount": 1200000,
+        "price": "price_syn_c_0002",
+        "quantity": 1,
+        "unit_amount": 1200000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-12-01"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 106500
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_c_0011",
+        "description": "Premium support (01 Dec 2026 - 01 Dec 2027)",
+        "amount": 120000,
+        "price": "price_syn_c_0003",
+        "quantity": 1,
+        "unit_amount": 120000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-12-01"
+        },
+        "tax_amounts": [
+          {
+            "tax_rate": "txr_syn_c_0001",
+            "amount": 10650
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 1320000,
+    "tax": 117150,
+    "total": 1437150,
+    "amount_paid": 1437150,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0011",
+    "number": "C-202511-0011",
+    "customer": "cus_syn_c_0006",
+    "subscription": "sub_syn_c_0006",
+    "created": "2025-11-10",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0012",
+        "description": "Pro annual (10 Nov 2025 - 10 Nov 2026)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2025-11-10",
+          "end": "2026-11-10"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 0,
+    "total": 600000,
+    "amount_paid": 600000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0012",
+    "number": "C-202611-0012",
+    "customer": "cus_syn_c_0006",
+    "subscription": "sub_syn_c_0006",
+    "created": "2026-11-10",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0013",
+        "description": "Pro annual (10 Nov 2026 - 10 Nov 2027)",
+        "amount": 600000,
+        "price": "price_syn_c_0001",
+        "quantity": 1,
+        "unit_amount": 600000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-10",
+          "end": "2027-11-10"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 600000,
+    "tax": 0,
+    "total": 600000,
+    "amount_paid": 1200000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0013",
+    "number": "C-202611-0013",
+    "customer": "cus_syn_c_0007",
+    "subscription": "sub_syn_c_0007",
+    "created": "2026-11-16",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0014",
+        "description": "Enterprise annual (16 Nov 2026 - 16 Nov 2027)",
+        "amount": 1200000,
+        "price": "price_syn_c_0002",
+        "quantity": 1,
+        "unit_amount": 1200000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-16",
+          "end": "2027-11-16"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 1200000,
+    "tax": 0,
+    "total": 1200000,
+    "amount_paid": 1200000,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_c_0014",
+    "number": "C-202606-0014",
+    "customer": "cus_syn_c_0008",
+    "subscription": "sub_syn_c_0008",
+    "created": "2026-06-14",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_c_0015",
+        "description": "Enterprise annual (14 Jun 2026 - 14 Jun 2027)",
+        "amount": 1200000,
+        "price": "price_syn_c_0002",
+        "quantity": 1,
+        "unit_amount": 1200000,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-06-14",
+          "end": "2027-06-14"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      }
+    ],
+    "subtotal": 1200000,
+    "tax": 0,
+    "total": 1200000,
+    "amount_paid": 1200000,
+    "status": "paid",
+    "description": null
+  }
+]

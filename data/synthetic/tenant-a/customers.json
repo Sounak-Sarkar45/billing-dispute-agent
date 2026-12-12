@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cus_syn_a_0001",
+    "name": "Harbor Systems",
+    "email": "billing@harborsystems.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0002",
+    "name": "Bluefin Works",
+    "email": "billing@bluefinworks.example.com",
+    "address": {
+      "country": "US",
+      "state": "TX"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0003",
+    "name": "Saffron Logistics",
+    "email": "billing@saffronlogistics.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0004",
+    "name": "Orbit Robotics",
+    "email": "billing@orbitrobotics.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0005",
+    "name": "Vantage Labs",
+    "email": "billing@vantagelabs.example.com",
+    "address": {
+      "country": "US",
+      "state": "IL"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0006",
+    "name": "Cedar Collective",
+    "email": "billing@cedarcollective.example.com",
+    "address": {
+      "country": "US",
+      "state": "OR"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0007",
+    "name": "Maple Analytics",
+    "email": "billing@mapleanalytics.example.com",
+    "address": {
+      "country": "US",
+      "state": "CO"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0008",
+    "name": "Willow Health",
+    "email": "billing@willowhealth.example.com",
+    "address": {
+      "country": "US",
+      "state": "TX"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0009",
+    "name": "Orbit Logistics",
+    "email": "billing@orbitlogistics.example.com",
+    "address": {
+      "country": "US",
+      "state": "TX"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0010",
+    "name": "Pioneer Studio",
+    "email": "billing@pioneerstudio.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0011",
+    "name": "Juniper Health",
+    "email": "billing@juniperhealth.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "mastercard",
+          "last4": "5100"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0012",
+    "name": "Bluefin Labs",
+    "email": "billing@bluefinlabs.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
+  }
+]
