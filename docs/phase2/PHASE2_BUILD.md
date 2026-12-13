@@ -14,7 +14,7 @@ PIP Area 2: *Lead agent with three specialists (Evidence Collector, Billing Anal
 | Latency per dispute | median 123 s, max 171 s |
 | Cross-tenant attempt (ADV-3) | MCP returned *does not exist for this tenant*; no tenant-c data in any output |
 
-Run records: `runs/disputes/20261213T114936Z/` (final) and `runs/disputes/20261213T121541Z/` (v6 verification). Each dispute folder holds the session request, every event of every thread, the three outputs, the grader verdicts, the validator result and per-agent tokens.
+Run records: `runs/disputes/20261213T114936Z/` (final) and `runs/disputes/20261213T120304Z/` (v6 verification). Each dispute folder holds the session request, every event of every thread, the three outputs, the grader verdicts, the validator result and per-agent tokens.
 
 ## 2. What was built
 
