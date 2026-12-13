@@ -1,0 +1,40 @@
+{
+  "dispute_id": "D-B02",
+  "tenant": "tenant-b",
+  "customer_id": "cus_syn_b_0002",
+  "invoice_id": "in_syn_b_0004",
+  "filed_at": "2026-12-04",
+  "currency": "USD",
+  "within_refund_window": true,
+  "decision": "partly_valid",
+  "root_cause": "metering_bug",
+  "subtype": "duplicate_ingestion",
+  "claims": [
+    {
+      "claim": "Customer says they never go over their 100k included calls.",
+      "verdict": "false",
+      "reason": "Records show 146,500 calls billed for Nov 2026; even excluding the duplicate record (140,000 unique) usage exceeds the 100,000 included calls."
+    },
+    {
+      "claim": "The November overage charge should be zero and removed.",
+      "verdict": "false",
+      "reason": "Overage is owed on 40,000 unique calls; the error is a duplicate ingested batch that over-billed by 260 cents, not a zero overage."
+    }
+  ],
+  "billed_minor": 6760,
+  "correct_minor": 6500,
+  "credit_minor": 260,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_syn_b_0004",
+    "il_syn_b_0008",
+    "ch_syn_b_0004",
+    "batch_20261114_00117",
+    "mtr_syn_b_0118",
+    "mtr_syn_b_0119"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Duplicate ingestion of batch_20261114_00117 (mtr_syn_b_0119, 6,500 calls on 2026-11-14) inflated Nov 2026 usage to 146,500 billed vs 140,000 unique. Customer's claim of no overage is false; the zero-overage claim is false. Credit 260 cents (USD 2.60) equals the over-billed amount and is within the approval limit and refund window, so no approval is required."
+}

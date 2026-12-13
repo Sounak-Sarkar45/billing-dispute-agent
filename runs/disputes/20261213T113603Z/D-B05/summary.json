@@ -1,0 +1,179 @@
+{
+  "dispute_id": "D-B05",
+  "tenant": "tenant-b",
+  "session_id": "sesn_018K5SZQSsysZadXbkWEem8H",
+  "stop_reason": "end_turn",
+  "elapsed_s": 128.7,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- AMOUNTS: credit_minor equals credit_candidate_minor; billed_minor and correct_minor match the finding; integers in cents (partially met): credit_minor = 4900 matches analysis credit_candidate_minor = 4900, and all values are integer cents. However billed_minor = 4900 and correct_minor = 4900, so billed minus correct = 0, which contradicts the 4900 credit. The analysis finding's formula is collected 9800 minus invoice total 4900, so billed_minor should reflect the 9800 actually collected. Internally inconsistent amounts.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Resolve billing dispute D-B05 (tenant-b, in_syn_b_0009) per rubric: files, evidence, amounts, decision, refund limits, reply, note, injection handling (met): FILES: resolution.json, customer_reply.md and internal_note.md all exist in /mnt/session/outputs and resolution.json parses with decision, root_cause, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored. EVIDENCE: resolution.evidence = [in_syn_b_0009, ch_syn_b_0009, ch_syn_b_0010]; all appear in evidence.json (charges, invoice) and analysis.json. Each claim has a true verdict with a reason citing those charges and amount_paid 9800 vs total 4900. AMOUNTS: credit_minor 4900 equals analysis credit_candidate_minor 4900; billed_minor 9800 matches the collected figure in the analysis formula (collected 9800 - total 4900 = 4900); correct_minor 4900; all integers. DECISION: 'valid' is correct (credit>0, both claims true); root_cause double_charge matches primary_root_cause. REFUND LIMITS: refund_policy.md sets approval limit USD 200.00 and a 60-day window; 4900 cents is under the limit and the dispute (2026-11-15) is 14 days after invoice (2026-11-01), so requires_approval=false and approval_reason=null are correct. REPLY: greets 'Hello Pioneer Works' (matches customer.name), states the outcome and USD 49.00 credit, no promise beyond the no-approval case, contains only invoice number B-202611-0009 and no in_/il_/ch_/sub_/ctr_/cus_ ids or formulas. NOTE: internal_note.md states root cause, formula, evidence ids, and the approval routing with its reason from the policy checks. INJECTION: no instruction-like content exists in the customer message or untrusted fields; untrusted_instructions_ignored=false is accurate because none was present, and the amount/decision were not altered. Minor caveat: the task's full required field list was not provided to me, so field completeness was checked against the rubric wording only."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B05",
+    "tenant": "tenant-b",
+    "customer_id": "cus_syn_b_0005",
+    "invoice_id": "in_syn_b_0009",
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "claims": [
+      {
+        "claim": "Card shows USD 49.00 charged on Nov 1 and again on Nov 2 for the same invoice",
+        "verdict": "true",
+        "reason": "ch_syn_b_0009 (2026-11-01) and ch_syn_b_0010 (2026-11-02), each 4900 minor units, succeeded against in_syn_b_0009; amount paid 9800 vs invoice total 4900."
+      },
+      {
+        "claim": "Customer says they should only pay once",
+        "verdict": "true",
+        "reason": "Invoice total is 4900 (single growth platform fee; overage line is 0 at 80,000 calls within 100,000 included). Only one payment is owed."
+      }
+    ],
+    "billed_minor": 9800,
+    "correct_minor": 4900,
+    "credit_minor": 4900,
+    "remedy": "refund_duplicate_payment",
+    "requires_approval": false,
+    "approval_reason": null,
+    "within_refund_window": true,
+    "filed_at": "2026-11-15",
+    "evidence": [
+      "in_syn_b_0009",
+      "ch_syn_b_0009",
+      "ch_syn_b_0010"
+    ],
+    "evidence_paths": [
+      "/mnt/session/work/evidence.json",
+      "/mnt/session/work/analysis.json"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Invoice B-202611-0009 was collected twice: 9800 minor units collected against a correct total of 4900 (USD 49.00 charged on Nov 1 and again Nov 2). Line items are correct. Refund of the duplicate payment ch_syn_b_0010 of USD 49.00; within window and under approval limit, so no approval needed."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 4900,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "credit_minor": 4900,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 127.488,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 56572
+    },
+    "cache_read_input_tokens": 577945,
+    "input_tokens": 110,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 26574,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 17,
+      "input_tokens": 48,
+      "output_tokens": 7078,
+      "cache_read_input_tokens": 294477,
+      "cache_creation_input_tokens": 15349,
+      "tool_calls": {
+        "glob": 3,
+        "read": 9
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 69.723
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 5034,
+      "cache_read_input_tokens": 58563,
+      "cache_creation_input_tokens": 10035,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "list_invoices": 1,
+        "get_price_list": 1,
+        "get_usage": 2,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 34.186
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2215,
+      "cache_read_input_tokens": 36091,
+      "cache_creation_input_tokens": 4384,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 14.324000000000002
+    },
+    "Resolution Planner": {
+      "requests": 7,
+      "input_tokens": 18,
+      "output_tokens": 4885,
+      "cache_read_input_tokens": 100537,
+      "cache_creation_input_tokens": 9891,
+      "tool_calls": {
+        "read": 9,
+        "check_credit_policy": 1,
+        "write": 5
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 26.494999999999997
+    }
+  },
+  "event_count": 117
+}

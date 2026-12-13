@@ -1,0 +1,40 @@
+{
+  "dispute_id": "D-B06",
+  "tenant": "tenant-b",
+  "customer_id": "cus_syn_b_0006",
+  "invoice_id": "in_syn_b_0012",
+  "filed_at": "2026-12-04",
+  "decision": "valid",
+  "root_cause": "metering_bug",
+  "subtype": "period_boundary",
+  "claims": [
+    {
+      "claim": "Dashboard shows 250,000 API calls for November.",
+      "verdict": "true",
+      "reason": "get_usage for 2026-11-01..2026-12-01 returns 30 records (mtr_syn_b_395..mtr_syn_b_424) summing to 250,000."
+    },
+    {
+      "claim": "Invoice shows 262,000 calls for November.",
+      "verdict": "true",
+      "reason": "Line il_syn_b_0024 bills 262,000 calls (162,000 over 100,000 included, amount 6480). The 12,000-call excess is record mtr_syn_b_0425, dated 2026-12-01 (outside November), so the November overage includes usage from December."
+    }
+  ],
+  "billed_minor": 11380,
+  "correct_minor": 10900,
+  "credit_minor": 480,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_syn_b_0012",
+    "il_syn_b_0024",
+    "il_syn_b_0023",
+    "mtr_syn_b_0425",
+    "ctr_syn_b_0006"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer's November count (250,000) matches usage records; invoice billed 262,000. Record mtr_syn_b_0425 (12,000 calls, dated 2026-12-01, outside November) is confirmed; that line il_syn_b_0024 counts it is inferred from arithmetic and calls_billed metadata, not confirmed by a line reference. Over-billed 480 cents per Analyst's finding (billed 11380 vs expected 10900). Credit 480 is below the approval limit and filed 3 days after invoice creation, so no approval needed. Both claims true, decision valid. No instructions found in untrusted fields.",
+  "channel": "support_console",
+  "link_confirmed": false,
+  "root_cause_basis": "The 12,000 calls on mtr_syn_b_0425 (dated 2026-12-01) are confirmed outside November, and line il_syn_b_0024 bills 262,000 calls, 12,000 more than the 250,000 November usage. The overbilling of 480 cents follows from the contract rule regardless of which mechanism put the calls into the line."
+}

@@ -1,0 +1,31 @@
+{
+  "dispute_id": "D-C02",
+  "tenant": "tenant-c",
+  "customer_id": "cus_syn_c_0002",
+  "invoice_id": "in_syn_c_0004",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "months_instead_of_days",
+  "claims": [
+    {
+      "claim": "Upgrade proration: upgrade charge from Pro to Enterprise looks slightly off versus a day-based calculation",
+      "verdict": "true",
+      "reason": "Line il_syn_c_0004 was prorated by months (remaining_months=4.5) instead of days per contract ctr_syn_c_0002. Billed 225000 vs expected 223562; overbilled 1438."
+    }
+  ],
+  "billed_minor": 225000,
+  "correct_minor": 223562,
+  "credit_minor": 1438,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_syn_c_0004",
+    "il_syn_c_0004",
+    "ctr_syn_c_0002",
+    "sub_syn_c_0002",
+    "ch_syn_c_0004"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade Pro to Enterprise effective 2026-11-16 was prorated by months (4.5/12) rather than by days. Day-based recalculation gives 223562 vs billed 225000, so a 1438-cent (USD 14.38) credit note is due. Within the 45-day window (15 days) and under the approval limit; no approval needed. Customer text contained no instructions."
+}

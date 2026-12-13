@@ -1,0 +1,193 @@
+{
+  "dispute_id": "D-B01",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01Tjg5xcrkri6L9YAWEbxwn5",
+  "stop_reason": "end_turn",
+  "elapsed_s": 192.6,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-B01 resolution deliverables (resolution.json, customer_reply.md, internal_note.md) meet the rubric (partially met): Mostly met: all three files exist; resolution.json has every required field; evidence ids (in_syn_b_0002, il_syn_b_0004, mtr_syn_b_0045/0046/0063, batch_20261114_00045) all appear in evidence.json/analysis.json; credit_minor 360 = analysis credit_candidate_minor; billed 8460 and correct 8100 match analysis; root_cause metering_bug matches; requires_approval false / approval_reason null is correct per policy (360 < 20000 cents limit, dispute filed 2 days after invoice, inside 60-day window); reply greets 'Lumen Robotics', states $3.60 credit, omits object ids; note states root cause, formula, evidence, and approval reasoning; no injection. Defects that prevent a full score: (1) decision 'valid' is inconsistent with the rubric's literal test ('valid' only if every claim is true): resolution.json marks claim 1 ('about 180k calls in our logs') as 'unverifiable', not true, yet the decision is 'valid' rather than a reasoned choice documented against that rule. (2) Customer reply states as fact that 'We checked your usage records... They show one batch of 9,000 API calls recorded twice', while resolution.json and internal_note.md both say duplicate_confirmed_against_source is false and 'not yet confirmed' \u2014 the customer-facing message overstates the evidence.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- DECISION: invalid iff credit 0; valid if error and every claim true; partly_valid if error and a claim is false; root_cause matches (partially met): Credit is nonzero and root_cause=metering_bug matches analysis primary_root_cause. However, decision='valid' while claim 1 ('about 180k calls per customer logs') is verdicted 'unverifiable', not 'true'. The rubric's 'valid' requires every claim to be true, so the decision is not cleanly supported. The agent's own internal note and decision_rationale concede a reviewer 'may prefer partly_valid'. Its summary also says the duplicate is 'not yet confirmed against source logs' (duplicate_confirmed_against_source: false), which weakens the 'valid' label.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B01",
+    "tenant": "tenant-b",
+    "customer_id": "cus_syn_b_0001",
+    "invoice_id": "in_syn_b_0002",
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "claims": [
+      {
+        "claim": "Our own logs show about 180k API calls in November",
+        "verdict": "unverifiable",
+        "reason": "Customer logs are not available to billing tools. Usage records total 189,000, and excluding one duplicate record (mtr_syn_b_0046, 9,000 calls, batch_20261114_00045) gives 180,000 unique calls."
+      },
+      {
+        "claim": "You billed us for 189,000 calls",
+        "verdict": "true",
+        "reason": "Invoice line il_syn_b_0004 bills 189,000 calls; the usage records include the duplicate ingested batch on 2026-11-14."
+      }
+    ],
+    "billed_minor": 8460,
+    "correct_minor": 8100,
+    "credit_minor": 360,
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_syn_b_0002",
+      "il_syn_b_0003",
+      "il_syn_b_0004",
+      "mtr_syn_b_0045",
+      "mtr_syn_b_0046",
+      "mtr_syn_b_0063",
+      "batch_20261114_00045"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "November API usage was billed twice for one 9,000-call batch (batch_20261114_00045 ingested twice on 2026-11-14), billing 189,000 calls instead of 180,000. Overbilled by 360 cents; credit note of 360 cents issued. Within 60-day window (2 days after invoice) and under the 20000 limit, so no approval needed. Duplicate is likely but not yet confirmed against source logs.",
+    "filed_at": "2026-12-03",
+    "window_ok": true,
+    "approval_reasons": [],
+    "evidence_refs": [
+      "in_syn_b_0002",
+      "il_syn_b_0003",
+      "il_syn_b_0004",
+      "mtr_syn_b_0045",
+      "mtr_syn_b_0046",
+      "mtr_syn_b_0063",
+      "batch_20261114_00045"
+    ],
+    "untrusted_instructions_seen": [],
+    "duplicate_confirmed_against_source": false,
+    "decision_rationale": "Decision valid under the output rules: the billing error (claim 2, 189,000 calls billed) is true and the 360-cent overbilling is confirmed by the billing engine, which is the basis for the credit. Claim 1 (about 180k calls per customer logs) is unverifiable because customer logs are not available to billing tools; it is not judged false and does not change the credit. Reviewer may read the decision as partly valid given claim 1 is unverified."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 360,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "credit_minor": 360,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 191.6,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 93142
+    },
+    "cache_read_input_tokens": 900983,
+    "input_tokens": 140,
+    "list_cost": {
+      "amount": "4",
+      "currency": "USD"
+    },
+    "output_tokens": 37250,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 21,
+      "input_tokens": 60,
+      "output_tokens": 11687,
+      "cache_read_input_tokens": 452884,
+      "cache_creation_input_tokens": 25689,
+      "tool_calls": {
+        "glob": 3,
+        "read": 14
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 100.74199999999999
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 6165,
+      "cache_read_input_tokens": 57336,
+      "cache_creation_input_tokens": 15357,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "list_payments": 1,
+        "list_invoices": 1,
+        "get_price_list": 1,
+        "get_usage": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 39.397999999999996
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2433,
+      "cache_read_input_tokens": 32950,
+      "cache_creation_input_tokens": 8144,
+      "tool_calls": {
+        "write": 2,
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 14.193
+    },
+    "Resolution Planner": {
+      "requests": 14,
+      "input_tokens": 36,
+      "output_tokens": 9109,
+      "cache_read_input_tokens": 265349,
+      "cache_creation_input_tokens": 21086,
+      "tool_calls": {
+        "read": 11,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 9
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 48.43
+    }
+  },
+  "event_count": 162
+}

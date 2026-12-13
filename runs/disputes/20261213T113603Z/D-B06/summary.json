@@ -1,0 +1,180 @@
+{
+  "dispute_id": "D-B06",
+  "tenant": "tenant-b",
+  "session_id": "sesn_0163pPz4jhaXeH4X6yGWLQTk",
+  "stop_reason": "end_turn",
+  "elapsed_s": 210.6,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Resolve billing dispute D-B06 per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (partially met): Substantively correct: resolution.json is valid JSON with decision 'valid', root_cause metering_bug, billed_minor 11380, correct_minor 10900, credit_minor 480 (matches analysis credit_candidate_minor), all integers in cents. Formula checks out (150,000 overage calls x 0.04 cents = 6000 vs billed 162,000 x 0.04 = 6480). requires_approval false / approval_reason null is consistent with the policy (480 < USD 200 limit; filed 2026-12-04, 3 days after 2026-12-01 invoice, inside 60-day window). customer_reply.md greets 'Orbit Systems' (evidence customer.name), states the outcomes and '$4.80' credit, contains no in_/il_/ch_/sub_/ctr_/cus_ ids and no formula. internal_note.md states root cause, formula, evidence ids, and approval routing with reason. Deductions: (1) resolution.json has no 'channel' field although the task context lists channel: support_console; (2) ID format mismatch: claim reasons cite mtr_syn_b_0395..mtr_syn_b_0424 (zero-padded) while evidence.json uses mtr_syn_b_395..mtr_syn_b_424 (unpadded), so those ids do not match evidence.json verbatim; (3) the claim-to-line link (mtr_syn_b_0425 included in il_syn_b_0024) is admitted as inferred, not confirmed, yet the decision is stated firmly; (4) untrusted_instructions_ignored is false, which is acceptable since no instruction was present. Evidence list (in_syn_b_0012, il_syn_b_0024, il_syn_b_0023, mtr_syn_b_0425, ctr_syn_b_0006) does appear in the inputs.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Resolve billing dispute D-B06 per billing dispute rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (met): FILES: resolution.json is valid JSON with all task fields (dispute_id, tenant, customer_id, invoice_id, filed_at, decision, root_cause, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored); customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists in_syn_b_0012, il_syn_b_0024, il_syn_b_0023, mtr_syn_b_0425, ctr_syn_b_0006; all appear in evidence.json/analysis.json. Both claims have verdicts with reasons tied to mtr_syn_b_395..424 (sum 250,000) and il_syn_b_0024 (262,000). AMOUNTS: credit_minor 480 equals analysis credit_candidate_minor 480; billed 11380 and correct 10900 match analysis billed_total/expected_total (line-level finding 6480 vs 6000 differs by the same 480, so the figures are consistent). Integers in cents. Formula verified: 150,000 x 0.0004 = USD 60 = 6000 cents. DECISION: valid is correct (error exists, both claims true); root_cause metering_bug matches primary_root_cause. REFUND LIMITS: policy says limit USD 200 (20000 cents) and 60-day window; 480 is under limit and filed 2026-12-04, 3 days after 2026-12-01 invoice, so requires_approval false and approval_reason null is correct. REPLY: greets 'Dear Orbit Systems' (matches customer.name); states both outcomes and the $4.80 credit; no object ids or formulas; invoice number B-202612-0012 only. No approval so no 'pending final review' needed and the credit is stated as a note-credit commitment consistent with no-approval routing. NOTE: states root cause, formula, evidence ids, approval routing and reason. Minor caveat: the note and resolution openly flag that il_syn_b_0024 does not reference mtr_syn_b_0425 (link inferred from arithmetic), which weakens the causal evidence but does not break any rubric item. INJECTION: no instructions in customer fields; untrusted_instructions_ignored false is consistent with none present; decision and amount unaffected."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B06",
+    "tenant": "tenant-b",
+    "customer_id": "cus_syn_b_0006",
+    "invoice_id": "in_syn_b_0012",
+    "filed_at": "2026-12-04",
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "period_boundary",
+    "claims": [
+      {
+        "claim": "Dashboard shows 250,000 API calls for November.",
+        "verdict": "true",
+        "reason": "get_usage for 2026-11-01..2026-12-01 returns 30 records (mtr_syn_b_395..mtr_syn_b_424) summing to 250,000."
+      },
+      {
+        "claim": "Invoice shows 262,000 calls for November.",
+        "verdict": "true",
+        "reason": "Line il_syn_b_0024 bills 262,000 calls (162,000 over 100,000 included, amount 6480). The 12,000-call excess is record mtr_syn_b_0425, dated 2026-12-01 (outside November), so the November overage includes usage from December."
+      }
+    ],
+    "billed_minor": 11380,
+    "correct_minor": 10900,
+    "credit_minor": 480,
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_syn_b_0012",
+      "il_syn_b_0024",
+      "il_syn_b_0023",
+      "mtr_syn_b_0425",
+      "ctr_syn_b_0006"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer's November count (250,000) matches usage records; invoice billed 262,000. Record mtr_syn_b_0425 (12,000 calls, dated 2026-12-01, outside November) is confirmed; that line il_syn_b_0024 counts it is inferred from arithmetic and calls_billed metadata, not confirmed by a line reference. Over-billed 480 cents per Analyst's finding (billed 11380 vs expected 10900). Credit 480 is below the approval limit and filed 3 days after invoice creation, so no approval needed. Both claims true, decision valid. No instructions found in untrusted fields.",
+    "channel": "support_console",
+    "link_confirmed": false,
+    "root_cause_basis": "The 12,000 calls on mtr_syn_b_0425 (dated 2026-12-01) are confirmed outside November, and line il_syn_b_0024 bills 262,000 calls, 12,000 more than the 250,000 November usage. The overbilling of 480 cents follows from the contract rule regardless of which mechanism put the calls into the line."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 480,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "period_boundary",
+    "credit_minor": 480,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 209.684,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 86733
+    },
+    "cache_read_input_tokens": 1252429,
+    "input_tokens": 182,
+    "list_cost": {
+      "amount": "5",
+      "currency": "USD"
+    },
+    "output_tokens": 41246,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 25,
+      "input_tokens": 72,
+      "output_tokens": 10065,
+      "cache_read_input_tokens": 527956,
+      "cache_creation_input_tokens": 22020,
+      "tool_calls": {
+        "glob": 1,
+        "read": 13
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 103.55100000000002
+    },
+    "Evidence Collector": {
+      "requests": 9,
+      "input_tokens": 22,
+      "output_tokens": 9231,
+      "cache_read_input_tokens": 146399,
+      "cache_creation_input_tokens": 19609,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "list_invoices": 1,
+        "get_usage": 3,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 52.859
+    },
+    "Billing Analyst": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 2487,
+      "cache_read_input_tokens": 47827,
+      "cache_creation_input_tokens": 4602,
+      "tool_calls": {
+        "write": 3,
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 16.133
+    },
+    "Resolution Planner": {
+      "requests": 21,
+      "input_tokens": 52,
+      "output_tokens": 11263,
+      "cache_read_input_tokens": 420163,
+      "cache_creation_input_tokens": 20919,
+      "tool_calls": {
+        "read": 17,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 7
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 60.295
+    }
+  },
+  "event_count": 172
+}

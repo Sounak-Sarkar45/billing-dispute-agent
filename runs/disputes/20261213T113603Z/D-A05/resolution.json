@@ -1,0 +1,36 @@
+{
+  "dispute_id": "D-A05",
+  "tenant": "tenant-a",
+  "customer_id": "cus_syn_a_0005",
+  "invoice_id": "in_syn_a_0016",
+  "decision": "partly_valid",
+  "root_cause": "plan_change_timing",
+  "subtype": "seat_removal_not_applied",
+  "claims": [
+    {
+      "claim": "Reduced to 10 seats at end of October; November invoice still charged for 12.",
+      "verdict": "true",
+      "reason": "Seat removal 12->10 recorded 2026-10-28 (effective next_invoice) was not applied to in_syn_a_0016 (2026-11-01); line il_syn_a_0017 billed 12 seats, 30000 vs expected 25000."
+    },
+    {
+      "claim": "Proration on the upgrade was calculated wrong.",
+      "verdict": "false",
+      "reason": "No upgrade or seat addition exists in subscription history (only creation at 12 seats and removal to 10); invoice has no proration line; engine found no proration error."
+    }
+  ],
+  "billed_minor": 30000,
+  "correct_minor": 25000,
+  "credit_minor": 5000,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_syn_a_0016",
+    "il_syn_a_0017",
+    "sub_syn_a_0005",
+    "ctr_syn_a_0005",
+    "ch_syn_a_0017"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Seat reduction 12->10 recorded 2026-10-28 was not applied to the 2026-11-01 invoice; customer over-billed USD 50.00 (credit_note). Upgrade proration claim not supported: no upgrade event or proration line. Credit equals limit (not above) and filed 24 days after invoice, so no approval needed. Invoice in_syn_a_0017 dated 2026-12-01 is after filing and was not relied on."
+}
