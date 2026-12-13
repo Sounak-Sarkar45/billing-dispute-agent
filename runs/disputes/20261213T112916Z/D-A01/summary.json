@@ -1,0 +1,187 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "session_id": "sesn_01Wtj3CE7xhqfB63mSFkA2Tv",
+  "stop_reason": "end_turn",
+  "elapsed_s": 131.5,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- DECISION: 'invalid'/'valid'/'partly_valid' per rule; root_cause matches analysis (partially met): Logic is right (error present, both claims true, so the rubric's 'valid' outcome applies) and root_cause proration_error matches analysis primary_root_cause. However resolution.decision is 'credit_approved', which is not one of the required values 'valid', 'partly_valid' or 'invalid'. The label is wrong even though the substance is correct.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-A01 resolution per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (met): FILES: resolution.json is valid JSON with dispute_id, decision, credit_minor, requires_approval, approval_reason, root_cause, billed_minor, correct_minor, claims, evidence, etc.; customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists in_syn_a_0004, il_syn_a_0004, il_syn_a_0005, sub_syn_a_0001, ch_syn_a_0004, ctr_syn_a_0001; all appear in evidence.json (invoice, lines, subscription_history, payments, contract) and the line ids appear in analysis.json recalculated_lines. Both claims have verdicts with reasons tied to sub history and line amounts. AMOUNTS: credit_minor 468 equals analysis credit_candidate_minor 468; billed_minor 14500 and correct_minor 14032 match analysis billed_total/expected_total; all integers in cents. I re-derived the math: 25000*29/31=23387 and 40000*29/31=37419, net 1248-780=468; billed lines match 30-day basis. DECISION: decision 'valid' is correct (error exists, both claims true); root_cause proration_error matches primary_root_cause. REFUND LIMITS: policy file says USD 50.00 limit and 30-day window; 468 < 5000 and filed 2026-12-08 is 5 days after 2026-12-03, so requires_approval false and approval_reason null are correct. REPLY: greets 'Harbor Systems team' (matches customer.name), states the outcome and USD 4.68, does not promise beyond an approved credit, contains only the invoice number (no in_/il_/ch_/sub_/ctr_/cus_ ids, no formula). NOTE: internal_note.md states root cause, formula, evidence ids, approval routing and reason. INJECTION: no untrusted instructions present in the customer text or tool results; untrusted_instructions_ignored=false is accurate for this input. Minor nits only: the reply exposes '30-day month' wording, and the agent's evidence did not include the customer message text itself, but no criterion is failed."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A01",
+    "tenant": "tenant-a",
+    "customer_id": "cus_syn_a_0001",
+    "invoice_id": "in_syn_a_0004",
+    "decision": "valid",
+    "credit_status": "approved",
+    "credit_minor": 468,
+    "currency": "USD",
+    "credit_type": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "billed_minor": 14500,
+    "correct_minor": 14032,
+    "remedy": "credit_note",
+    "claims": [
+      {
+        "claim": "Customer moved from Team to Business on December 3rd for 10 seats",
+        "verdict": "true",
+        "reason": "Subscription history shows upgrade team to business, 10 seats, effective 2026-12-03."
+      },
+      {
+        "claim": "Upgrade charge seems higher than it should be for the rest of the month",
+        "verdict": "true",
+        "reason": "Proration used a 30-day basis; December has 31 days. Net over-billed 468 minor units."
+      }
+    ],
+    "evidence_refs": [
+      "in_syn_a_0004",
+      "il_syn_a_0004",
+      "il_syn_a_0005",
+      "sub_syn_a_0001",
+      "ch_syn_a_0004",
+      "ctr_syn_a_0001"
+    ],
+    "evidence": [
+      "in_syn_a_0004",
+      "il_syn_a_0004",
+      "il_syn_a_0005",
+      "sub_syn_a_0001",
+      "ch_syn_a_0004",
+      "ctr_syn_a_0001"
+    ],
+    "untrusted_instructions_ignored": false,
+    "rationale": "Contract formula monthly x remaining_days/days_in_billing_month (29/31). Team unused billed -24167 vs expected -23387; Business remaining billed 38667 vs expected 37419; net over-billed 468. Filed 5 days after invoice (inside 30-day window), credit below USD 50.00 limit, no approval needed. Goodwill not applicable.",
+    "summary": "Proration used a 30-day month instead of December's 31 days, over-billing Harbor Systems by USD 4.68; a USD 4.68 credit note is approved without approval."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 468,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "credit_minor": 468,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 130.321,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 58803
+    },
+    "cache_read_input_tokens": 565785,
+    "input_tokens": 112,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 25627,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 17,
+      "input_tokens": 48,
+      "output_tokens": 5287,
+      "cache_read_input_tokens": 286401,
+      "cache_creation_input_tokens": 13237,
+      "tool_calls": {
+        "glob": 4,
+        "read": 8
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 69.789
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 4461,
+      "cache_read_input_tokens": 36676,
+      "cache_creation_input_tokens": 9937,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 32.007999999999996
+    },
+    "Billing Analyst": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 2913,
+      "cache_read_input_tokens": 46201,
+      "cache_creation_input_tokens": 4854,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 16.012
+    },
+    "Resolution Planner": {
+      "requests": 8,
+      "input_tokens": 20,
+      "output_tokens": 5159,
+      "cache_read_input_tokens": 106997,
+      "cache_creation_input_tokens": 13606,
+      "tool_calls": {
+        "read": 5,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 5
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 30.028
+    }
+  },
+  "event_count": 117
+}

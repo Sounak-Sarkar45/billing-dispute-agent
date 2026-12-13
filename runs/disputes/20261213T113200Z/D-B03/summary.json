@@ -1,0 +1,186 @@
+{
+  "dispute_id": "D-B03",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01BUo2wZYMFww3J2A1YYMDmf",
+  "stop_reason": "end_turn",
+  "elapsed_s": 209.5,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Resolve billing dispute D-B03 per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (partially met): Mostly met, with two strict-grading defects. PASS: resolution.json, customer_reply.md and internal_note.md all exist; resolution.json is valid JSON with all required fields. Evidence ids (in_syn_b_0006, il_syn_b_0012, mtr_syn_b_0191, mtr_syn_b_0192, ch_syn_b_0006) all appear in evidence.json/analysis.json; each claim has a verdict and reason. Amounts are integer cents and match analysis.json: billed 116000, correct 92000, credit 24000 = credit_candidate_minor. Refund limits correct: 24000 > 20000 approval limit, so requires_approval=true, approval_reason=above_approval_limit; filed 2026-12-02 is within 60 days of the 2026-12-01 invoice. Root cause metering_bug matches. Reply greets Cedar Logistics (matches customer.name), states outcomes and USD 240.00, says pending a final review, no promise, no object ids (only invoice number B-202612-0006, which is allowed). Injection: no instructions present in customer text; untrusted_instructions_ignored=false is acceptable since none was present. DEFECTS: (1) DECISION: resolution sets decision='valid', but its own claim 1 (A large batch job ran on November 14) is verdict 'unverifiable', not 'true'. The rubric defines 'valid' as error plus every claim true, so 'valid' is not supported by the file's own verdicts. The internal note compounds this by stating 'All four claims true', contradicting resolution.json. (2) NOTE: internal_note.md lists the engine-reported billed/correct/credit figures but does not state the formula (max(0, calls - 100,000) x 0.04 cents, giving 116000 vs 92000), which the rubric requires. The customer reply also does not clearly convey that the batch-job claim could not be verified.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- Resolve billing dispute D-B03 per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (partially met): Strong overall. FILES: resolution.json is valid JSON; customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists in_syn_b_0006, il_syn_b_0012, mtr_syn_b_0191, mtr_syn_b_0192, ch_syn_b_0006, all present in evidence.json; each claim has a verdict and grounded reason. AMOUNTS: credit_minor 24000 = analysis credit_candidate_minor; billed_minor 116000 and correct_minor 92000 match the il_syn_b_0012 line and analysis line_detail; all integers. ROOT CAUSE: metering_bug matches primary_root_cause. REFUND LIMITS: requires_approval true / approval_reason above_approval_limit is correct (24000 > 20000 under the USD 200 limit; filed 2026-12-02 within 60 days of 2026-12-01 invoice). REPLY: greets 'Cedar Logistics', states each outcome and USD 240.00, says 'pending a final review', no promise, no in_/il_/ch_/sub_/ctr_/cus_ ids or formulas (invoice number B-202612-0006 is allowed). NOTE: states root cause, formula, evidence ids, approval routing and reason. INJECTION: none present; decision unaffected. DEFECT (decision criterion): decision is 'partly_valid', but the rubric assigns partly_valid only when at least one claim is FALSE. No claim in resolution.json is marked false: claim 1 is 'unverifiable', claims 2-4 are 'true'. Under the rubric's rules the decision should be 'valid' (error found, no false claims). The agent's own reasoning treats an unverifiable claim as a partial failure, which the rubric does not do. This is the only substantive miss, so the score is 1 rather than 2.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B03",
+    "tenant": "tenant-b",
+    "customer_id": "cus_syn_b_0003",
+    "invoice_id": "in_syn_b_0006",
+    "decision": "partly_valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "claims": [
+      {
+        "claim": "A large batch job ran on November 14.",
+        "verdict": "unverifiable",
+        "reason": "Usage shows batch_20261114_00189 on 2026-11-14 at 600,000 calls per record (two records, mtr_syn_b_0191 and mtr_syn_b_0192); other November days are 23,619 to 92,276 calls. The usage records confirm a large batch recorded on this date, but the customer's job itself is NOT verified: the records do not show the job."
+      },
+      {
+        "claim": "The month's total usage was 2.4M calls.",
+        "verdict": "true",
+        "reason": "Unique usage after removing the duplicate ingestion of batch_20261114_00189 is 2,400,000 calls (engine unique count)."
+      },
+      {
+        "claim": "The invoice billed 3M calls.",
+        "verdict": "true",
+        "reason": "Overage line il_syn_b_0012 shows 3,000,000 calls billed, amount 116000 minor."
+      },
+      {
+        "claim": "The charge should be corrected.",
+        "verdict": "true",
+        "reason": "Billing error found: overage over-billed by 24000 minor (USD 240.00) due to duplicate ingestion."
+      }
+    ],
+    "billed_minor": 116000,
+    "correct_minor": 92000,
+    "credit_minor": 24000,
+    "remedy": "credit_note",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "within_refund_window": true,
+    "filed_at": "2026-12-02",
+    "currency": "USD",
+    "evidence": [
+      "in_syn_b_0006",
+      "il_syn_b_0012",
+      "mtr_syn_b_0191",
+      "mtr_syn_b_0192",
+      "ch_syn_b_0006"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Duplicate ingestion of batch_20261114_00189 (600,000 calls, Nov 14) inflated Nov 2026 overage to 3,000,000 calls billed vs 2,400,000 unique. Overage over-billed by 24000 minor (USD 240.00). Credit note 24000 is above the USD 200.00 approval limit, so it needs a person's approval. Filed within the 60-day window. No instructions found in customer text; the customer text was treated as data."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 24000,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "score": {
+    "decision": false,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": false
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "credit_minor": 24000,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  },
+  "usage": {
+    "active_seconds": 208.506,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 94962
+    },
+    "cache_read_input_tokens": 875172,
+    "input_tokens": 156,
+    "list_cost": {
+      "amount": "4",
+      "currency": "USD"
+    },
+    "output_tokens": 37724,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 23,
+      "input_tokens": 64,
+      "output_tokens": 9138,
+      "cache_read_input_tokens": 466143,
+      "cache_creation_input_tokens": 22740,
+      "tool_calls": {
+        "glob": 2,
+        "read": 11
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 92.93199999999999
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 5925,
+      "cache_read_input_tokens": 54519,
+      "cache_creation_input_tokens": 14023,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "get_price_list": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "list_payments": 1,
+        "get_usage": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 37.966
+    },
+    "Billing Analyst": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 3650,
+      "cache_read_input_tokens": 55279,
+      "cache_creation_input_tokens": 9559,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 22.308
+    },
+    "Resolution Planner": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3718,
+      "cache_read_input_tokens": 45239,
+      "cache_creation_input_tokens": 7206,
+      "tool_calls": {
+        "read": 10,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 18.965
+    }
+  },
+  "event_count": 157
+}

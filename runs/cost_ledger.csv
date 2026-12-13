@@ -1,2 +1,7 @@
 utc_time,run_id,purpose,session_id,model,input_tokens,output_tokens,cache_read_tokens,active_seconds,list_cost_cents
 2026-12-12T14:16:21+00:00,20261212T141536Z,phase1-probe,sesn_01GMgPmXYE7Zi6Pg6fJBBj65,claude-haiku-5-5,50,6065,157165,39.081,1
+2026-12-13T11:28:21+00:00,D-A01,dispute-run,sesn_01LbsTJUrWdzUFfLYk8MQHrq,claude-haiku-5-5,104,22269,466830,124.473,3
+2026-12-13T11:31:29+00:00,D-A01,dispute-run,sesn_01Wtj3CE7xhqfB63mSFkA2Tv,claude-haiku-5-5,112,25627,565785,130.321,3
+2026-12-13T11:33:53+00:00,D-C03,dispute-run,sesn_017BEdV7usuFqF8Be9bBES6w,claude-haiku-5-5,114,22809,567884,111.451,3
+2026-12-13T11:34:45+00:00,D-A07,dispute-run,sesn_01ReuLvmQpVCQky2c8rgHAhp,claude-haiku-5-5,134,32863,829652,163.409,4
+2026-12-13T11:35:31+00:00,D-B03,dispute-run,sesn_01BUo2wZYMFww3J2A1YYMDmf,claude-haiku-5-5,156,37724,875172,208.506,4

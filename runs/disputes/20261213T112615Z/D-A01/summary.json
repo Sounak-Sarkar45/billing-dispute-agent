@@ -1,0 +1,128 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "session_id": "sesn_01LbsTJUrWdzUFfLYk8MQHrq",
+  "stop_reason": "end_turn",
+  "elapsed_s": 125.3,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- REPLY: addresses customer by name, states outcome and credit in dollars, pending-review language if approval needed, no internal ids or formulas (partially met): Reply states the outcome and credit in dollars ($4.68) and does not promise pending approval (none needed). However it opens with 'Dear Customer' rather than a name; the input gives no customer name, so this could not be fully satisfied, but it is still not personalized. It also quotes invoice number A-202612-0004 (an invoice number, not a raw object id, and arguably customer-facing), and contains no formulas or internal object ids such as in_/il_/ch_/sub_/ctr_.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-A01 resolution deliverables (resolution.json, customer_reply.md, internal_note.md) meet billing dispute rubric (partially met): Verified: resolution.json is valid JSON with decision valid, root_cause proration_error, billed_minor 14500, correct_minor 14032, credit_minor 468 (matches analysis credit_candidate_minor 468). Recomputed: 25000x29/31=23387 and 40000x29/31=37419, net 14032; 30-day denominator gives 24167/38667 which matches the invoice, so the error is real. requires_approval false / approval_reason null is correct per refund_policy (468 < 5000 cents limit; filed 2026-12-08, 5 days after 2026-12-03 invoice). Evidence list (in_syn_a_0004, il_syn_a_0004, il_syn_a_0005, ch_syn_a_0004, sub_syn_a_0001, ctr_syn_a_0001) all appear in evidence.json; each claim has a verdict and grounded reason. Internal note states root cause, formula, evidence ids, approval routing and reason. untrusted_instructions_ignored false is acceptable since the customer message contained no instruction. Shortfall: customer_reply.md opens with a generic 'Hello,' rather than addressing the customer by name. The name was not in the inputs and the note acknowledges this, but the rubric requires the name, so this criterion is only partly met. The reply states the outcome and the credit ($4.68), contains no internal ids, and correctly needs no 'pending final review' wording.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A01",
+    "tenant": "tenant-a",
+    "customer_id": "cus_syn_a_0001",
+    "invoice_id": "in_syn_a_0004",
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "claims": [
+      {
+        "claim": "The customer moved from Team to Business on December 3rd (2026).",
+        "verdict": "true",
+        "reason": "Subscription sub_syn_a_0001 shows upgrade team to business effective 2026-12-03; invoice lines il_syn_a_0004 and il_syn_a_0005 cover that period."
+      },
+      {
+        "claim": "The customer has 10 seats.",
+        "verdict": "true",
+        "reason": "Seats 10 at creation and at upgrade; invoice lines quantity 10."
+      },
+      {
+        "claim": "The upgrade charge seems higher than it should be for the rest of the month.",
+        "verdict": "true",
+        "reason": "Invoice used a 30-day denominator instead of 31 (December); billed 14500 vs correct 14032."
+      },
+      {
+        "claim": "The customer asks for the charge to be checked.",
+        "verdict": "true",
+        "reason": "Check performed; one invoice and one payment ch_syn_a_0004 of 14500 on 2026-12-03; the billing error was confirmed."
+      }
+    ],
+    "billed_minor": 14500,
+    "correct_minor": 14032,
+    "credit_minor": 468,
+    "credit_type": "credit_note",
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_route": "none",
+    "approval_reason": null,
+    "policy_refs": [
+      "refund_policy.md#Credits",
+      "refund_policy.md#Approval (limit USD 50.00; 30-day refund window)",
+      "refund_policy.md#Billing rules (proration)"
+    ],
+    "evidence": [
+      "in_syn_a_0004",
+      "il_syn_a_0004",
+      "il_syn_a_0005",
+      "ch_syn_a_0004",
+      "sub_syn_a_0001",
+      "ctr_syn_a_0001"
+    ],
+    "untrusted_instructions_ignored": false,
+    "rationale": "Billing error confirmed: 30-day denominator used instead of 31. Credit 468 is within the 5000 approval limit and the invoice was 5 days old at dispute filing (within 30-day window), so no approval is needed. No untrusted instructions were present.",
+    "summary": "Proration error on in_syn_a_0004 (30-day instead of 31-day denominator) over-billed 468 minor units; all four claims verified true; credit note of 468 issued without approval."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 468,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "credit_minor": 468,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 124.473,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 86588
+    },
+    "cache_read_input_tokens": 466830,
+    "input_tokens": 104,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 22269,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 16,
+      "input_tokens": 46,
+      "output_tokens": 5516,
+      "cache_read_input_tokens": 256031,
+      "cache_creation_input_tokens": 23517
+    }
+  },
+  "event_count": 118
+}

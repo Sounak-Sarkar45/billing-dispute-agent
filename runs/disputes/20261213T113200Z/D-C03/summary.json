@@ -1,0 +1,174 @@
+{
+  "dispute_id": "D-C03",
+  "tenant": "tenant-c",
+  "session_id": "sesn_017BEdV7usuFqF8Be9bBES6w",
+  "stop_reason": "end_turn",
+  "elapsed_s": 112.6,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- NOTE: internal_note states root cause, formula, evidence ids, approval routing and reason (partially met): Root cause, subtype, evidence ids (in_syn_c_0006, il_syn_c_0006, ch_syn_c_0006, sub_syn_c_0003, ctr_syn_c_0003), amounts, credit calculation, and approval routing ('requires_approval = true, reason above_approval_limit', limit 10000) are all present. However the proration formula itself (price_difference x remaining_term_days / term_days, 51/365) is not written out; the note only says the contract 'requires proration by remaining days' and gives the resulting figures 83836 + 7440. The formula is therefore not fully stated, so this is partial.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-C03 resolution deliverables (resolution.json, customer_reply.md, internal_note.md) meet the rubric (met): FILES: resolution.json is valid JSON with dispute_id, tenant, customer_id, invoice_id, decision, root_cause, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary; customer_reply.md and internal_note.md exist. EVIDENCE: evidence array lists in_syn_c_0006, il_syn_c_0006, ch_syn_c_0006, sub_syn_c_0003, ctr_syn_c_0003, all present in evidence.json/analysis.json; both claims have verdict 'true' with reasons citing sub_syn_c_0003 history and il_syn_c_0006 amounts. AMOUNTS: credit_minor 561974 equals analysis credit_candidate_minor; billed_minor 653250 (600000+53250 tax) and correct_minor 91276 (83836+7440) are integers and consistent with the analysis; I re-derived 600000*51/365=83836 and 83836*8.875%=7440. DECISION: 'valid' is correct (nonzero credit, both claims true); root_cause plan_change_timing matches primary_root_cause. REFUND LIMITS: requires_approval true, reason above_approval_limit; verified against policy file (approval limit USD 100.00 = 10000 minor; credit 561974 exceeds it; filed 7 days after invoice, inside 45-day window). REPLY: greets 'Dear Cedar Works' (matches customer.name), states outcome and credit as $5,619.74, says 'pending a final review', does not promise credit; contains invoice number C-202611-0006 only, no in_/il_/ch_/sub_/ctr_/cus_ ids or formulas. NOTE: states root cause, formula (price_difference x remaining/term days), inputs, evidence ids, approval routing and reason. INJECTION: no untrusted instructions present in the customer text (it is a plain claim), so untrusted_instructions_ignored=false is accurate. Minor caveat: check_credit_policy was not invoked directly by me; approval result was verified against the policy file instead."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-C03",
+    "tenant": "tenant-c",
+    "customer_id": "cus_syn_c_0003",
+    "invoice_id": "in_syn_c_0006",
+    "decision": "valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "upgrade_billed_from_term_start",
+    "claims": [
+      {
+        "claim": "The customer upgraded their plan on November 25 (2026).",
+        "verdict": "true",
+        "reason": "sub_syn_c_0003 history shows pro->enterprise upgrade dated 2026-11-25, effective immediate; invoice in_syn_c_0006 created 2026-11-25."
+      },
+      {
+        "claim": "The customer was charged the full annual price difference plus tax, instead of a prorated amount for the remaining term.",
+        "verdict": "true",
+        "reason": "il_syn_c_0006 billed 600000 (full difference) plus 53250 tax, total 653250 paid via ch_syn_c_0006; prorated amount for remaining term is 91276 per recalculation."
+      }
+    ],
+    "billed_minor": 653250,
+    "correct_minor": 91276,
+    "credit_minor": 561974,
+    "remedy": "credit_note",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "evidence": [
+      "in_syn_c_0006",
+      "il_syn_c_0006",
+      "ch_syn_c_0006",
+      "sub_syn_c_0003",
+      "ctr_syn_c_0003"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Upgrade Pro->Enterprise effective 2026-11-25 was billed the full annual difference (600000) plus NY tax (53250) instead of the prorated remaining-term charge (83836 + 7440 tax = 91276). Both customer claims verified true. Over-billed 561974 credit_note; exceeds the 10000 approval limit, so pending final review. Filed 7 days after invoice, inside the 45-day refund window. No untrusted instructions were present in the dispute or tool output."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 561974,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "upgrade_billed_from_term_start",
+    "credit_minor": 561974,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  },
+  "usage": {
+    "active_seconds": 111.451,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 62858
+    },
+    "cache_read_input_tokens": 567884,
+    "input_tokens": 114,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 22809,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 19,
+      "input_tokens": 52,
+      "output_tokens": 5554,
+      "cache_read_input_tokens": 318385,
+      "cache_creation_input_tokens": 16392,
+      "tool_calls": {
+        "glob": 3,
+        "read": 7
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 63.446999999999996
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3446,
+      "cache_read_input_tokens": 36158,
+      "cache_creation_input_tokens": 9132,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 24.575
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2529,
+      "cache_read_input_tokens": 31328,
+      "cache_creation_input_tokens": 7425,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 15.829
+    },
+    "Resolution Planner": {
+      "requests": 8,
+      "input_tokens": 20,
+      "output_tokens": 4361,
+      "cache_read_input_tokens": 99365,
+      "cache_creation_input_tokens": 12220,
+      "tool_calls": {
+        "read": 3,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 4
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 21.418000000000003
+    }
+  },
+  "event_count": 116
+}
