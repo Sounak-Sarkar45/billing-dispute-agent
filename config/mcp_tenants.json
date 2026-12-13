@@ -1,0 +1,11 @@
+{
+  "tenant-a": {
+    "mcp_token_sha256": "265e2df1ea9b7b818c878381aa02ff9d8dd12a3b407ccb9b776893c5b16af8ab"
+  },
+  "tenant-b": {
+    "mcp_token_sha256": "9fff8dc6a9b089111c43fb81096058d5cf3cf0d430a82d3a822bded6436a0de4"
+  },
+  "tenant-c": {
+    "mcp_token_sha256": "6988d111274a595d595a9db3a87aea0a2a5fe8c701c6f6303ea9f435aad8d22d"
+  }
+}

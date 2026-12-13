@@ -1,0 +1,16 @@
+# Upload only what the Dockerfile needs. Secrets never leave the machine.
+*
+!Dockerfile
+!requirements-mcp.txt
+!src/
+!src/**
+!data/
+!data/synthetic/
+!data/synthetic/**
+!config/
+!config/mcp_tenants.json
+data/synthetic/gold/
+data/synthetic/gold/**
+**/__pycache__/
+data/synthetic/disputes/
+data/synthetic/disputes/**
