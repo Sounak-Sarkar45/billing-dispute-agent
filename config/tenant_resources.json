@@ -2,16 +2,22 @@
   "tenant-a": {
     "vault_id": "vlt_011ChydyGCLZp2FjYXNChXpH",
     "mcp_credential_id": "vcrd_01SeAiDBYz2ycSVnBSwha6NA",
-    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp",
+    "memory_store_id": "memstore_01MoZRPFH9cRrKarTgoE3RGJ",
+    "policy_memory_id": "mem_01JreYvV7UqCib6u9GJWEDea"
   },
   "tenant-b": {
     "vault_id": "vlt_011ChydyHtHJx2SANsBmBZjy",
     "mcp_credential_id": "vcrd_0187wfd8RK9K2vsN6tnZcSwj",
-    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp",
+    "memory_store_id": "memstore_01NwfdxRG9CG55HYZCuUQhef",
+    "policy_memory_id": "mem_01BGJbv7pLvoWeyWXnqj4UxR"
   },
   "tenant-c": {
     "vault_id": "vlt_011ChydyJyGPDWuu1oGmS77n",
     "mcp_credential_id": "vcrd_01Jcm8xUjS1tWirTk3w58WGt",
-    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp",
+    "memory_store_id": "memstore_017qTznRkw4UkafJsi48qbrd",
+    "policy_memory_id": "mem_01USW2bF7h4UJcNpzRQnJGXA"
   }
 }
