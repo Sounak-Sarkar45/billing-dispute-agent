@@ -18,15 +18,15 @@
   },
   "resolution_planner": {
     "id": "agent_01AYnTsCEDiNXDYAAq6vK155",
-    "version": 5,
+    "version": 6,
     "name": "Resolution Planner",
-    "spec_hash": "83dae5348ffff7ae"
+    "spec_hash": "9e5829a718a48674"
   },
   "lead": {
     "id": "agent_01JetHw44ktvMbN5cpZvcTVm",
-    "version": 5,
+    "version": 6,
     "name": "Dispute Lead",
-    "spec_hash": "ad4734af0d465f47"
+    "spec_hash": "40f60cfc0d54e49f"
   },
   "model": "claude-haiku-5-5"
 }

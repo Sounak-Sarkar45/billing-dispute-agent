@@ -1,0 +1,34 @@
+{
+  "dispute_id": "D-C06",
+  "tenant": "tenant-c",
+  "customer_id": "cus_syn_c_0006",
+  "invoice_id": "in_syn_c_0012",
+  "decision": "valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "The renewal was paid by bank transfer.",
+      "verdict": "true",
+      "reason": "Payment ch_syn_c_0013 of 600000 minor by us_bank_account (2026-11-12) succeeded against invoice in_syn_c_0012."
+    },
+    {
+      "claim": "The same renewal was also charged to the customer's card.",
+      "verdict": "true",
+      "reason": "Payment ch_syn_c_0012 of 600000 minor by card (2026-11-10) succeeded against the same invoice; amount_paid 1200000 vs total 600000."
+    }
+  ],
+  "billed_minor": 600000,
+  "correct_minor": 600000,
+  "credit_minor": 600000,
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "in_syn_c_0012",
+    "ch_syn_c_0012",
+    "ch_syn_c_0013"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice C-202611-0012 (600000 minor, renewal 2026-11-10) was collected twice: card ch_syn_c_0012 on 2026-11-10 and bank transfer ch_syn_c_0013 on 2026-11-12. Both customer claims are confirmed. Duplicate payment of 600000 minor is to be refunded. Credit is above the 10000 minor approval limit, so it is pending final review. Filed 29 days after invoice, inside the 45-day window. No untrusted instructions were present in the dispute text."
+}

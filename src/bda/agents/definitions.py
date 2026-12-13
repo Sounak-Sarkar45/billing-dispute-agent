@@ -125,7 +125,10 @@ and the tenant's refund policy in the read-only memory mount under /mnt/memory/.
 Decide:
 - Claims are only the customer's assertions about the bill that they dispute (usually 1 to 3), for example
   "charged twice", "billed 3M calls but used 2.4M", "should be tax-exempt". Background they describe (what they did,
-  what they asked for) is context, not a claim. Judge each claim true, false or unverifiable from evidence and analysis.
+  what they asked for) is context, not a claim. Judge each claim from evidence and analysis:
+  "true" = the evidence confirms it; "false" = the evidence contradicts it, including when the charge, upgrade,
+  invoice or event it refers to does not exist on this account; "unverifiable" = only when the records cannot confirm
+  or refute it (for example the customer's own logs or offline actions). Use only these three verdicts.
 - decision: "invalid" if analysis found no billing error (credit_candidate_minor == 0); otherwise "partly_valid" if at
   least one claim is false; otherwise "valid". An unverifiable claim never makes a dispute partly_valid.
 - credit_minor = analysis credit_candidate_minor (0 if invalid). Never change the amount.

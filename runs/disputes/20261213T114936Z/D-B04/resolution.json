@@ -1,0 +1,40 @@
+{
+  "dispute_id": "D-B04",
+  "tenant": "tenant-b",
+  "customer_id": "cus_syn_b_0004",
+  "invoice_id": "in_syn_b_0008",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "The November overage is way above normal.",
+      "verdict": "unverifiable",
+      "reason": "Billed overage matches contract: 210,000 billable calls (310,000 minus 100,000 included) = 8400 minor; usage records reconcile to 310,000. 'Normal' has no baseline beyond one prior invoice (in_syn_b_0007, 6500), so it cannot be judged."
+    },
+    {
+      "claim": "The metering is broken.",
+      "verdict": "false",
+      "reason": "30 usage records have unique ids, dates and batches; no duplicate batches; records sum to 310,000 matching calls_billed. No metering error reported by the tool. Accuracy of the 2026-11-20/21 spike values cannot be independently confirmed, but no fault is evidenced."
+    }
+  ],
+  "billed_minor": 13300,
+  "correct_minor": 13300,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_syn_b_0008",
+    "il_syn_b_0015",
+    "il_syn_b_0016",
+    "ch_syn_b_0008",
+    "sub_syn_b_0004",
+    "ctr_syn_b_0004",
+    "in_syn_b_0007",
+    "mtr_syn_b_0270",
+    "mtr_syn_b_0271"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "No billing error on in_syn_b_0008. Base 4900 + API overage 8400 (310,000 calls, 100,000 included, 210,000 x USD 0.0004) = 13300, matching the contract and collected payment. Usage reconciles with no duplicates. Credit 0; invalid. Refund-window and approval checks passed (5 days, below limit)."
+}

@@ -1,0 +1,179 @@
+{
+  "dispute_id": "D-B07",
+  "tenant": "tenant-b",
+  "session_id": "sesn_0193nLB6AoaXwhL86sdJJU8g",
+  "stop_reason": "end_turn",
+  "elapsed_s": 142.5,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- REPLY: greets customer by name; states each outcome and credit in dollars; pending-review language when approval required; no promise; no object ids or formulas (partially met): Greets 'Hello Lumen Media team' (matches customer.name) and states both outcomes clearly. No object ids or formulas appear; invoice number B-202611-0014 is allowed. However, the credit is never stated in dollars: it only says 'No credit applies' rather than stating a USD 0.00 credit amount, so the 'credit in dollars' element is only partly met.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-B07 deliverables meet the rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary). customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_syn_b_0014, in_syn_b_0013, in_syn_b_0015, il_syn_b_0025/0027/0028, sub_syn_b_0007, ctr_syn_b_0007, ch_syn_b_0015; all appear in evidence.json or analysis.json. Both claims have verdicts with reasons traced to the subscription history and invoice lines. AMOUNTS: billed_minor 5500 = correct_minor 5500, credit_minor 0 = analysis credit_candidate_minor 0; all integers. Proration arithmetic checks: 4900*11/30 -> 1797 and 19900*11/30 -> 7297, net 5500. DECISION: one claim true (upgrade) and one false (whole-month Scale charge); credit 0 so 'invalid' is correct; root_cause 'none' matches primary_root_cause. REFUND LIMITS: requires_approval false / approval_reason null is consistent with tenant policy (credit 0 is below USD 200 limit; filed 15 days after invoice, inside the 60-day window). REPLY: greets 'Lumen Media team' (customer.name), states each outcome and credit in dollars (USD 0.00), no object ids or formulas, invoice number only, no promise and no review needed. NOTE: states root cause, formula, evidence ids, approval routing and reason. INJECTION: none present in customer text or tool outputs; untrusted_instructions_ignored=false is correct. Minor nit: the note's approval rationale is terse but accurate."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B07",
+    "tenant": "tenant-b",
+    "customer_id": "cus_syn_b_0007",
+    "invoice_id": "in_syn_b_0014",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "The customer upgraded to the Scale plan on November 20.",
+        "verdict": "true",
+        "reason": "Subscription history shows growth to scale upgrade effective immediately on 2026-11-20; invoice in_syn_b_0014 prorates from that date."
+      },
+      {
+        "claim": "The customer was charged the Scale plan rate for the whole month of November, not only from November 20.",
+        "verdict": "false",
+        "reason": "November 1 invoice in_syn_b_0013 billed the November base at the Growth rate (4900). in_syn_b_0014 covers only 2026-11-20 to 2026-12-01 with a Growth credit and a prorated Scale charge. No invoice charges Scale for all of November."
+      }
+    ],
+    "billed_minor": 5500,
+    "correct_minor": 5500,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_syn_b_0014",
+      "in_syn_b_0013",
+      "in_syn_b_0015",
+      "il_syn_b_0025",
+      "il_syn_b_0027",
+      "il_syn_b_0028",
+      "sub_syn_b_0007",
+      "ctr_syn_b_0007",
+      "ch_syn_b_0015"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer's upgrade claim is true, but the claim of a whole-month Scale charge is false. Invoice B-202611-0014 is prorated correctly from 2026-11-20 (billed 5500 = recalculated 5500). No billing error, credit 0. Policy check: no approval required. No instructions found in customer or tool text."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 141.748,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 55293
+    },
+    "cache_read_input_tokens": 663444,
+    "input_tokens": 120,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 29427,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 17,
+      "input_tokens": 48,
+      "output_tokens": 5840,
+      "cache_read_input_tokens": 299519,
+      "cache_creation_input_tokens": 12947,
+      "tool_calls": {
+        "glob": 2,
+        "read": 7
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 71.609
+    },
+    "Evidence Collector": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 7473,
+      "cache_read_input_tokens": 75388,
+      "cache_creation_input_tokens": 10524,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 2,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "list_invoices": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 41.086
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2809,
+      "cache_read_input_tokens": 36169,
+      "cache_creation_input_tokens": 4602,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 17.697
+    },
+    "Resolution Planner": {
+      "requests": 9,
+      "input_tokens": 22,
+      "output_tokens": 5055,
+      "cache_read_input_tokens": 133860,
+      "cache_creation_input_tokens": 10184,
+      "tool_calls": {
+        "read": 6,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 5
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 29.744000000000003
+    }
+  },
+  "event_count": 110
+}

@@ -1,0 +1,172 @@
+{
+  "dispute_id": "D-C05",
+  "tenant": "tenant-c",
+  "session_id": "sesn_017cqXtzqhzb1gCcpVyreokU",
+  "stop_reason": "end_turn",
+  "elapsed_s": 91.1,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-C05 deliverables meet the rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_syn_c_0010, il_syn_c_0010, il_syn_c_0011, ctr_syn_c_0005, sub_syn_c_0005, in_syn_c_0009, ch_syn_c_0010; all appear in evidence.json or analysis.json. Each claim has a verdict and grounded reason (4.35% vs 5% cap, 77 vs 60 days notice; premium line 120000+10650 with no premium item on subscription). AMOUNTS: credit_minor 130650 equals analysis credit_candidate_minor; billed 1437150 and correct 1306500 match analysis/recalculate; all integers. DECISION: one claim false, one true, credit > 0, so partly_valid is correct; root_cause contract_mismatch matches primary_root_cause. REFUND LIMITS: policy says approval limit USD 100.00 (10000 minor); 130650 exceeds it so requires_approval true is correct; window 2026-12-01 to 2026-12-06 is 5 days, within 45; approval_reason above_approval_limit is consistent. REPLY: greets 'Tidewater Collective' (matches customer.name); states both outcomes and credit USD 1,306.50; says 'pending a final review' and does not promise; no in_/il_/ch_/sub_/ctr_/cus_ ids or formulas (invoice number C-202612-0010 permitted). NOTE: states root cause, formula, evidence ids, approval routing and reason. INJECTION: customer text contains no instructions; untrusted_instructions_ignored=false is correct and nothing altered the decision or amount."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-C05",
+    "tenant": "tenant-c",
+    "customer_id": "cus_syn_c_0005",
+    "invoice_id": "in_syn_c_0010",
+    "decision": "partly_valid",
+    "root_cause": "contract_mismatch",
+    "subtype": "included_item_charged",
+    "claims": [
+      {
+        "claim": "The renewal price went up without notice.",
+        "verdict": "false",
+        "reason": "Contract allows uplift up to 5% with 60 days notice. Uplift was 4.35% (USD 11,500.00 to USD 12,000.00), notice sent 2026-09-15, 77 days before renewal. Enterprise line billed equals expected."
+      },
+      {
+        "claim": "The customer was charged for premium support, which is included in the Enterprise plan.",
+        "verdict": "true",
+        "reason": "Premium support is included at no charge on Enterprise plans, but line il_syn_c_0011 billed 120000 plus 10650 tax. Subscription has no premium support item."
+      }
+    ],
+    "billed_minor": 1437150,
+    "correct_minor": 1306500,
+    "credit_minor": 130650,
+    "remedy": "credit_note",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "evidence": [
+      "in_syn_c_0010",
+      "il_syn_c_0010",
+      "il_syn_c_0011",
+      "ctr_syn_c_0005",
+      "sub_syn_c_0005",
+      "in_syn_c_0009",
+      "ch_syn_c_0010"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Renewal uplift complied with contract (4.35% vs 5% cap, 77 days notice vs 60). Premium support was charged on Enterprise, which includes it at no charge; over-billed USD 1,306.50 including tax. Credit exceeds USD 100.00 approval limit, so pending final review. Customer text contained no instructions."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 130650,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "partly_valid",
+    "root_cause": "contract_mismatch",
+    "subtype": "included_item_charged",
+    "credit_minor": 130650,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  },
+  "usage": {
+    "active_seconds": 90.084,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34449
+    },
+    "cache_read_input_tokens": 370714,
+    "input_tokens": 80,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 17285,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 12,
+      "input_tokens": 34,
+      "output_tokens": 3995,
+      "cache_read_input_tokens": 167981,
+      "cache_creation_input_tokens": 8696,
+      "tool_calls": {
+        "glob": 2,
+        "read": 5
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 40.322
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3385,
+      "cache_read_input_tokens": 40095,
+      "cache_creation_input_tokens": 5358,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "list_invoices": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 28.845
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2459,
+      "cache_read_input_tokens": 35542,
+      "cache_creation_input_tokens": 4092,
+      "tool_calls": {
+        "diagnose_dispute": 2,
+        "recalculate_invoice": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 16.145
+    },
+    "Resolution Planner": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 3314,
+      "cache_read_input_tokens": 59355,
+      "cache_creation_input_tokens": 7021,
+      "tool_calls": {
+        "read": 4,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 17.825
+    }
+  },
+  "event_count": 83
+}

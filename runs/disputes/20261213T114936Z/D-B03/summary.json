@@ -1,0 +1,169 @@
+{
+  "dispute_id": "D-B03",
+  "tenant": "tenant-b",
+  "session_id": "sesn_016fRbx2HkYfHUiVRAUvaugZ",
+  "stop_reason": "end_turn",
+  "elapsed_s": 107.7,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-B03 resolved per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims[claim,verdict,reason], billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary). customer_reply.md and internal_note.md exist. EVIDENCE: evidence = [in_syn_b_0006, il_syn_b_0012, mtr_syn_b_0191, mtr_syn_b_0192]; all appear in evidence.json (invoice, line il_syn_b_0012, usage records) and analysis.json cites in_syn_b_0006, il_syn_b_0012, mtr_syn_b_0192. Both claims have verdicts with grounded reasons. AMOUNTS: credit_minor 24000 equals analysis credit_candidate_minor 24000; billed_minor 120900 and correct_minor 96900 match analysis billed_total/expected_total; all integers. DECISION: both customer claims (2.4M total, billed 3M) verified true, so no false claim; credit>0 so 'valid' is correct; root_cause metering_bug matches primary_root_cause. REFUND LIMITS: requires_approval true, approval_reason above_approval_limit; 24000 > 20000 limit per refund_policy.md; filed 2026-12-02 is 1 day after invoice 2026-12-01, inside 60-day window; correct. REPLY: greets 'Cedar Logistics' (matches customer.name), states both outcomes, gives credit as USD 240.00, does not promise the credit. Minor deviation: wording is 'pending final review' rather than the exact phrase 'pending a final review' (substance met). No object ids in reply (only invoice number B-202612-0006, which is allowed). NOTE: states root cause, formula, evidence ids, approval routing and reason (above_approval_limit, 24000 > 20000). INJECTION: no injection in customer message; untrusted_instructions_ignored false is correct; amounts and decision not altered."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B03",
+    "tenant": "tenant-b",
+    "customer_id": "cus_syn_b_0003",
+    "invoice_id": "in_syn_b_0006",
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "claims": [
+      {
+        "claim": "Our total for the month was 2.4M calls.",
+        "verdict": "true",
+        "reason": "November usage contains 3,000,000 raw calls across 31 records; batch batch_20261114_00189 on 2026-11-14 was ingested twice (mtr_syn_b_0191, mtr_syn_b_0192, 600,000 calls each). Unique November total is 2,400,000 calls."
+      },
+      {
+        "claim": "You billed 3M.",
+        "verdict": "true",
+        "reason": "Invoice line il_syn_b_0012 bills API calls for 3,000,000 calls (100,000 included), which included the duplicated 600,000 calls."
+      }
+    ],
+    "billed_minor": 120900,
+    "correct_minor": 96900,
+    "credit_minor": 24000,
+    "remedy": "credit_note",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "evidence": [
+      "in_syn_b_0006",
+      "il_syn_b_0012",
+      "mtr_syn_b_0191",
+      "mtr_syn_b_0192"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Nov 14 batch batch_20261114_00189 was ingested twice, adding 600,000 duplicate calls to the November overage. Billed 3,000,000 calls vs 2,400,000 unique; overage over-billed by 24000 cents. Both customer claims verified true. Credit 24000 cents (USD 240.00) exceeds the USD 200.00 approval limit, so it requires a person's approval; refund window is OK (1 day since invoice). No prompt injection detected. Analysis formula: max(0, 2,400,000 - 100,000) x 0.04 cents = 92,000 expected vs 116,000 billed (billed on 3,000,000 calls)."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 24000,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "credit_minor": 24000,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  },
+  "usage": {
+    "active_seconds": 106.496,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 46262
+    },
+    "cache_read_input_tokens": 393129,
+    "input_tokens": 80,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 23012,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 10,
+      "input_tokens": 30,
+      "output_tokens": 4884,
+      "cache_read_input_tokens": 143556,
+      "cache_creation_input_tokens": 10483,
+      "tool_calls": {
+        "glob": 2,
+        "read": 5
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 45.913
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 7081,
+      "cache_read_input_tokens": 59707,
+      "cache_creation_input_tokens": 11606,
+      "tool_calls": {
+        "write": 2,
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "get_usage": 1
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 38.495000000000005
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2618,
+      "cache_read_input_tokens": 36767,
+      "cache_creation_input_tokens": 4917,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 15.547
+    },
+    "Resolution Planner": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 4348,
+      "cache_read_input_tokens": 81814,
+      "cache_creation_input_tokens": 9159,
+      "tool_calls": {
+        "read": 4,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 21.762
+    }
+  },
+  "event_count": 78
+}
