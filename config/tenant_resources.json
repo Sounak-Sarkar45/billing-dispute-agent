@@ -1,0 +1,17 @@
+{
+  "tenant-a": {
+    "vault_id": "vlt_011ChydyGCLZp2FjYXNChXpH",
+    "mcp_credential_id": "vcrd_01SeAiDBYz2ycSVnBSwha6NA",
+    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+  },
+  "tenant-b": {
+    "vault_id": "vlt_011ChydyHtHJx2SANsBmBZjy",
+    "mcp_credential_id": "vcrd_0187wfd8RK9K2vsN6tnZcSwj",
+    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+  },
+  "tenant-c": {
+    "vault_id": "vlt_011ChydyJyGPDWuu1oGmS77n",
+    "mcp_credential_id": "vcrd_01Jcm8xUjS1tWirTk3w58WGt",
+    "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+  }
+}

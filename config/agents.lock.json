@@ -1,0 +1,32 @@
+{
+  "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp",
+  "environment": {
+    "id": "env_015r5aq2ugnrK7WtHWLurRHi",
+    "spec_hash": "191cae274ec9196d"
+  },
+  "evidence_collector": {
+    "id": "agent_016rUCtSuP5uawPmC3GUihbd",
+    "version": 1,
+    "name": "Evidence Collector",
+    "spec_hash": "138464381195e5fb"
+  },
+  "billing_analyst": {
+    "id": "agent_0131GtZcWYnzbasQShwt9biW",
+    "version": 1,
+    "name": "Billing Analyst",
+    "spec_hash": "11a3baa57a7655a4"
+  },
+  "resolution_planner": {
+    "id": "agent_01AYnTsCEDiNXDYAAq6vK155",
+    "version": 1,
+    "name": "Resolution Planner",
+    "spec_hash": "a9176bf72cb1fe14"
+  },
+  "lead": {
+    "id": "agent_01JetHw44ktvMbN5cpZvcTVm",
+    "version": 1,
+    "name": "Dispute Lead",
+    "spec_hash": "8ad5a6e1f76c3039"
+  },
+  "model": "claude-haiku-5-5"
+}
