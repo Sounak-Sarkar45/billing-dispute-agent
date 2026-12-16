@@ -51,7 +51,18 @@ def _load_registry() -> dict[bytes, str]:
 
 REGISTRY = _load_registry()
 POLICIES = load_policies(DATA_ROOT)
-SOURCES = {t: JsonBillingSource(DATA_ROOT, t, POLICIES[t]) for t in set(REGISTRY.values())}
+def _build_sources() -> dict:
+    """BDA_SOURCE=stripe reads each tenant's Stripe sandbox with its read-only key
+    (env STRIPE_READ_TENANT_A..., injected from Secret Manager); default is the JSON dataset."""
+    tenants = set(REGISTRY.values())
+    if os.environ.get("BDA_SOURCE", "json") == "stripe":
+        from bda.engine.stripe_source import StripeBillingSource
+        return {t: StripeBillingSource(t, POLICIES[t], os.environ[f"STRIPE_READ_TENANT_{t[-1].upper()}"], DATA_ROOT)
+                for t in tenants}
+    return {t: JsonBillingSource(DATA_ROOT, t, POLICIES[t]) for t in tenants}
+
+
+SOURCES = _build_sources()
 _tenant: contextvars.ContextVar[str | None] = contextvars.ContextVar("tenant", default=None)
 
 

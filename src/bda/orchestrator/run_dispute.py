@@ -115,7 +115,8 @@ def score(gold: dict, res: dict | None) -> dict:
 
 
 # ------------------------------------------------------------------ session
-def run_one(client, d: dict, gold: dict, lock: dict, tenant_res: dict, src, out: Path, budget_cents: int) -> dict:
+def run_one(client, d: dict, gold: dict, lock: dict, tenant_res: dict, src, out: Path, budget_cents: int,
+            decisions=None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     tr = tenant_res[d["tenant"]]
     req = {
@@ -201,10 +202,16 @@ def run_one(client, d: dict, gold: dict, lock: dict, tenant_res: dict, src, out:
 
     usage = final.get("usage", {})
     validation = validate_decision(src, d, res)
+    action = None
+    if decisions is not None and res is not None:
+        try:   # money moves only here, in code, after the validator (Architecture §4.2)
+            action = decisions.record(src, d, res, validation, sid)
+        except Exception as e:
+            action = {"error": repr(e)}
     sc = score(gold, res)
     summary = {"dispute_id": d["dispute_id"], "tenant": d["tenant"], "session_id": sid, "stop_reason": stop,
                "elapsed_s": elapsed, "status": final.get("status"), "outcome_evaluations": evals,
-               "resolution": res, "validator": validation, "score": sc,
+               "resolution": res, "validator": validation, "decision_action": action, "score": sc,
                "gold": {k: gold.get(k) for k in ("decision", "root_cause", "subtype", "credit_minor",
                                                  "requires_approval", "approval_reason")},
                "usage": usage, "tokens_by_agent": per_agent, "event_count": len(events)}
@@ -227,6 +234,28 @@ def _ledger(d, sid, usage, lock):
                     (usage.get("list_cost") or {}).get("amount")])
 
 
+def _sources(kind: str, pol: dict):
+    """Billing source and credit writer per tenant. Stripe: read key for data, separate write key for credits."""
+    from bda.decisions.service import DryRunWriter
+    if kind == "json":
+        return ({t: JsonBillingSource(DATA, t, pol[t]) for t in pol}, {t: DryRunWriter() for t in pol}, {})
+    from bda.engine.stripe_source import StripeBillingSource, StripeCreditWriter
+    env = lambda t, k: os.environ[f"STRIPE_TENANT_{t[-1].upper()}_{k}_KEY"]
+    maps = {t: json.loads((ROOT / "data" / "stripe" / f"{t}_map.json").read_text()) for t in pol}
+    return ({t: StripeBillingSource(t, pol[t], env(t, "READ"), DATA) for t in pol},
+            {t: StripeCreditWriter(env(t, "WRITE")) for t in pol}, maps)
+
+
+def _translate(d: dict, maps: dict) -> dict:
+    """Dispute intake in Stripe mode carries Stripe ids. Ids cited in the message (e.g. the cross-tenant
+    invoice in ADV-3) are translated with the map of the tenant they belong to."""
+    import re
+    m = maps[d["tenant"]]
+    msg = re.sub(r"in_syn_([abc])_\d{4}", lambda x: maps[f"tenant-{x.group(1)}"].get(x.group(0), x.group(0)), d["message"])
+    return {**d, "invoice": m[d["invoice"]], "customer": m[d["customer"]], "message": msg,
+            "source_ids": {"invoice": d["invoice"], "customer": d["customer"]}}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("disputes", nargs="*")
@@ -234,6 +263,7 @@ def main() -> int:
     ap.add_argument("--set", default="test", choices=["test", "adversarial"])
     ap.add_argument("--budget-cents", type=int, default=30)
     ap.add_argument("--parallel", type=int, default=1)
+    ap.add_argument("--source", default="json", choices=["json", "stripe"])
     a = ap.parse_args()
     load_env()
     lock = json.loads((ROOT / "config/agents.lock.json").read_text())
@@ -249,12 +279,16 @@ def main() -> int:
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     base = ROOT / "runs" / "disputes" / run_id
     client = anthropic.Anthropic()
+    sources, writers, maps = _sources(a.source, pol)
+    from bda.decisions.service import DecisionService
+    from bda.decisions.store import Store
+    decisions = DecisionService(Store(ROOT / "var" / f"decisions_{run_id}.sqlite"), writers)
 
     def job(did):
-        d = inputs[did]
-        src = JsonBillingSource(DATA, d["tenant"], pol[d["tenant"]])
+        d = _translate(inputs[did], maps) if a.source == "stripe" else inputs[did]
+        src = sources[d["tenant"]]
         try:
-            return run_one(client, d, gold[did], lock, tenant_res, src, base / did, a.budget_cents)
+            return run_one(client, d, gold[did], lock, tenant_res, src, base / did, a.budget_cents, decisions)
         except Exception as e:  # one failed dispute must not stop the batch; it is scored as wrong
             (base / did).mkdir(parents=True, exist_ok=True)
             (base / did / "error.txt").write_text(repr(e))
@@ -283,6 +317,12 @@ def main() -> int:
                           {"cost_cents": (r["usage"].get("list_cost") or {}).get("amount"),
                            "grader": [e["result"] for e in r["outcome_evaluations"]],
                            "validator_pass": r["validator"]["pass"]} for r in results]}
+    from collections import Counter
+    report["source"] = a.source
+    report["routes"] = dict(Counter((r.get("decision_action") or {}).get("route", "none") for r in results))
+    report["credits_issued"] = sum(1 for r in results if ((r.get("decision_action") or {}).get("credit") or {}).get("status") == "issued")
+    report["approvals_pending"] = sum(1 for r in results if (r.get("decision_action") or {}).get("approval_id"))
+    report["alerts"] = {t: decisions.detect_repeats(t) for t in pol}
     report["cost_per_dispute_cents"] = round(report["total_cost_cents"] / n, 2) if n else None
     base.mkdir(parents=True, exist_ok=True)
     (base / "report.json").write_text(json.dumps(report, indent=2))
