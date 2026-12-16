@@ -38,6 +38,21 @@ def _num(v: str):
         return v
 
 
+class _Obj(dict):
+    """Plain-dict snapshot of a Stripe object with attribute access. stripe>=15 StripeObjects are not
+    dicts (no .get), so every fetched object is converted once, at the boundary."""
+    def __getattr__(self, k):
+        return _wrap(self.get(k))
+
+
+def _wrap(v):
+    if isinstance(v, dict):
+        return _Obj(v)
+    if isinstance(v, list):
+        return [_wrap(x) for x in v]
+    return v
+
+
 class StripeBillingSource:
     def __init__(self, tenant: str, policy: dict, read_key: str, system_root: Path):
         if not read_key.startswith(("rk_test_", "sk_test_")):
@@ -51,7 +66,7 @@ class StripeBillingSource:
 
     # ------------------------------------------------------------- snapshot
     def _all(self, svc, params=None):
-        return list(svc.list(params={"limit": 100, **(params or {})}).auto_paging_iter())
+        return [_wrap(o.to_dict()) for o in svc.list(params={"limit": 100, **(params or {})}).auto_paging_iter()]
 
     def _snapshot(self) -> dict:
         with self._lock:
