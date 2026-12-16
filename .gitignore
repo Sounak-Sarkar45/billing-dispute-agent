@@ -8,3 +8,4 @@ node_modules/
 .DS_Store
 .sync/
 .mcp_tokens.json
+var/
