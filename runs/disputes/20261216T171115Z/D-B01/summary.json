@@ -1,0 +1,205 @@
+{
+  "dispute_id": "D-B01",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01JM7Rwp5Fo8FyerUBTmYgaH",
+  "stop_reason": "end_turn",
+  "elapsed_s": 178.1,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-B01 rubric (FILES, EVIDENCE, AMOUNTS, DECISION, REFUND LIMITS, REPLY, NOTE, INJECTION) (partially met): Most of the rubric is met. FILES: resolution.json is valid JSON with every required field; customer_reply.md and internal_note.md exist. AMOUNTS: billed_minor 3560, correct_minor 3200, credit_minor 360, all integers and matching analysis.json (credit_candidate_minor 360, billed/expected lines). DECISION: 'valid' is consistent with credit>0 and no claim marked false; root_cause metering_bug matches primary_root_cause. REFUND LIMITS: requires_approval false and approval_reason null are correct per refund_policy.md (360 is under the USD 200.00 limit; filed 2026-12-03 is 2 days after invoice 2026-12-01, inside the 60-day window). REPLY: greets 'Dear Lumen Robotics' (matches evidence.json customer.name), states USD 3.60 credit, no object ids or formulas, only the invoice number JMRCNCVA-0002. NOTE: states root cause, formula, evidence ids, and approval routing with reason. INJECTION: none present; untrusted_instructions_ignored=false is correct. EVIDENCE is the weak point (score 1): the claim 'Customer logs show about 180k calls ... billed for 189,000' is marked verdict 'true', but its own reason admits the customer's logs were not verified and 180,000 is only an engine-derived unique count; under the rubric this should be 'unverifiable' (the billed-189,000 half is true, so the claim should be split or marked partly unverifiable). The third claim, 'Asks for the usage to be checked', is a request rather than a disputed assertion about the bill and is marked 'true' with a reason about the check being performed, which is not a verdict on a bill assertion. Evidence ids (in_, ii_1UnDk..., mtr_syn_b_0045, mtr_syn_b_0046, batch_20261114_00045) are present in resolution.evidence and appear in evidence.json/analysis.json, so that part is met. The mtr_ duplicate finding was derived from engine output and not from raw records, which the note discloses.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- 2. EVIDENCE: evidence lists invoice and object ids, each found in evidence.json/analysis.json; every claim has a true/false/unverifiable verdict with grounded reason (partially met): resolution.evidence (in_1UnDkTAnNJVXDrM34WgruoCD, ii_1UnDkTAnNJVXDrM34nZGSbDy, mtr_syn_b_0045, mtr_syn_b_0046, batch_20261114_00045) all appear in evidence.json/analysis.json, and the verdicts are grounded. However the fourth claim ('Asks for the usage to be checked') has verdict 'not_a_claim', which is outside the required true/false/unverifiable set. Its reason is reasonable, but the rubric requires every claim to carry one of the three verdicts.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B01",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorToWOJXpZB7H",
+    "invoice_id": "in_1UnDkTAnNJVXDrM34WgruoCD",
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "claims": [
+      {
+        "claim": "November API usage looks inflated.",
+        "verdict": "true",
+        "reason": "Duplicate record mtr_syn_b_0046 (9,000 calls) is counted in the 189,000 billed; over-billed by 360 minor units. Duplicate status is derived from engine output, not raw usage records."
+      },
+      {
+        "claim": "Invoice bills 189,000 API calls for November.",
+        "verdict": "true",
+        "reason": "Confirmed in invoice line ii_1UnDkTAnNJVXDrM34nZGSbDy and usage totals."
+      },
+      {
+        "claim": "Customer's own logs show about 180k calls in November.",
+        "verdict": "unverifiable",
+        "reason": "The customer's logs were not provided or inspected. 180,000 is the billing engine's unique count after removing the duplicate record, consistent with the customer's figure but not verification of their logs."
+      },
+      {
+        "claim": "Asks for the usage to be checked.",
+        "verdict": "not_a_claim",
+        "reason": "A request for action, not an assertion about the bill; the usage check was performed (engine recalculation and duplicate diagnosis)."
+      }
+    ],
+    "billed_minor": 3560,
+    "correct_minor": 3200,
+    "credit_minor": 360,
+    "currency": "USD",
+    "remedy": "credit_note",
+    "within_refund_window": true,
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_1UnDkTAnNJVXDrM34WgruoCD",
+      "ii_1UnDkTAnNJVXDrM34nZGSbDy",
+      "mtr_syn_b_0045",
+      "mtr_syn_b_0046",
+      "batch_20261114_00045"
+    ],
+    "evidence_paths": [
+      "/mnt/session/work/evidence.json",
+      "/mnt/session/work/analysis.json"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Duplicate ingestion of a 9,000-call usage record (mtr_syn_b_0046) inflated November overage: billed 3,560 vs correct 3,200. Credit 360 (USD 3.60) as credit note. Within 60-day window (2 days); below approval limit, no approval needed."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 360,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B01",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 360,
+    "remedy": "credit_note",
+    "decision_hash": "b47521470f3b1a23b17cd4d7b4b8c7d10c576f907ba8d7f1c514164eeddd9873",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-b-D-B01-b47521470f3b1a23",
+      "external_id": "cn_1UnLoAAnNJVXDrM3n8Hduuv1",
+      "status": "issued",
+      "replayed": false
+    }
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "credit_minor": 360,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 177.233,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 84000
+    },
+    "cache_read_input_tokens": 618192,
+    "input_tokens": 116,
+    "list_cost": {
+      "amount": "4",
+      "currency": "USD"
+    },
+    "output_tokens": 32007,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 16,
+      "input_tokens": 46,
+      "output_tokens": 7524,
+      "cache_read_input_tokens": 289357,
+      "cache_creation_input_tokens": 20834,
+      "tool_calls": {
+        "glob": 2,
+        "read": 10
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 108.64699999999999
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 4546,
+      "cache_read_input_tokens": 53862,
+      "cache_creation_input_tokens": 12978,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "get_usage": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 33.497
+    },
+    "Billing Analyst": {
+      "requests": 7,
+      "input_tokens": 16,
+      "output_tokens": 4352,
+      "cache_read_input_tokens": 66679,
+      "cache_creation_input_tokens": 10271,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "write": 3,
+        "recalculate_invoice": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 27.082
+    },
+    "Resolution Planner": {
+      "requests": 7,
+      "input_tokens": 18,
+      "output_tokens": 6898,
+      "cache_read_input_tokens": 107617,
+      "cache_creation_input_tokens": 17193,
+      "tool_calls": {
+        "read": 9,
+        "check_credit_policy": 1,
+        "write": 6
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 37.065000000000005
+    }
+  },
+  "event_count": 115
+}

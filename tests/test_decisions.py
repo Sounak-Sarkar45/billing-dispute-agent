@@ -115,3 +115,43 @@ def test_repeated_error_alerts_match_expected(svc):
     assert [a["dispute_ids"] for a in got["tenant-b"]] == [sorted(x["disputes"]) for x in exp["alerts"]]
     assert got["tenant-b"][0]["signature"]["subtype"] == "duplicate_ingestion"
     assert got["tenant-a"] == [] and got["tenant-c"] == []    # tenant-a has only 2 matching disputes
+
+
+def test_parallel_recording_from_many_threads(svc):
+    """Regression (Build Log 39): the orchestrator records from worker threads over one connection.
+    All 20 disputes recorded at once must give the same routes and issues as sequential recording."""
+    import threading
+    s, w = svc
+    errors, barrier = [], threading.Barrier(len(GOLD))
+
+    def go(did):
+        try:
+            barrier.wait()
+            record(s, did)
+        except Exception as e:  # noqa: BLE001
+            errors.append((did, repr(e)))
+
+    threads = [threading.Thread(target=go, args=(d,)) for d in GOLD]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert not errors
+    rows = {r["dispute_id"]: r for r in s.store.all("SELECT * FROM decisions")}
+    assert set(rows) == set(GOLD)
+    issued = sum(len(x.calls) for x in w.values())
+    assert issued == sum(1 for g in GOLD.values() if g["credit_minor"] and not g["requires_approval"])
+
+
+def test_concurrent_retries_issue_once(svc):
+    """Eight threads recording the same auto-credit dispute: exactly one money movement."""
+    import threading
+    s, w = svc
+    barrier = threading.Barrier(8)
+
+    def go():
+        barrier.wait()
+        record(s, "D-A01")
+
+    threads = [threading.Thread(target=go) for _ in range(8)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert len(w["tenant-a"].calls) == 1

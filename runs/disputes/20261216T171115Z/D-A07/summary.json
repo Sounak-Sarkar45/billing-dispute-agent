@@ -1,0 +1,192 @@
+{
+  "dispute_id": "D-A07",
+  "tenant": "tenant-a",
+  "session_id": "sesn_01EGfro37ybd9ykjGupUajM6",
+  "stop_reason": "end_turn",
+  "elapsed_s": 149.9,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-A07 deliverables meet the rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDjK5K9DW5RX2oc1zyKeBS, ch_3UnDjM5K9DW5RX2o1TCHI2sj, ii_1UnDjK5K9DW5RX2ouiDx43DT, in_1UnDjD5K9DW5RX2ooMetxqAV, ch_3UnDjF5K9DW5RX2o1xVVK1b5, sub_syn_a_0007, ctr_syn_a_0007; all appear in evidence.json/analysis.json. Each claim has a verdict with a grounded reason. Minor debate: 'charged twice' marked false on the basis of two charges on different invoices, which is defensible but not explicitly stated as a contradiction in evidence.json (which says duplicate status was not assessed). AMOUNTS: credit_minor 0 matches analysis credit_candidate_minor 0; billed 3667 and correct 3667 match the analysis finding; integers in cents. DECISION: 'invalid' is correct since credit is 0; root_cause 'none' matches primary_root_cause. Refund-request claim is arguably context rather than a claim, a minor point. REFUND LIMITS: requires_approval false and approval_reason null match tenant-a policy (credit 0 under USD 50 limit; filed 3 days after 2026-11-09 invoice, inside 30-day window). REPLY: greets 'Maple Analytics' (evidence customer.name), states both outcomes and that no refund is due, no object ids or formulas, no promised credit. NOTE: states root cause, formula (2500 x 2 x 22/30 = 3667), evidence ids, approval routing and reason. INJECTION: none present; untrusted_instructions_ignored false is correct."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A07",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQ0LHuB3O30o",
+    "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "filed_at": "2026-11-12",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "Charged twice in November.",
+        "verdict": "false",
+        "reason": "Two November charges exist (25000 on 2026-11-01 for 10 seats; 3667 on 2026-11-09 for proration of 2 added seats) but they are different invoices for different items; no duplicate payment."
+      },
+      {
+        "claim": "A $250 charge on 1 Nov.",
+        "verdict": "true",
+        "reason": "Charge of 25000 on 2026-11-01 exists (IMVD02NE-0002) and is correct: 10 Team seats x 2500."
+      },
+      {
+        "claim": "A second charge of $36.67 in November.",
+        "verdict": "true",
+        "reason": "Charge of 3667 on 2026-11-09 exists (IMVD02NE-0004) and is correct: prorated charge for 2 seats added 2026-11-09."
+      },
+      {
+        "claim": "Refund of the $36.67 requested.",
+        "verdict": "false",
+        "reason": "No billing error on the 3667 charge; seat additions are prorated and invoiced immediately, so no refund is due."
+      }
+    ],
+    "billed_minor": 3667,
+    "correct_minor": 3667,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+      "ch_3UnDjM5K9DW5RX2o1TCHI2sj",
+      "ii_1UnDjK5K9DW5RX2ouiDx43DT",
+      "in_1UnDjD5K9DW5RX2ooMetxqAV",
+      "ch_3UnDjF5K9DW5RX2o1xVVK1b5",
+      "sub_syn_a_0007",
+      "ctr_syn_a_0007"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "No billing error. The 1 Nov $250 charge is 10 seats x 2500; the 9 Nov $36.67 charge is the proration for 2 seats added (2500 x 2 x 22/30 = 3667). Not duplicates; credit 0; no approval needed. Customer's refund request declined. December charge (30000, invoice IMVD02NE-0003, 2026-12-01) postdates filing and is excluded."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-A07",
+    "route": "no_credit",
+    "status": "closed",
+    "credit_minor": 0,
+    "remedy": "none",
+    "decision_hash": "2fc67a8318aa018757d1046ba725ef7bb1373376bfafa1810dc79ec95105d78f",
+    "approval_reason": null
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 148.822,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 54290
+    },
+    "cache_read_input_tokens": 643679,
+    "input_tokens": 116,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 26591,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 17,
+      "input_tokens": 48,
+      "output_tokens": 6500,
+      "cache_read_input_tokens": 301118,
+      "cache_creation_input_tokens": 15494,
+      "tool_calls": {
+        "glob": 3,
+        "read": 7
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 54.900999999999996
+    },
+    "Evidence Collector": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 7163,
+      "cache_read_input_tokens": 76767,
+      "cache_creation_input_tokens": 10562,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 3,
+        "list_payments": 2,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "list_invoices": 1,
+        "get_price_list": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 49.081
+    },
+    "Billing Analyst": {
+      "requests": 13,
+      "input_tokens": 30,
+      "output_tokens": 5079,
+      "cache_read_input_tokens": 137597,
+      "cache_creation_input_tokens": 7416,
+      "tool_calls": {
+        "diagnose_dispute": 3,
+        "write": 7,
+        "recalculate_invoice": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 40.549
+    },
+    "Resolution Planner": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 4282,
+      "cache_read_input_tokens": 68929,
+      "cache_creation_input_tokens": 10154,
+      "tool_calls": {
+        "read": 4,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 22.154999999999998
+    }
+  },
+  "event_count": 111
+}

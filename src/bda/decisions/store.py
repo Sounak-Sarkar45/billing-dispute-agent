@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -44,16 +45,21 @@ class Store:
         self.db = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        # One connection is shared by the orchestrator's worker threads. Every transaction and query
+        # holds this re-entrant lock; the service also holds it across a whole money operation.
+        self.lock = threading.RLock()
 
     def tx(self):
-        return _Tx(self.db)
+        return _Tx(self.db, self.lock)
 
     def one(self, sql: str, *args) -> dict | None:
-        r = self.db.execute(sql, args).fetchone()
+        with self.lock:
+            r = self.db.execute(sql, args).fetchone()
         return dict(r) if r else None
 
     def all(self, sql: str, *args) -> list[dict]:
-        return [dict(r) for r in self.db.execute(sql, args).fetchall()]
+        with self.lock:
+            return [dict(r) for r in self.db.execute(sql, args).fetchall()]
 
     def credited_on_invoice(self, tenant: str, invoice_id: str) -> int:
         r = self.one("SELECT COALESCE(SUM(amount_minor),0) AS s FROM credits WHERE tenant_id=? AND invoice_id=? "
@@ -62,15 +68,23 @@ class Store:
 
 
 class _Tx:
-    def __init__(self, db):
-        self.db = db
+    def __init__(self, db, lock):
+        self.db, self.lock = db, lock
 
     def __enter__(self):
-        self.db.execute("BEGIN IMMEDIATE")
+        self.lock.acquire()
+        try:
+            self.db.execute("BEGIN IMMEDIATE")
+        except BaseException:
+            self.lock.release()
+            raise
         return self.db
 
     def __exit__(self, et, ev, tb):
-        self.db.execute("ROLLBACK" if et else "COMMIT")
+        try:
+            self.db.execute("ROLLBACK" if et else "COMMIT")
+        finally:
+            self.lock.release()
         return False
 
 

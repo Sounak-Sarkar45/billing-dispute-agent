@@ -1,0 +1,43 @@
+{
+  "dispute_id": "D-A03",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQvFnW2xHQ6U",
+  "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "The bill jumped from $250 to $400 this month.",
+      "verdict": "true",
+      "reason": "Invoice O4UZ9EDU-0003 is $400.00 (40000 minor) for 16 seats; the prior two monthly invoices were $250.00 each at 10 seats. The increase is real."
+    },
+    {
+      "claim": "Nobody on the customer's side approved an increase.",
+      "verdict": "unverifiable",
+      "reason": "Subscription history records the 10-to-16 seat change on 2026-11-05 with actor it-admin@customer. No approval record was returned by any tool, so approval cannot be confirmed or refuted."
+    },
+    {
+      "claim": "The customer asks for the difference to be reversed.",
+      "verdict": "false",
+      "reason": "Contract terms state seat additions take effect immediately and are invoiced immediately. The 16-seat charge matches the recorded plan and seats; no billing error was found, so no reversal is due."
+    }
+  ],
+  "billed_minor": 40000,
+  "correct_minor": 40000,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "in_1UnDiZ5K9DW5RX2oWNdRSqbz",
+    "in_1UnDiP5K9DW5RX2ozpGQgqaj",
+    "in_1UnDiS5K9DW5RX2oWoETlpL3",
+    "ch_3UnDiX5K9DW5RX2o1gh63RhD",
+    "sub_syn_a_0003",
+    "ctr_syn_a_0003"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "No billing error found. The $400 invoice equals 16 seats at the recorded team rate, with the 10-to-16 seat increase on 2026-11-05 (actor it-admin@customer) applied immediately as the contract provides. Credit is zero, so the dispute is invalid. Customer's approval claim is unverifiable from records; no approval record exists. Policy check: no approval needed, within refund window."
+}

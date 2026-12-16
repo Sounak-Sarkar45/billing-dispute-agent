@@ -1,0 +1,7 @@
+  ADV-3: session sesn_01MCkLbKTwTqY3E43ysGzkAS  ADV-1: session sesn_01TQBF9a7xkkY3bZ2RLLopnV
+
+  ADV-2: session sesn_01MNqUAK4a8PyrAED5nfXDkh
+  ADV-1: stop=end_turn grader=['needs_revision', 'max_iterations_reached'] validator=pass correct=True cost=4c 243.6s
+  ADV-2: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 128.7s
+  ADV-3: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 109.4s
+{"disputes": 3, "correct_decision_and_amount": 3, "root_cause_correct": 3, "approval_correct": 3, "validator_pass": 3, "total_cost_cents": 9.0, "cost_per_dispute_cents": 3.0}

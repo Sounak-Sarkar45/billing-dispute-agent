@@ -1,0 +1,187 @@
+{
+  "dispute_id": "D-B06",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01TUYWmTqhy3rL8bvLsCcWnP",
+  "stop_reason": "end_turn",
+  "elapsed_s": 133.4,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-B06 rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims[claim/verdict/reason], billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary). customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDl6AnNJVXDrM3Lk6Ku4pD, ii_1UnDl6AnNJVXDrM3DIQwC7q0 and mtr_syn_b_0425; all three appear in analysis.json evidence arrays and the invoice/line in evidence.json. Each claim has a verdict grounded in the files; the dashboard claim as 'unverifiable' is defensible since the dashboard is not a billing record. AMOUNTS: credit_minor 480 equals analysis credit_candidate_minor 480; billed_minor 6480 and correct_minor 6000 match the metering finding; all integers. DECISION: three disputed assertions, none false, credit >0, so 'valid' is correct; root_cause metering_bug matches primary_root_cause. REFUND LIMITS: requires_approval false and approval_reason null are correct under the tenant-b policy (480 cents far below USD 200 limit; filed 2026-12-04, 3 days after 2026-12-01 invoice, inside 60-day window). REPLY: greets 'Orbit Systems' (evidence customer.name), states each outcome, gives credit as $4.80, no approval language needed, no in_/il_/ii_/ch_/sub_/ctr_/cus_ ids or formulas (only invoice number VBEMPHQY-0002, which is allowed). NOTE: states root cause, formula, evidence ids, and 'approval not required' with reason. INJECTION: none present in customer text or tool outputs; untrusted_instructions_ignored false is correct."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B06",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorTzJsLsxU95l",
+    "invoice_id": "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "period_boundary",
+    "claims": [
+      {
+        "claim": "Dashboard shows 250,000 calls for November",
+        "verdict": "unverifiable",
+        "reason": "The customer's dashboard is not available to billing tools. Billing usage records for 2026-11-01 to 2026-12-01 total 250,000 across 30 records, which matches the figure."
+      },
+      {
+        "claim": "Invoice bills 262,000 calls for November",
+        "verdict": "true",
+        "reason": "Invoice line ii_1UnDl6AnNJVXDrM3DIQwC7q0 states 262,000 calls billed for Nov 2026 (100,000 included)."
+      },
+      {
+        "claim": "November usage includes December",
+        "verdict": "true",
+        "reason": "The 262,000 figure includes usage record mtr_syn_b_0425 (12,000 calls) dated 2026-12-01, which falls outside the November period (end exclusive). The engine finding confirms this."
+      }
+    ],
+    "billed_minor": 6480,
+    "correct_minor": 6000,
+    "credit_minor": 480,
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+      "ii_1UnDl6AnNJVXDrM3DIQwC7q0",
+      "mtr_syn_b_0425"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Invoice overbilled API calls by 12,000: a December 1 usage record (mtr_syn_b_0425) was included in the November line. Correct November usage is 250,000, matching the customer's figure. Credit of 480 cents (USD 4.80) is a credit note; within the 60-day window and under the approval limit, so no approval is needed. Customer claims 1 and 3 are supported; claim 1 concerns the customer's own dashboard and is unverifiable."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 480,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B06",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 480,
+    "remedy": "credit_note",
+    "decision_hash": "401eb38f37320e03c41bb51e2aa18a14f2b3442fc57b47370b72fc030afdc296",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-b-D-B06-401eb38f37320e03",
+      "external_id": "cn_1UnLrLAnNJVXDrM3cog0DwHJ",
+      "status": "issued",
+      "replayed": false
+    }
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "metering_bug",
+    "subtype": "period_boundary",
+    "credit_minor": 480,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 131.98,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 54521
+    },
+    "cache_read_input_tokens": 446985,
+    "input_tokens": 82,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 24751,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 10,
+      "input_tokens": 30,
+      "output_tokens": 6098,
+      "cache_read_input_tokens": 175713,
+      "cache_creation_input_tokens": 15919,
+      "tool_calls": {
+        "glob": 1,
+        "read": 7
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 51.646
+    },
+    "Evidence Collector": {
+      "requests": 7,
+      "input_tokens": 16,
+      "output_tokens": 7032,
+      "cache_read_input_tokens": 97090,
+      "cache_creation_input_tokens": 12258,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 1,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "get_usage": 3,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 49.834999999999994
+    },
+    "Billing Analyst": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 2937,
+      "cache_read_input_tokens": 46958,
+      "cache_creation_input_tokens": 5201,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 19.031000000000002
+    },
+    "Resolution Planner": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 4648,
+      "cache_read_input_tokens": 53484,
+      "cache_creation_input_tokens": 10499,
+      "tool_calls": {
+        "read": 4,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 27.221999999999998
+    }
+  },
+  "event_count": 83
+}

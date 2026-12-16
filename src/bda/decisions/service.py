@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import functools
 import uuid
 from collections import defaultdict
 from datetime import date, timedelta
@@ -41,6 +42,16 @@ class DryRunWriter:
         return f"re_dryrun_{idempotency_key[-12:]}"
 
 
+def _serialised(fn):
+    """Hold the store lock for a whole money operation: cap check, record and issue cannot interleave
+    with another worker thread (found by the first parallel Stripe run, Build Log 39)."""
+    @functools.wraps(fn)
+    def wrapper(self, *a, **kw):
+        with self.store.lock:
+            return fn(self, *a, **kw)
+    return wrapper
+
+
 class PolicyViolation(Exception):
     pass
 
@@ -55,6 +66,7 @@ class DecisionService:
         self.store, self.writers = store, writers
 
     # -------------------------------------------------------------- record
+    @_serialised
     def record(self, src, dispute: dict, resolution: dict, validator: dict, session_id: str | None) -> dict:
         """Persist a decision and act on it. Uses the engine's credit, never the agent's number."""
         tenant = src.tenant
@@ -108,6 +120,7 @@ class DecisionService:
                        (aid, tenant, dispute_id, credit, dh, reason, "pending", None, None, now()))
         return aid
 
+    @_serialised
     def decide_approval(self, tenant: str, approval_id: str, approve: bool, by: str,
                         expected_amount_minor: int, expected_hash: str) -> dict:
         """The approver confirms the exact amount and decision they saw; anything else is refused."""

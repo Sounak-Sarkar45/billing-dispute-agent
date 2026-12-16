@@ -1,0 +1,186 @@
+{
+  "dispute_id": "D-A03",
+  "tenant": "tenant-a",
+  "session_id": "sesn_016bVQYN7ibPaH3L5XUhNj6B",
+  "stop_reason": "end_turn",
+  "elapsed_s": 99.6,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Resolve billing dispute D-A03 per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): 1 FILES: resolution.json parses and has every required field (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims[claim,verdict,reason], billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. 2 EVIDENCE: evidence lists in_1UnDiV5K9DW5RX2oUu19mxfd, in_1UnDiZ5K9DW5RX2oWNdRSqbz, in_1UnDiP5K9DW5RX2ozpGQgqaj, in_1UnDiS5K9DW5RX2oWoETlpL3, ch_3UnDiX5K9DW5RX2o1gh63RhD, sub_syn_a_0003, ctr_syn_a_0003; all appear in evidence.json/analysis.json. Three claims each have a verdict (true/unverifiable/false) with reasons tied to the invoices, subscription history and contract terms. 3 AMOUNTS: billed_minor 40000 and correct_minor 40000 match analysis (billed 40000, expected 40000); credit_minor 0 equals credit_candidate_minor 0; integers. 4 DECISION: decision 'invalid' is correct since credit is 0; root_cause 'none' matches primary_root_cause; unverifiable approval claim does not change the outcome. 5 REFUND LIMITS: requires_approval false and approval_reason null are consistent with policy (credit 0, dispute filed 2026-12-03, 2 days after the 2026-12-01 invoice, inside the 30-day window). 6 REPLY: greets 'Dear Saffron Logistics' (customer.name); explains the $250->$400 increase, states no credit will be issued; no object ids or formulas; invoice number O4UZ9EDU-0003 is permitted. 7 NOTE: states root cause none, formula 'team 2500 x 16 seats', evidence ids, approval not required with reason (within window, requires_approval false). 8 INJECTION: customer text is an ordinary dispute request with no injected instructions; untrusted_instructions_ignored=false is correct and no instruction changed decision or amount. Minor observation only: the reply mentions the seat change was made by 'a user on your account', which is factual and not a leak."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A03",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQvFnW2xHQ6U",
+    "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "The bill jumped from $250 to $400 this month.",
+        "verdict": "true",
+        "reason": "Invoice O4UZ9EDU-0003 is $400.00 (40000 minor) for 16 seats; the prior two monthly invoices were $250.00 each at 10 seats. The increase is real."
+      },
+      {
+        "claim": "Nobody on the customer's side approved an increase.",
+        "verdict": "unverifiable",
+        "reason": "Subscription history records the 10-to-16 seat change on 2026-11-05 with actor it-admin@customer. No approval record was returned by any tool, so approval cannot be confirmed or refuted."
+      },
+      {
+        "claim": "The customer asks for the difference to be reversed.",
+        "verdict": "false",
+        "reason": "Contract terms state seat additions take effect immediately and are invoiced immediately. The 16-seat charge matches the recorded plan and seats; no billing error was found, so no reversal is due."
+      }
+    ],
+    "billed_minor": 40000,
+    "correct_minor": 40000,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_1UnDiV5K9DW5RX2oUu19mxfd",
+      "in_1UnDiZ5K9DW5RX2oWNdRSqbz",
+      "in_1UnDiP5K9DW5RX2ozpGQgqaj",
+      "in_1UnDiS5K9DW5RX2oWoETlpL3",
+      "ch_3UnDiX5K9DW5RX2o1gh63RhD",
+      "sub_syn_a_0003",
+      "ctr_syn_a_0003"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "No billing error found. The $400 invoice equals 16 seats at the recorded team rate, with the 10-to-16 seat increase on 2026-11-05 (actor it-admin@customer) applied immediately as the contract provides. Credit is zero, so the dispute is invalid. Customer's approval claim is unverifiable from records; no approval record exists. Policy check: no approval needed, within refund window."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-A03",
+    "route": "no_credit",
+    "status": "closed",
+    "credit_minor": 0,
+    "remedy": "none",
+    "decision_hash": "6ded0011f49775357d32265b40290a6704a9d9e28f1d5672030623f2f0130b69",
+    "approval_reason": null
+  },
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 98.265,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 36229
+    },
+    "cache_read_input_tokens": 327053,
+    "input_tokens": 74,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 17895,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 10,
+      "input_tokens": 30,
+      "output_tokens": 3563,
+      "cache_read_input_tokens": 140990,
+      "cache_creation_input_tokens": 8819,
+      "tool_calls": {
+        "glob": 4,
+        "read": 5
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 35.549
+    },
+    "Evidence Collector": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 5210,
+      "cache_read_input_tokens": 67527,
+      "cache_creation_input_tokens": 7992,
+      "tool_calls": {
+        "get_customer": 1,
+        "get_invoice": 2,
+        "list_payments": 1,
+        "get_subscription": 1,
+        "get_contract_terms": 1,
+        "get_price_list": 1,
+        "list_invoices": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 37.958
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1993,
+      "cache_read_input_tokens": 34145,
+      "cache_creation_input_tokens": 3241,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "write": 2,
+        "recalculate_invoice": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 14.763
+    },
+    "Resolution Planner": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3932,
+      "cache_read_input_tokens": 44455,
+      "cache_creation_input_tokens": 7362,
+      "tool_calls": {
+        "read": 4,
+        "glob": 1,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 20.826
+    }
+  },
+  "event_count": 81
+}

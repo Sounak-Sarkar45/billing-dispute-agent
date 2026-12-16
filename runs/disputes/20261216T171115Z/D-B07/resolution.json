@@ -1,0 +1,51 @@
+{
+  "dispute_id": "D-B07",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTelEMUUDAB7",
+  "invoice_id": "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+  "filed_at": "2026-12-05",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Customer upgraded to the Scale plan on November 20, 2026.",
+      "verdict": "true",
+      "reason": "Subscription history shows upgrade Growth to Scale on 2026-11-20, effective immediately."
+    },
+    {
+      "claim": "Customer was charged at the Scale rate for the whole month of November, not only from November 20.",
+      "verdict": "false",
+      "reason": "Nov 1 invoice RLYKPHTR-0001 has only a Growth line (4900, Nov 1 to Dec 1). Disputed invoice RLYKPHTR-0002 Scale line covers Nov 20 to Dec 1 only (7297) with Growth unused credit (-1797) for the same period."
+    }
+  ],
+  "billed_minor": 5500,
+  "correct_minor": 5500,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "approval_route": null,
+  "evidence": [
+    "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+    "ii_1UnDlEAnNJVXDrM3seEjbwd6",
+    "ii_1UnDlEAnNJVXDrM3Ygm8QKfX",
+    "in_1UnDl9AnNJVXDrM3jw10tqse",
+    "ii_1UnDlAAnNJVXDrM3u4GHqSon",
+    "ch_3UnDlFAnNJVXDrM30KrkN8V4",
+    "sub_syn_b_0007",
+    "ctr_syn_b_0007"
+  ],
+  "evidence_refs": [
+    "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+    "ii_1UnDlEAnNJVXDrM3seEjbwd6",
+    "ii_1UnDlEAnNJVXDrM3Ygm8QKfX",
+    "in_1UnDl9AnNJVXDrM3jw10tqse",
+    "ii_1UnDlAAnNJVXDrM3u4GHqSon",
+    "ch_3UnDlFAnNJVXDrM30KrkN8V4",
+    "sub_syn_b_0007",
+    "ctr_syn_b_0007"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade on 2026-11-20 was prorated correctly: Growth credited for unused days and Scale charged for remaining days; no billing error. Customer's whole-month Scale claim is contradicted by the records. Invalid, no credit."
+}

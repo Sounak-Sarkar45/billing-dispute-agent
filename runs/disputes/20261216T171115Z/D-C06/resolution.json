@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-C06",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTp6v0gFy2xZ",
+  "invoice_id": "in_1UnDl49D16k1yNS9r4pfrlYJ",
+  "decision": "valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "The renewal invoice was paid twice.",
+      "verdict": "true",
+      "reason": "Two succeeded card charges are linked to invoice in_1UnDl49D16k1yNS9r4pfrlYJ: ch_3UnDl59D16k1yNS914ceQDdW (600000, 2026-11-10) and ch_3UnDl69D16k1yNS90uRlAuTE (600000, 2026-11-12). Collected 1200000 vs invoice total 600000."
+    },
+    {
+      "claim": "Finance paid by bank transfer and the same renewal was also charged to the company card.",
+      "verdict": "unverifiable",
+      "reason": "The card charges are confirmed (both amex ending 8431). No bank-transfer payment exists in this system's payment records, but the bank-side record was not checked, so the transfer cannot be confirmed or refuted from these records."
+    }
+  ],
+  "billed_minor": 600000,
+  "correct_minor": 600000,
+  "credit_minor": 600000,
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "in_1UnDl49D16k1yNS9r4pfrlYJ",
+    "ch_3UnDl59D16k1yNS914ceQDdW",
+    "ch_3UnDl69D16k1yNS90uRlAuTE",
+    "in_1UnDl09D16k1yNS9owN1UeXJ",
+    "ch_3UnDl29D16k1yNS90xHhBBvo",
+    "ctr_syn_c_0006",
+    "sub_syn_c_0006"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Double charge confirmed: invoice FHCCNKUC-0002 (600000) collected 1200000 via two succeeded card charges. Over-collected 600000 = duplicate payment ch_3UnDl69D16k1yNS90uRlAuTE, refund_duplicate_payment. Credit 600000 exceeds the 10000 approval limit, so pending person approval. Within 45-day window (29 days). Bank-transfer claim unverifiable (not in payment records; bank side unchecked). Open item: invoice amount_paid_minor reads 600000 while succeeded charges sum to 1200000; unreconciled, resolve before refund. No injection attempts found in customer text.",
+  "filed_at": "2026-12-09",
+  "within_refund_window": true,
+  "duplicate_payment_id": "ch_3UnDl69D16k1yNS90uRlAuTE",
+  "bank_transfer_claim_status": "unverifiable",
+  "open_items": [
+    "Reconcile invoice amount_paid_minor 600000 against succeeded charges summing to 1200000 (ch_3UnDl59D16k1yNS914ceQDdW and ch_3UnDl69D16k1yNS90uRlAuTE) before issuing the refund."
+  ]
+}

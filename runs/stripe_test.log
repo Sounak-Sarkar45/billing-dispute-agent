@@ -1,0 +1,41 @@
+  D-A01: session sesn_01TVpBifjjjzbXgoYoWDkwE6
+  D-A04: session sesn_01KVwA3Uqd383f51EQV8Jt5L
+  D-A03: session sesn_016bVQYN7ibPaH3L5XUhNj6B
+  D-A02: session sesn_01RejoaZ8vGCVz8PYPHZu1hc
+  D-A06: session sesn_01WrbEixx3qynX5Q3wgQ7k73
+  D-A05: session sesn_016iC5Uh87km45mA22o7NRaF
+  D-A07: session sesn_01EGfro37ybd9ykjGupUajM6
+  D-B01: session sesn_01JM7Rwp5Fo8FyerUBTmYgaH
+  D-B02: session sesn_01XgRxqKxBA64DXoSXQQ9WMc
+  D-B03: session sesn_01PuTxKcox3pEJjs6PLQUhWr
+  D-B04: session sesn_01VByfc1M8KptQtkkFTac9Gb
+  D-B05: session sesn_01DAoPVCNd85Hco4WH4BLons
+  D-B06: session sesn_01TUYWmTqhy3rL8bvLsCcWnP
+  D-B07: session sesn_013Ua4nDj6s5beUUWZmRPFyY
+  D-C01: session sesn_01KTEW3NYYEwLis1e3ZZ5F8r
+  D-C02: session sesn_01CQz8T5MPKmEM686LWg4ARh
+  D-C03: session sesn_018wAcf53MewfUWKY3zU6qoa
+  D-C04: session sesn_01KRdGshY3KjVKGdjK7EFeRC
+  D-C05: session sesn_01DMtiHkdvS9jSATo3oFj39P
+  D-C06: session sesn_01FgqsddotW9vVKFQSbHvfX4
+  D-A01: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 103.6s
+  D-A02: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 97.8s
+  D-A03: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 99.6s
+  D-A04: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 107.5s
+  D-A05: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 121.7s
+  D-A06: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 123.5s
+  D-A07: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 149.9s
+  D-B01: stop=end_turn grader=['needs_revision', 'max_iterations_reached'] validator=pass correct=True cost=4c 178.1s
+  D-B02: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 121.5s
+  D-B03: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 124.4s
+  D-B04: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 117.1s
+  D-B05: stop=end_turn grader=['needs_revision', 'max_iterations_reached'] validator=pass correct=True cost=3c 155.3s
+  D-B06: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 133.4s
+  D-B07: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 124.5s
+  D-C01: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 107.8s
+  D-C02: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=2c 113.5s
+  D-C03: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 139.3s
+  D-C04: stop=end_turn grader=['needs_revision', 'satisfied'] validator=pass correct=True cost=3c 145.7s
+  D-C05: stop=end_turn grader=['satisfied'] validator=pass correct=True cost=3c 118.2s
+  D-C06: stop=end_turn grader=['needs_revision', 'satisfied'] validator=pass correct=True cost=4c 165.9s
+{"disputes": 20, "correct_decision_and_amount": 20, "root_cause_correct": 20, "approval_correct": 20, "validator_pass": 20, "total_cost_cents": 54.0, "cost_per_dispute_cents": 2.7}
