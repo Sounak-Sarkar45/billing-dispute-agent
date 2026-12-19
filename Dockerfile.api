@@ -1,0 +1,25 @@
+# Dispute API + hosted runner + console + widget (Cloud Run)
+FROM node:22-slim AS console
+WORKDIR /c
+COPY src/bda/web/console/package.json src/bda/web/console/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY src/bda/web/console/ ./
+RUN npx vite build
+
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/src PORT=8080
+WORKDIR /app
+COPY requirements-api.txt requirements-runner.txt ./
+RUN pip install --no-cache-dir -r requirements-api.txt anthropic==2.20.0 stripe==15.1.0
+COPY src/bda src/bda
+RUN rm -rf src/bda/web/console/node_modules src/bda/web/console/src
+COPY --from=console /c/dist src/bda/web/console/dist
+COPY data/synthetic/policies.json data/synthetic/policies.json
+COPY data/synthetic/tenant-a data/synthetic/tenant-a
+COPY data/synthetic/tenant-b data/synthetic/tenant-b
+COPY data/synthetic/tenant-c data/synthetic/tenant-c
+COPY config/agents.lock.json config/tenant_resources.json config/
+RUN useradd --uid 10001 --no-create-home app && chown -R app /app
+USER app
+EXPOSE 8080
+CMD ["sh", "-c", "exec uvicorn bda.api.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*' --no-server-header"]

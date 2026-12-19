@@ -9,3 +9,5 @@ node_modules/
 .sync/
 .mcp_tokens.json
 var/
+src/bda/web/console/dist/
+.frontends_credentials.json

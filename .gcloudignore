@@ -1,6 +1,10 @@
 # Upload only what the Dockerfile needs. Secrets never leave the machine.
 *
 !Dockerfile
+!Dockerfile.api
+!cloudbuild.api.yaml
+!requirements-api.txt
+!requirements-runner.txt
 !requirements-mcp.txt
 !src/
 !src/**
@@ -9,8 +13,14 @@
 !data/synthetic/**
 !config/
 !config/mcp_tenants.json
+!config/agents.lock.json
+!config/tenant_resources.json
 data/synthetic/gold/
 data/synthetic/gold/**
 **/__pycache__/
 data/synthetic/disputes/
 data/synthetic/disputes/**
+src/bda/web/console/node_modules/
+src/bda/web/console/node_modules/**
+src/bda/web/console/dist/
+src/bda/web/console/dist/**

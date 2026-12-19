@@ -1,4 +1,6 @@
-# Control-plane runs from the Mac (provisioning, dispute runs). Same versions the build was tested on.
+# Control-plane runs from the Mac (provisioning, dispute runs, front-end provisioning). Same versions the build was tested on.
 anthropic==2.20.0
 stripe==15.1.0
+psycopg[binary]==3.2.13
+cryptography==51.0.1
 pytest>=8

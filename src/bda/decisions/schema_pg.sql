@@ -14,6 +14,14 @@ DO $$ BEGIN
   END IF;
 END $$;
 
+-- A managed database's owner (e.g. Neon's) is not a superuser: since PostgreSQL 16 the creator of a role is not
+-- automatically allowed to SET ROLE to it, so grant that explicitly (no-op for a superuser).
+DO $$ BEGIN
+  IF NOT pg_has_role(current_user, 'bda_owner', 'SET') THEN
+    EXECUTE format('GRANT bda_owner TO %I WITH SET TRUE, INHERIT FALSE', current_user);
+  END IF;
+END $$;
+
 GRANT USAGE ON SCHEMA public TO bda_app;
 GRANT CREATE, USAGE ON SCHEMA public TO bda_owner;
 SET ROLE bda_owner;
@@ -140,14 +148,14 @@ $$;
 DROP POLICY IF EXISTS owner_key_lookup ON tenants;
 CREATE POLICY owner_key_lookup ON tenants FOR SELECT TO bda_owner USING (true);
 
-RESET ROLE;
-
+-- grants are made by the owner of the objects (a managed database's owner holds no rights on them)
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, bda_app;
 REVOKE ALL ON FUNCTION resolve_api_key(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION resolve_api_key(text), app_tenant() TO bda_app;
 GRANT SELECT ON tenants TO bda_app;
 GRANT SELECT, INSERT, UPDATE ON disputes, decisions, approvals, credits, alerts TO bda_app;
 -- no DELETE anywhere; no privilege at all on api_keys
+RESET ROLE;
 
 -- ---------------------------------------------------------------- Area 5: front ends
 SET ROLE bda_owner;
@@ -321,8 +329,6 @@ END $$;
 -- approvals is RLS-forced; the owner needs to read it inside record_slack_message
 DROP POLICY IF EXISTS owner_slack_lookup ON approvals;
 CREATE POLICY owner_slack_lookup ON approvals FOR SELECT TO bda_owner USING (tenant_id = app_tenant());
-RESET ROLE;
-
 REVOKE ALL ON console_users, widget_keys, slack_messages FROM PUBLIC, bda_app;
 REVOKE ALL ON FUNCTION resolve_console_user(text), resolve_widget_key(text), resolve_slack_message(text, text),
   record_slack_message(text, text, text) FROM PUBLIC;
@@ -331,3 +337,4 @@ GRANT EXECUTE ON FUNCTION resolve_console_user(text), resolve_widget_key(text), 
 GRANT SELECT, INSERT, UPDATE ON dispute_results, dispute_events, webhook_endpoints, webhook_deliveries,
   external_links TO bda_app;
 GRANT SELECT ON tenant_settings, slack_approvers TO bda_app;
+RESET ROLE;
