@@ -2,7 +2,7 @@
 name = "billing-dispute-agent"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["anthropic>=2.20.0", "stripe>=17.1.0"]
+dependencies = ["anthropic==2.20.0", "stripe==15.1.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

@@ -1,0 +1,4 @@
+# Control-plane runs from the Mac (provisioning, dispute runs). Same versions the build was tested on.
+anthropic==2.20.0
+stripe==15.1.0
+pytest>=8

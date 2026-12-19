@@ -28,18 +28,31 @@ class CreditWriter(Protocol):
 
 
 class DryRunWriter:
-    """Records what would be issued. Used for the JSON source and in tests."""
+    """Records what would be issued; used for the JSON source and in tests."""
 
     def __init__(self):
         self.calls: list[dict] = []
 
-    def credit_note(self, invoice_id, amount_minor, memo, idempotency_key):
-        self.calls.append({"kind": "credit_note", "invoice": invoice_id, "amount": amount_minor, "key": idempotency_key})
-        return f"cn_dryrun_{idempotency_key[-12:]}"
+    def find_existing(self, dispute_prefix, invoice_id, charge_id):
+        for c in self.calls:
+            if c["key"].startswith(dispute_prefix):
+                return c["id"]
+        return None
 
-    def refund(self, charge_id, amount_minor, memo, idempotency_key):
-        self.calls.append({"kind": "refund", "charge": charge_id, "amount": amount_minor, "key": idempotency_key})
-        return f"re_dryrun_{idempotency_key[-12:]}"
+    def credited_on_invoice(self, tenant, invoice_id):
+        return sum(c["amount"] for c in self.calls if c["invoice"] == invoice_id)
+
+    def credit_note(self, invoice_id, amount_minor, memo, idempotency_key, dispute_id=None):
+        ext = f"cn_dryrun_{idempotency_key[-12:]}"
+        self.calls.append({"kind": "credit_note", "invoice": invoice_id, "amount": amount_minor,
+                           "key": idempotency_key, "id": ext})
+        return ext
+
+    def refund(self, charge_id, amount_minor, memo, idempotency_key, dispute_id=None, invoice_id=None):
+        ext = f"re_dryrun_{idempotency_key[-12:]}"
+        self.calls.append({"kind": "refund", "charge": charge_id, "invoice": invoice_id, "amount": amount_minor,
+                           "key": idempotency_key, "id": ext})
+        return ext
 
 
 def _serialised(fn):
@@ -151,17 +164,27 @@ class DecisionService:
             return {"idempotency_key": key, "external_id": done["external_id"], "status": "issued", "replayed": True}
         if d["status"] != "approved":
             raise PolicyViolation(f"decision is {d['status']}, not approved")
-        already = self.store.credited_on_invoice(tenant, d["invoice_id"])
+        w = self.writers[tenant]
+        prefix = f"bda-{tenant}-{dispute_id}-"
+        ext = w.find_existing(prefix, d["invoice_id"], d["duplicate_charge"])
+        if ext:   # issued by an earlier run (Stripe is the record of truth; its idempotency keys last 24 h)
+            with self.store.tx() as db:
+                db.execute("INSERT OR REPLACE INTO credits VALUES (?,?,?,?,?,?,?,?,?)",
+                           (key, tenant, dispute_id, d["invoice_id"], d["remedy"], d["credit_minor"], ext, "issued", now()))
+                db.execute("UPDATE decisions SET status='credited' WHERE tenant_id=? AND dispute_id=?", (tenant, dispute_id))
+            return {"idempotency_key": key, "external_id": ext, "status": "issued", "replayed": True}
+        already = max(self.store.credited_on_invoice(tenant, d["invoice_id"]),
+                      w.credited_on_invoice(tenant, d["invoice_id"]))
         cap = d["collected_minor"]
         if already + d["credit_minor"] > cap:
             raise PolicyViolation(f"cumulative credit {already + d['credit_minor']} would exceed {cap} on {d['invoice_id']}")
         with self.store.tx() as db:
             db.execute("INSERT OR REPLACE INTO credits VALUES (?,?,?,?,?,?,?,?,?)",
                        (key, tenant, dispute_id, d["invoice_id"], d["remedy"], d["credit_minor"], None, "pending", now()))
-        w = self.writers[tenant]
         memo = f"Billing dispute {dispute_id}: {d['root_cause']}"
-        ext = (w.refund(d["duplicate_charge"], d["credit_minor"], memo, key) if d["remedy"] == "refund_duplicate_payment"
-               else w.credit_note(d["invoice_id"], d["credit_minor"], memo, key))
+        ext = (w.refund(d["duplicate_charge"], d["credit_minor"], memo, key, dispute_id, d["invoice_id"])
+               if d["remedy"] == "refund_duplicate_payment"
+               else w.credit_note(d["invoice_id"], d["credit_minor"], memo, key, dispute_id))
         with self.store.tx() as db:
             db.execute("UPDATE credits SET external_id=?, status='issued' WHERE idempotency_key=?", (ext, key))
             db.execute("UPDATE decisions SET status='credited' WHERE tenant_id=? AND dispute_id=?", (tenant, dispute_id))

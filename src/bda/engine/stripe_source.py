@@ -210,23 +210,55 @@ class StripeBillingSource:
 
 
 class StripeCreditWriter:
-    """Issues money movements with the tenant's write-scoped key. Backend only."""
+    """Issues money movements with the tenant's write-scoped key. Backend only.
+
+    Stripe is the record of truth for money already moved. Stripe idempotency keys expire after 24 hours and each
+    orchestrator run has its own decision store, so before issuing the service asks this writer whether a movement
+    for the dispute already exists, and computes the per-invoice cap from what Stripe has already credited.
+    """
 
     def __init__(self, write_key: str):
         if not write_key.startswith(("rk_test_", "sk_test_")):
             raise ValueError("refusing a non-test Stripe key")
         self._c = stripe.StripeClient(write_key, max_network_retries=2)
 
-    def credit_note(self, invoice_id, amount_minor, memo, idempotency_key):
+    @staticmethod
+    def _md(o) -> dict:
+        return (o.to_dict().get("metadata") or {}) if o is not None else {}
+
+    def find_existing(self, dispute_prefix: str, invoice_id: str, charge_id: str | None) -> str | None:
+        """Id of a non-void credit note or non-failed refund already issued for this dispute, else None."""
+        for cn in self._c.v1.credit_notes.list(params={"invoice": invoice_id, "limit": 100}).auto_paging_iter():
+            if cn.status != "void" and self._md(cn).get("idempotency_key", "").startswith(dispute_prefix):
+                return cn.id
+        if charge_id:
+            for r in self._c.v1.refunds.list(params={"charge": charge_id, "limit": 100}).auto_paging_iter():
+                if r.status not in ("failed", "canceled") and self._md(r).get("idempotency_key", "").startswith(dispute_prefix):
+                    return r.id
+        return None
+
+    def credited_on_invoice(self, tenant: str, invoice_id: str) -> int:
+        """Credit notes on the invoice plus refunds this system issued against it (refund metadata carries the invoice)."""
+        total = sum(cn.amount for cn in self._c.v1.credit_notes.list(params={"invoice": invoice_id, "limit": 100})
+                    .auto_paging_iter() if cn.status != "void")
+        for r in self._c.v1.refunds.list(params={"limit": 100}).auto_paging_iter():
+            md = self._md(r)
+            if md.get("bda_invoice") == invoice_id and r.status not in ("failed", "canceled"):
+                total += r.amount
+        return total
+
+    def credit_note(self, invoice_id, amount_minor, memo, idempotency_key, dispute_id=None):
         cn = self._c.v1.credit_notes.create(params={
             "invoice": invoice_id, "credit_amount": amount_minor, "memo": memo[:500],
             "lines": [{"type": "custom_line_item", "description": memo[:500], "quantity": 1, "unit_amount": amount_minor}],
-            "metadata": {"idempotency_key": idempotency_key}}, options={"idempotency_key": idempotency_key})
+            "metadata": {"idempotency_key": idempotency_key, "bda_dispute": dispute_id or "", "bda_invoice": invoice_id}},
+            options={"idempotency_key": idempotency_key})
         return cn.id
 
-    def refund(self, charge_id, amount_minor, memo, idempotency_key):
+    def refund(self, charge_id, amount_minor, memo, idempotency_key, dispute_id=None, invoice_id=None):
         re = self._c.v1.refunds.create(params={
             "charge": charge_id, "amount": amount_minor, "reason": "duplicate",
-            "metadata": {"idempotency_key": idempotency_key, "memo": memo[:450]}},
+            "metadata": {"idempotency_key": idempotency_key, "memo": memo[:450], "bda_dispute": dispute_id or "",
+                         "bda_invoice": invoice_id or ""}},
             options={"idempotency_key": idempotency_key})
         return re.id

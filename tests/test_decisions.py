@@ -155,3 +155,28 @@ def test_concurrent_retries_issue_once(svc):
     [t.start() for t in threads]
     [t.join() for t in threads]
     assert len(w["tenant-a"].calls) == 1
+
+
+def test_rerun_with_fresh_store_does_not_issue_again(tmp_path):
+    """Regression (Build Log 41): each run has its own store and Stripe forgets idempotency keys after 24 h.
+    A later run must find the movement already in the money system and replay it, not issue a second one."""
+    writers = {t: DryRunWriter() for t in POL}
+    first = DecisionService(Store(tmp_path / "run1.sqlite"), writers)
+    a = record(first, "D-B05")
+    later = DecisionService(Store(tmp_path / "run2.sqlite"), writers)    # same money system, new run
+    b = record(later, "D-B05")
+    assert len(writers["tenant-b"].calls) == 1
+    assert b["credit"]["replayed"] and b["credit"]["external_id"] == a["credit"]["external_id"]
+
+
+def test_cap_counts_credits_from_earlier_runs(tmp_path):
+    """The per-invoice cap uses what the money system already credited, not only this run's store."""
+    writers = {t: DryRunWriter() for t in POL}
+    inv = INPUTS["D-A01"]["invoice"]
+    collected = SRC["tenant-a"].invoice(inv)["amount_paid"]
+    writers["tenant-a"].calls.append({"kind": "credit_note", "invoice": inv, "amount": collected,
+                                      "key": "bda-tenant-a-OTHER-x", "id": "cn_earlier"})
+    s = DecisionService(Store(tmp_path / "run.sqlite"), writers)
+    with pytest.raises(PolicyViolation):
+        record(s, "D-A01")
+    assert len(writers["tenant-a"].calls) == 1
