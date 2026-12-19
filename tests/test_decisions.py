@@ -89,14 +89,15 @@ def test_issue_is_idempotent(svc):
     assert again["replayed"] and len(w["tenant-a"].calls) == 1
 
 
-def test_cumulative_credit_cannot_exceed_collected(svc):
+def test_repeat_disputes_on_one_double_charge_refund_it_once(svc):
+    """Invoice 4,900 charged twice (collected 9,800): the duplicate charge is refunded once, whoever asks again.
+    Until Build Log 47 this test expected 9,800 in total, i.e. it encoded paying the same error twice."""
     s, w = svc
-    base = INPUTS["D-B05"]                                     # invoice 4,900, collected 9,800
+    base = INPUTS["D-B05"]
     record(s, "D-B05", dispute=base)
-    record(s, "D-B05", dispute={**base, "dispute_id": "D-B05-dup2"})
-    with pytest.raises(PolicyViolation):
-        record(s, "D-B05", dispute={**base, "dispute_id": "D-B05-dup3"})
-    assert sum(c["amount"] for c in w["tenant-b"].calls) == 9_800
+    again = [record(s, "D-B05", dispute={**base, "dispute_id": f"D-B05-dup{i}"}) for i in (2, 3)]
+    assert [a["route"] for a in again] == ["already_credited", "already_credited"]
+    assert sum(c["amount"] for c in w["tenant-b"].calls) == 4_900
 
 
 def test_tenant_and_invoice_must_match(svc):
@@ -176,6 +177,30 @@ def test_cap_counts_credits_from_earlier_runs(make_store):
     writers["tenant-a"].calls.append({"kind": "credit_note", "invoice": inv, "amount": collected,
                                       "key": "bda-tenant-a-OTHER-x", "id": "cn_earlier"})
     s = DecisionService(make_store(), writers)
-    with pytest.raises(PolicyViolation):
-        record(s, "D-A01")
+    assert record(s, "D-A01")["route"] == "already_credited"      # credited outside this run: no new money
     assert len(writers["tenant-a"].calls) == 1
+
+
+def test_same_invoice_error_is_credited_once_across_disputes(svc):
+    """Regression (Build Log 47): a second dispute on the same invoice's error closes as already credited."""
+    s, w = svc
+    first = record(s, "D-A01")
+    second_input = {**INPUTS["D-A01"], "dispute_id": "D-A01-again"}
+    second = s.record(SRC["tenant-a"], second_input, resolution("D-A01"), PASS, None)
+    assert first["route"] == "auto_credit" and second["route"] == "already_credited"
+    assert len(w["tenant-a"].calls) == 1
+
+
+def test_two_pending_approvals_on_one_invoice_pay_once(svc):
+    """Both disputes reach approval before either is paid; approving the second is refused."""
+    s, w = svc
+    a = record(s, "D-A04")
+    b = s.record(SRC["tenant-a"], {**INPUTS["D-A04"], "dispute_id": "D-A04-again"}, resolution("D-A04"), PASS, None)
+    assert a["route"] == b["route"] == "approval"
+    ap = {r["dispute_id"]: r for r in s.store.all("tenant-a", "SELECT * FROM approvals WHERE tenant_id='tenant-a'")}
+    s.decide_approval("tenant-a", ap["D-A04"]["approval_id"], True, "x", ap["D-A04"]["credit_minor"],
+                      ap["D-A04"]["decision_hash"])
+    with pytest.raises(PolicyViolation, match="already credited"):
+        s.decide_approval("tenant-a", ap["D-A04-again"]["approval_id"], True, "x", ap["D-A04-again"]["credit_minor"],
+                          ap["D-A04-again"]["decision_hash"])
+    assert len(w["tenant-a"].calls) == 1

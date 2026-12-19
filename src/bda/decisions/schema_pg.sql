@@ -148,3 +148,186 @@ GRANT EXECUTE ON FUNCTION resolve_api_key(text), app_tenant() TO bda_app;
 GRANT SELECT ON tenants TO bda_app;
 GRANT SELECT, INSERT, UPDATE ON disputes, decisions, approvals, credits, alerts TO bda_app;
 -- no DELETE anywhere; no privilege at all on api_keys
+
+-- ---------------------------------------------------------------- Area 5: front ends
+SET ROLE bda_owner;
+ALTER TABLE disputes ADD COLUMN IF NOT EXISTS subject text NOT NULL DEFAULT 'Billing dispute';
+ALTER TABLE decisions DROP CONSTRAINT IF EXISTS decisions_route_check;
+ALTER TABLE decisions ADD CONSTRAINT decisions_route_check
+  CHECK (route IN ('auto_credit', 'approval', 'no_credit', 'blocked', 'already_credited'));
+ALTER TABLE disputes DROP CONSTRAINT IF EXISTS disputes_channel_check;
+ALTER TABLE disputes ADD CONSTRAINT disputes_channel_check CHECK (channel IN ('rest', 'console', 'widget', 'slack', 'email'));
+
+-- what the agents produced for a dispute filed through the API
+CREATE TABLE IF NOT EXISTS dispute_results (
+  tenant_id       text NOT NULL,
+  dispute_id      text NOT NULL,
+  session_id      text,
+  stop_reason     text,
+  resolution      jsonb,
+  customer_reply  text,
+  internal_note   text,
+  validator       jsonb,
+  decision_action jsonb,
+  grader          jsonb,
+  cost_cents      numeric(10, 2),
+  tokens          jsonb,
+  elapsed_s       numeric(10, 1),
+  created_at      timestamptz NOT NULL,
+  PRIMARY KEY (tenant_id, dispute_id),
+  FOREIGN KEY (tenant_id, dispute_id) REFERENCES disputes (tenant_id, dispute_id)
+);
+
+-- append-only timeline per dispute (console, walkthrough, audit). Keyed by tenant + dispute id without a foreign key
+-- to disputes: decisions recorded by evaluation runs have no API dispute row but still get approval events.
+CREATE TABLE IF NOT EXISTS dispute_events (
+  event_id    bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  tenant_id   text NOT NULL,
+  dispute_id  text NOT NULL,
+  kind        text NOT NULL,
+  detail      jsonb NOT NULL DEFAULT '{}'::jsonb,
+  at          timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS dispute_events_by_dispute ON dispute_events (tenant_id, dispute_id, event_id);
+
+-- outbound webhooks (REST integrations)
+CREATE TABLE IF NOT EXISTS webhook_endpoints (
+  endpoint_id  text PRIMARY KEY,
+  tenant_id    text NOT NULL REFERENCES tenants,
+  url          text NOT NULL CHECK (url ~ '^https://'),
+  secret       text NOT NULL,
+  events       jsonb NOT NULL,
+  active       boolean NOT NULL DEFAULT true,
+  created_at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS webhook_deliveries (
+  delivery_id  text PRIMARY KEY,
+  tenant_id    text NOT NULL REFERENCES tenants,
+  endpoint_id  text NOT NULL REFERENCES webhook_endpoints,
+  event        text NOT NULL,
+  dispute_id   text,
+  attempts     int NOT NULL DEFAULT 0,
+  status_code  int,
+  delivered    boolean NOT NULL DEFAULT false,
+  last_error   text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now()
+);
+
+-- links to records in other systems (helpdesk ticket, Slack message)
+CREATE TABLE IF NOT EXISTS external_links (
+  tenant_id    text NOT NULL,
+  dispute_id   text NOT NULL,
+  system       text NOT NULL CHECK (system IN ('freshdesk', 'slack')),
+  external_id  text NOT NULL,
+  detail       jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (tenant_id, dispute_id, system)
+);
+
+ALTER TABLE dispute_events DROP CONSTRAINT IF EXISTS dispute_events_tenant_id_dispute_id_fkey;
+ALTER TABLE external_links DROP CONSTRAINT IF EXISTS external_links_tenant_id_dispute_id_fkey;
+
+-- per-tenant integration settings (no secrets: secrets stay in Secret Manager, referenced by name)
+CREATE TABLE IF NOT EXISTS tenant_settings (
+  tenant_id            text PRIMARY KEY REFERENCES tenants,
+  daily_dispute_limit  int NOT NULL DEFAULT 20 CHECK (daily_dispute_limit >= 0),
+  freshdesk_domain     text,
+  freshdesk_key_ref    text,
+  slack_channel        text,
+  widget_origins       jsonb NOT NULL DEFAULT '[]'::jsonb
+);
+
+-- Slack users allowed to approve for a tenant
+CREATE TABLE IF NOT EXISTS slack_approvers (
+  tenant_id      text NOT NULL REFERENCES tenants,
+  slack_user_id  text NOT NULL,
+  display_name   text NOT NULL,
+  PRIMARY KEY (tenant_id, slack_user_id)
+);
+
+-- Pre-tenant lookups. Like api_keys, the application cannot read these tables; it calls narrow functions.
+CREATE TABLE IF NOT EXISTS console_users (
+  email          text PRIMARY KEY CHECK (email = lower(email)),
+  tenant_id      text NOT NULL REFERENCES tenants,
+  role           text NOT NULL CHECK (role IN ('caller', 'approver')),
+  password_hash  text NOT NULL,
+  display_name   text NOT NULL,
+  created_at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS widget_keys (
+  key_id      text PRIMARY KEY,
+  tenant_id   text NOT NULL REFERENCES tenants,
+  public_key  text NOT NULL,              -- Ed25519, base64; the tenant keeps the private key
+  active      boolean NOT NULL DEFAULT true,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS slack_messages (
+  channel      text NOT NULL,
+  ts           text NOT NULL,
+  tenant_id    text NOT NULL REFERENCES tenants,
+  approval_id  text NOT NULL,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (channel, ts)
+);
+
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['dispute_results', 'dispute_events', 'webhook_endpoints', 'webhook_deliveries',
+                           'external_links', 'tenant_settings', 'slack_approvers'] LOOP
+    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
+    EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);
+    EXECUTE format('DROP POLICY IF EXISTS tenant_isolation ON %I', t);
+    EXECUTE format('CREATE POLICY tenant_isolation ON %I USING (tenant_id = app_tenant()) '
+                   'WITH CHECK (tenant_id = app_tenant())', t);
+  END LOOP;
+END $$;
+
+CREATE OR REPLACE FUNCTION resolve_console_user(p_email text)
+  RETURNS TABLE (tenant_id text, role text, password_hash text, display_name text)
+  LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp
+AS $$
+  SELECT u.tenant_id, u.role, u.password_hash, u.display_name FROM console_users u
+  WHERE u.email = lower(p_email)
+    AND EXISTS (SELECT 1 FROM tenants t WHERE t.tenant_id = u.tenant_id AND t.status = 'active')
+$$;
+CREATE OR REPLACE FUNCTION resolve_widget_key(p_key_id text)
+  RETURNS TABLE (tenant_id text, public_key text)
+  LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp
+AS $$
+  SELECT k.tenant_id, k.public_key FROM widget_keys k
+  WHERE k.key_id = p_key_id AND k.active
+    AND EXISTS (SELECT 1 FROM tenants t WHERE t.tenant_id = k.tenant_id AND t.status = 'active')
+$$;
+-- Slack: the tenant of an approval message is whatever this server recorded when it posted it.
+CREATE OR REPLACE FUNCTION resolve_slack_message(p_channel text, p_ts text)
+  RETURNS TABLE (tenant_id text, approval_id text)
+  LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp
+AS $$
+  SELECT m.tenant_id, m.approval_id FROM slack_messages m WHERE m.channel = p_channel AND m.ts = p_ts
+$$;
+-- Recording a posted message needs the tenant context to match the approval's tenant.
+CREATE OR REPLACE FUNCTION record_slack_message(p_channel text, p_ts text, p_approval_id text)
+  RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp
+AS $$
+DECLARE t text;
+BEGIN
+  SELECT a.tenant_id INTO t FROM approvals a WHERE a.approval_id = p_approval_id AND a.tenant_id = app_tenant();
+  IF t IS NULL THEN RAISE EXCEPTION 'approval not found for this tenant'; END IF;
+  INSERT INTO slack_messages (channel, ts, tenant_id, approval_id) VALUES (p_channel, p_ts, t, p_approval_id)
+  ON CONFLICT (channel, ts) DO NOTHING;
+END $$;
+-- approvals is RLS-forced; the owner needs to read it inside record_slack_message
+DROP POLICY IF EXISTS owner_slack_lookup ON approvals;
+CREATE POLICY owner_slack_lookup ON approvals FOR SELECT TO bda_owner USING (tenant_id = app_tenant());
+RESET ROLE;
+
+REVOKE ALL ON console_users, widget_keys, slack_messages FROM PUBLIC, bda_app;
+REVOKE ALL ON FUNCTION resolve_console_user(text), resolve_widget_key(text), resolve_slack_message(text, text),
+  record_slack_message(text, text, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION resolve_console_user(text), resolve_widget_key(text), resolve_slack_message(text, text),
+  record_slack_message(text, text, text) TO bda_app;
+GRANT SELECT, INSERT, UPDATE ON dispute_results, dispute_events, webhook_endpoints, webhook_deliveries,
+  external_links TO bda_app;
+GRANT SELECT ON tenant_settings, slack_approvers TO bda_app;

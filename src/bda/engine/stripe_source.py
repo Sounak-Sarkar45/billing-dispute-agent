@@ -171,6 +171,9 @@ class StripeBillingSource:
     def customer(self, customer_id):
         return self._get("customers", customer_id, "customer")
 
+    def customers(self):
+        return sorted(self._snapshot()["customers"].values(), key=lambda c: c["id"])
+
     def subscription_for(self, customer_id):
         self.customer(customer_id)
         return self._get("subs", customer_id, "subscription for customer")

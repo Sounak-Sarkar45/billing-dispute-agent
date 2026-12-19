@@ -13,9 +13,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from bda.api.app import create_app
+from bda.api.app import Settings, create_app
 from bda.decisions.service import DecisionService, DryRunWriter
 from bda.decisions.store import PgStore
+from bda.runner.hosted import Approvals, Hub
 from bda.engine import JsonBillingSource, load_policies
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "synthetic"
@@ -53,8 +54,15 @@ def api(pg):
         d = INPUTS[did]
         svc.record(SRC[d["tenant"]], d, {"invoice_id": d["invoice"], "decision": g["decision"]},
                    {"pass": True, "reasons": []}, "sesn")
-    queued = []                                                  # stands in for the orchestrator's job queue
-    client = TestClient(create_app(store, SRC, svc, runner=lambda t, d: queued.append((t, d))))
+    queued = []                                                  # records what was handed to the runner
+
+    class Runner:
+        def submit(self, t, d):
+            queued.append((t, d))
+
+    approvals = Approvals(store, svc, Hub(store))
+    client = TestClient(create_app(store, SRC, Settings(server_secret="t" * 32), decisions=svc, runner=Runner(),
+                                   approvals=approvals, hub=Hub(store)))
     return {"client": client, "store": store, "queued": queued, "writers": writers, "owner": owner}
 
 

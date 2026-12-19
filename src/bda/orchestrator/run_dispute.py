@@ -62,6 +62,9 @@ Grade /mnt/session/outputs/. Inputs: /mnt/session/work/evidence.json and /mnt/se
 
 
 def load_env() -> None:
+    """Local runs read .env; on Cloud Run the environment comes from Secret Manager and the file is absent."""
+    if not (ROOT / ".env").exists():
+        return
     for line in (ROOT / ".env").read_text().splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)
@@ -117,8 +120,9 @@ def score(gold: dict, res: dict | None) -> dict:
 
 
 # ------------------------------------------------------------------ session
-def run_one(client, d: dict, gold: dict, lock: dict, tenant_res: dict, src, out: Path, budget_cents: int,
-            decisions=None) -> dict:
+def run_one(client, d: dict, gold: dict | None, lock: dict, tenant_res: dict, src, out: Path, budget_cents: int,
+            decisions=None, ledger: bool = True) -> dict:
+    """One dispute, one session. `gold` is None for disputes filed through the API (nothing to score against)."""
     out.mkdir(parents=True, exist_ok=True)
     tr = tenant_res[d["tenant"]]
     req = {
@@ -210,15 +214,17 @@ def run_one(client, d: dict, gold: dict, lock: dict, tenant_res: dict, src, out:
             action = decisions.record(src, d, res, validation, sid)
         except Exception as e:
             action = {"error": repr(e)}
-    sc = score(gold, res)
     summary = {"dispute_id": d["dispute_id"], "tenant": d["tenant"], "session_id": sid, "stop_reason": stop,
                "elapsed_s": elapsed, "status": final.get("status"), "outcome_evaluations": evals,
-               "resolution": res, "validator": validation, "decision_action": action, "score": sc,
-               "gold": {k: gold.get(k) for k in ("decision", "root_cause", "subtype", "credit_minor",
-                                                 "requires_approval", "approval_reason")},
+               "resolution": res, "validator": validation, "decision_action": action,
                "usage": usage, "tokens_by_agent": per_agent, "event_count": len(events)}
+    if gold is not None:
+        summary["score"] = score(gold, res)
+        summary["gold"] = {k: gold.get(k) for k in ("decision", "root_cause", "subtype", "credit_minor",
+                                                    "requires_approval", "approval_reason")}
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
-    _ledger(d, sid, usage, lock)
+    if ledger:
+        _ledger(d, sid, usage, lock)
     return summary
 
 

@@ -20,6 +20,7 @@ class BillingSource(Protocol):
     policy: dict
 
     def customer(self, customer_id: str) -> dict: ...
+    def customers(self) -> list[dict]: ...
     def subscription_for(self, customer_id: str) -> dict: ...
     def invoice(self, invoice_id: str) -> dict: ...
     def invoices_for(self, customer_id: str) -> list[dict]: ...
@@ -58,6 +59,9 @@ class JsonBillingSource:
 
     def customer(self, customer_id):
         return self._get(self._customers, customer_id, "customer")
+
+    def customers(self):
+        return sorted(self._customers.values(), key=lambda c: c["id"])
 
     def subscription_for(self, customer_id):
         self.customer(customer_id)

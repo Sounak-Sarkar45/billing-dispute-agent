@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS alerts (
 """
 
 PG_SCHEMA_FILE = Path(__file__).with_name("schema_pg.sql")
+PRE_TENANT_FUNCTIONS = {"resolve_api_key", "resolve_console_user", "resolve_widget_key", "resolve_slack_message"}
 
 
 def now() -> str:
@@ -133,11 +134,19 @@ class PgStore:
     """Connects as the application role. Schema creation is a separate, owner-privileged step (`migrate`)."""
 
     def __init__(self, dsn: str):
-        import psycopg
-        from psycopg.rows import dict_row
-        self._conn = psycopg.connect(dsn, row_factory=dict_row, autocommit=False)
+        self._dsn = dsn
         self.lock = threading.RLock()
         self._tenant_depth = 0
+        self._conn = None
+        self._ensure()
+
+    def _ensure(self):
+        """(Re)connect when the connection is missing or broken: a serverless database closes idle connections."""
+        import psycopg
+        from psycopg.rows import dict_row
+        if self._conn is None or self._conn.closed or self._conn.broken:
+            self._conn = psycopg.connect(self._dsn, row_factory=dict_row, autocommit=False,
+                                         keepalives=1, keepalives_idle=30, connect_timeout=15)
 
     def tx(self, tenant: str):
         return _PgTx(self, tenant)
@@ -161,15 +170,25 @@ class PgStore:
                      "invoice_id=? AND status IN ('issued','pending')", tenant, invoice_id)
         return int(r["s"])
 
-    def resolve_api_key(self, key_sha256: str) -> dict | None:
-        """The only lookup made before the tenant is known: a SECURITY DEFINER function that returns
-        tenant and role for one key hash and nothing else."""
+    def lookup(self, function: str, *args) -> dict | None:
+        """Pre-tenant lookups go only through SECURITY DEFINER functions that return one narrow row."""
+        if function not in PRE_TENANT_FUNCTIONS:
+            raise ValueError(f"not a pre-tenant lookup: {function}")
         with self.lock:
-            with self._conn.cursor() as cur:
-                cur.execute("SELECT * FROM resolve_api_key(%s)", (key_sha256,))
-                r = cur.fetchone()
-            self._conn.commit()
+            self._ensure()
+            try:
+                with self._conn.cursor() as cur:
+                    cur.execute(f"SELECT * FROM {function}({', '.join(['%s'] * len(args))})", args)
+                    r = cur.fetchone()
+                self._conn.commit()
+            except Exception:
+                self._conn.rollback()
+                raise
         return dict(r) if r and r.get("tenant_id") else None
+
+    def resolve_api_key(self, key_sha256: str) -> dict | None:
+        """API key hash -> tenant and role, nothing else."""
+        return self.lookup("resolve_api_key", key_sha256)
 
     def close(self):
         self._conn.close()
@@ -196,6 +215,8 @@ class _PgTx:
     def __enter__(self):
         self.s.lock.acquire()
         try:
+            if self.s._tenant_depth == 0:
+                self.s._ensure()
             self.cur = self.s._conn.cursor()
             if self.s._tenant_depth == 0:
                 self.cur.execute("SELECT set_config('app.tenant_id', %s, true)", (self.tenant,))

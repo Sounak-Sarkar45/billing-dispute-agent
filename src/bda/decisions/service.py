@@ -110,6 +110,10 @@ class DecisionService:
             route, status = "blocked", "rejected_by_validator"
         elif credit == 0:
             route, status = "no_credit", "closed"
+        elif self._credited_by_others(tenant, dispute["dispute_id"], dispute["invoice"], target, credit) > 0:
+            # The engine's credit is the invoice's whole overcharge. Anything this or another dispute already
+            # credited on the invoice was part of it: never pay it twice (same error reported via two channels).
+            route, status = "already_credited", "closed"
         elif pol["requires_approval"]:
             route, status = "approval", "awaiting_approval"
         else:
@@ -131,6 +135,24 @@ class DecisionService:
         elif route == "approval":
             out["approval_id"] = self._request_approval(tenant, dispute["dispute_id"], credit, dh, pol["approval_reason"])
         return out
+
+    def _credited_by_others(self, tenant: str, dispute_id: str, invoice_id: str, charge_id: str | None,
+                            own_amount: int) -> int:
+        """Credited on the invoice by anything other than this dispute's own (replayable) credit."""
+        own_store = self.store.one(tenant, "SELECT COALESCE(SUM(amount_minor),0) AS s FROM credits WHERE tenant_id=? "
+                                   "AND dispute_id=? AND invoice_id=? AND status IN ('issued','pending')",
+                                   tenant, dispute_id, invoice_id)["s"]
+        own_money = 0
+        w = self.writers[tenant]
+        if w.find_existing(f"bda-{tenant}-{dispute_id}-", invoice_id, charge_id):
+            own_money = max(int(own_store), own_amount)
+        return max(self.store.credited_on_invoice(tenant, invoice_id) - int(own_store),
+                   w.credited_on_invoice(tenant, invoice_id) - own_money)
+
+    def _credited(self, tenant: str, invoice_id: str) -> int:
+        """Credited on the invoice so far: this store and the money system, whichever knows more."""
+        return max(self.store.credited_on_invoice(tenant, invoice_id),
+                   self.writers[tenant].credited_on_invoice(tenant, invoice_id))
 
     # ----------------------------------------------------------- approvals
     def _request_approval(self, tenant, dispute_id, credit, dh, reason) -> str:
@@ -185,8 +207,11 @@ class DecisionService:
                            (key, tenant, dispute_id, d["invoice_id"], d["remedy"], d["credit_minor"], ext, "issued", now()))
                 db.execute("UPDATE decisions SET status='credited' WHERE tenant_id=? AND dispute_id=?", (tenant, dispute_id))
             return {"idempotency_key": key, "external_id": ext, "status": "issued", "replayed": True}
-        already = max(self.store.credited_on_invoice(tenant, d["invoice_id"]),
-                      w.credited_on_invoice(tenant, d["invoice_id"]))
+        others = self._credited_by_others(tenant, dispute_id, d["invoice_id"], d["duplicate_charge"], d["credit_minor"])
+        if others > 0:      # e.g. two disputes on one invoice both approved: the overcharge is paid once
+            raise PolicyViolation(f"invoice {d['invoice_id']} already credited {others}; its overcharge is "
+                                  f"{d['credit_minor']}")
+        already = self._credited(tenant, d["invoice_id"])
         cap = d["collected_minor"]
         if already + d["credit_minor"] > cap:
             raise PolicyViolation(f"cumulative credit {already + d['credit_minor']} would exceed {cap} on {d['invoice_id']}")
