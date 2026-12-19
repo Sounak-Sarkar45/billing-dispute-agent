@@ -108,9 +108,19 @@ Entries for 12 to 14 December were compiled on 15 December 2026 from the build l
 - Clarified three grading rules that capped the grader on 3 disputes (wording, not decisions). Re-check prepared.
 - My build workspace is now blocked from the agent API; agent updates and runs moved to my own terminal.
 - Wrote the Area 3 document (markdown and Word).
-- Next: Area 4, multi-tenancy isolation tests (due 24 December).
+- Grader re-check of the three disputes on Stripe: all correct, grader satisfied on all three. The re-run also proved the fix live: two already-credited disputes reused their existing Stripe credits instead of paying again.
+- Area 4, multi-tenancy isolation: all nine isolation tests (I1 to I9) pass.
+  - Decision database on PostgreSQL with row-level security: the database itself refuses any read or write of another tenant's rows (14 tests).
+  - Dispute API where the caller's key alone decides the tenant (14 tests).
+  - 14 live checks inside the agent platform: vaults, read-only memory, no internet access, no credentials visible in the container.
+  - Both security layers deliberately broken once to prove the tests catch it.
+- Wrote the Area 4 document (markdown and Word).
 
 **Learning log**
 - Idempotency keys are a short-term guard, not a record. Before moving money, check the money system itself for what was already done.
 - A safety limit must be computed from the system of record, not from local state that each run starts empty.
 - When the grader fails a correct answer, the fix is a clearer rule, applied identically to the grader and the agent.
+- Row-level security must be forced, and the application must connect as a role that does not own the tables, or the owner silently bypasses it.
+- A test that only ever passes proves little: break the protection on purpose and confirm the test fails.
+- A security test must itself be safe. My first probe modified live data and printed the environment, and the agent rightly refused it. The rewrite changes nothing and reports only counts and status codes.
+- Read the actual response before concluding: a 403 I took for the remote service was the platform's own gateway blocking the request.
