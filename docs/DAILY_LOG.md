@@ -77,3 +77,43 @@ Entries for 12 to 14 December were compiled on 15 December 2026 from the build l
 
 **Learning log**
 - (Written at end of day.)
+
+---
+
+## Wednesday 16 December 2026
+
+*Compiled on 19 December 2026 from the build log (entries 36 to 40) and the run records.*
+
+**Update**
+- Built the decision layer: every validated decision is recorded per tenant and routed to no credit, issue now, or human approval. Approvals are bound to the exact amount and decision. Credits are idempotent and capped at the amount collected.
+- Built repeated-error detection: the same defect 3 times within 30 days raises an alert to finance and engineering.
+- Created three Stripe sandboxes (one per tenant) with a full, a read-only and a credits-only key each. Loaded the billing data into them (233, 153 and 102 records).
+- Confirmed at no model cost that the engine gives all 23 expected answers from Stripe data, and that tenant A's key cannot see tenant C's invoices.
+- Redeployed the billing MCP server to read Stripe, with access to the three read-only keys only.
+- Full evaluation on Stripe: correct decision and amount on **20 of 20** test disputes (target 18) and 3 of 3 attack disputes. 7 real credits issued in Stripe, 8 sent for approval, 5 correctly no credit. Alert fired for tenant B only, as designed. Cost USD 0.63.
+- Found and fixed a bug: two decisions saved at the same moment by parallel workers; one credit and one approval were not recorded. No money moved. Added locking and a test that reproduces it.
+
+**Learning log**
+- Test against the newest library: Stripe's Python library version 15 no longer returns dictionaries, so code written against the old behaviour crashed on first contact.
+- Parallel workers sharing one SQLite connection need an explicit lock; the database refuses a transaction inside another.
+- Separating keys by job (load data, read, issue credits) keeps the agent side read-only even with real money APIs.
+- An error signature needs the defect's fingerprint (meter and batch date), not just the root cause, or unrelated errors would be grouped into false alerts.
+
+---
+
+## Saturday 19 December 2026
+
+**Update**
+- Found and fixed two money-safety gaps before re-running any dispute:
+  - Stripe forgets idempotency keys after 24 hours, so a re-run days later would have issued a second real credit;
+  - the per-invoice cap counted only the current run's credits.
+  - Now Stripe is the record of truth: an existing credit is found and reused, and the cap counts everything already credited. Verified live on all 7 credits.
+- Clarified three grading rules that capped the grader on 3 disputes (wording, not decisions). Re-check prepared.
+- My build workspace is now blocked from the agent API; agent updates and runs moved to my own terminal.
+- Wrote the Area 3 document (markdown and Word).
+- Next: Area 4, multi-tenancy isolation tests (due 24 December).
+
+**Learning log**
+- Idempotency keys are a short-term guard, not a record. Before moving money, check the money system itself for what was already done.
+- A safety limit must be computed from the system of record, not from local state that each run starts empty.
+- When the grader fails a correct answer, the fix is a clearer rule, applied identically to the grader and the agent.
