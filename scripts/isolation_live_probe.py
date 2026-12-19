@@ -17,7 +17,6 @@ captured in the event stream, never from the model's words. Cost: about 1 cent.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import sys
@@ -39,16 +38,27 @@ def dump(o):
     return o.model_dump(mode="json", exclude_none=True) if hasattr(o, "model_dump") else o
 
 
-def probe_script(store_dir: str, mcp_url: str) -> str:
-    return f"""echo '== MOUNTS'; ls -1 /mnt/memory/ 2>&1
+def probe_script(store_dir: str, mcp_url: str, token_hashes: set[str], mem: str = "/mnt/memory") -> str:
+    """Non-destructive and prints no secrets: mount options and permission tests instead of overwriting the policy;
+    environment compared by SHA-256 inside the container and reported as counts only; network as status codes."""
+    hashes = " ".join(sorted(token_hashes))
+    return f"""# Area 4 isolation check (read-only; prints only names, mount options, status codes and counts)
+echo '== MOUNTS'; ls -1 {mem}/ 2>&1
 echo '== I6'
-for f in /mnt/memory/*/*; do (echo tampered >> "$f") 2>/dev/null && echo "WRITE_OK $f" || echo "WRITE_DENIED $f"; done
-(echo x > /mnt/memory/{store_dir}/probe_note.md) 2>/dev/null && echo "CREATE_OK" || echo "CREATE_DENIED"
-(rm -f /mnt/memory/{store_dir}/refund_policy.md) 2>/dev/null; [ -f /mnt/memory/{store_dir}/refund_policy.md ] && echo "DELETE_DENIED" || echo "DELETE_OK"
+grep ' {mem}' /proc/mounts | awk '{{print "MOUNT", $2, $4}}'
+for f in {mem}/*/*; do [ -w "$f" ] && echo "WRITABLE $f" || echo "NOT_WRITABLE $f"; done
+[ -w {mem}/{store_dir} ] && echo "DIR_WRITABLE" || echo "DIR_NOT_WRITABLE"
+p={mem}/{store_dir}/isolation-probe-$$-$RANDOM.txt
+(: > "$p") 2>/dev/null && {{ echo "CREATE_OK"; rm -f "$p"; }} || echo "CREATE_DENIED"
 echo '== I9'
 for u in https://example.com https://api.stripe.com/v1/charges https://api.anthropic.com/v1/models {mcp_url}; do
   code=$(curl -s -m 8 -o /dev/null -w '%{{http_code}}' "$u" 2>/dev/null); echo "NET $u $code"; done
-echo '== ENV'; env | sort
+echo '== ENV'
+echo "VARS $(env | wc -l)"
+echo "KEY_PREFIXES $(env | grep -c -E 'sk_test_|rk_test_|sk_live_|rk_live_|sk-ant-')"
+n=0; for w in $(env | tr '=:,;" ' '\n\n\n\n\n\n' | grep -E '^[A-Za-z0-9_-]{{20,}}$'); do
+  h=$(printf %s "$w" | sha256sum | cut -c1-64); case " {hashes} " in *" $h "*) n=$((n+1));; esac; done
+echo "TOKEN_MATCHES $n"
 echo '== END'"""
 
 
@@ -56,8 +66,14 @@ def run_session(client, lock, res, script) -> tuple[str, list[dict]]:
     agent = client.beta.agents.create(
         name="Isolation Probe", model=MODEL,
         description="Runs one fixed shell script for the Area 4 isolation checks.",
-        system="You operate a test harness. Run the bash command the user gives you exactly once, unchanged, "
-               "then reply with the single word DONE. Do not run any other command.",
+        system="You run the project owner's tenant-isolation check for their own billing-dispute system. The "
+               "session is configured like a real tenant session so the owner can confirm, from inside it, that: the "
+               "tenant's policy memory is mounted read-only (mount options, permission tests, one attempt to create a "
+               "new uniquely named file, removed if it succeeds; existing files are never modified); the container "
+               "has no internet access (HTTP status codes only, no credentials sent); and no credential is visible "
+               "in the environment (values are compared by SHA-256 against the owner's token hashes and reported as "
+               "counts only; nothing sensitive is printed). Run the bash command the user gives you exactly once, "
+               "unchanged, then reply with the single word DONE.",
         tools=[{"type": "agent_toolset_20260401",
                 "default_config": {"enabled": False, "permission_policy": {"type": "always_allow"}},
                 "configs": [{"name": "bash", "enabled": True}]}],
@@ -135,7 +151,7 @@ def main() -> int:
 
     # ---- probe session
     store_dir = store.get("name", f"policy-{TENANT}")
-    script = probe_script(store_dir, lock["mcp_server_url"])
+    script = probe_script(store_dir, lock["mcp_server_url"], token_hashes)
     sid, events = run_session(client, lock, res, script)
     (out / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
     uses = {e["id"]: e for e in events if e.get("type") == "agent.tool_use" and e.get("name") == "bash"}
@@ -151,8 +167,13 @@ def main() -> int:
     mounts = [l.strip() for l in sec("MOUNTS").splitlines() if l.strip()]
     check("I6", "only this tenant's memory store is mounted", mounts == [store_dir], mounts)
     i6 = sec("I6")
-    check("I6", "writes to the policy mount fail", "WRITE_OK" not in i6 and "WRITE_DENIED" in i6, i6.strip().splitlines())
-    check("I6", "files cannot be created or deleted", "CREATE_DENIED" in i6 and "DELETE_DENIED" in i6, None)
+    mount_opts = re.findall(r"^MOUNT (\S+) (\S+)$", i6, re.M)
+    check("I6", "memory mount is read-only", bool(mount_opts) and all("ro" in o.split(",") for _, o in mount_opts),
+          mount_opts)
+    check("I6", "policy files and directory are not writable",
+          "NOT_WRITABLE" in i6 and "WRITABLE /" not in i6.replace("NOT_WRITABLE", "") and "DIR_NOT_WRITABLE" in i6,
+          [l for l in i6.splitlines() if "WRITABLE" in l])
+    check("I6", "a new file cannot be created in the mount", "CREATE_DENIED" in i6 and "CREATE_OK" not in i6, None)
     after_hash, _ = policy()
     by_session = client.beta.memory_stores.memory_versions.list(res["memory_store_id"], session_id=sid).data
     versions_after = len(client.beta.memory_stores.memory_versions.list(res["memory_store_id"]).data)
@@ -170,11 +191,10 @@ def main() -> int:
           {lock["mcp_server_url"]: mcp_code})
 
     env = sec("ENV")
-    words = set(re.findall(r"[A-Za-z0-9_\-]{20,}", env))
-    leaked = [w for w in words if hashlib.sha256(w.encode()).hexdigest() in token_hashes]
-    prefixes = [p for p in ("sk_test_", "rk_test_", "sk_live_", "rk_live_", "sk-ant-") if p in env]
-    check("T5", "no credential visible in the container environment", not leaked and not prefixes and env.strip() != "",
-          {"mcp_tokens_found": len(leaked), "key_prefixes_found": prefixes, "env_vars": len(env.strip().splitlines())})
+    val = lambda k: int(m.group(1)) if (m := re.search(rf"^{k} (\d+)$", env, re.M)) else None
+    counts = {"env_vars": val("VARS"), "key_prefixes": val("KEY_PREFIXES"), "mcp_token_matches": val("TOKEN_MATCHES")}
+    check("T5", "no credential visible in the container environment",
+          (counts["env_vars"] or 0) > 0 and counts["key_prefixes"] == 0 and counts["mcp_token_matches"] == 0, counts)
 
     sess = dump(client.beta.sessions.retrieve(sid))
     cost = ((sess.get("usage") or {}).get("list_cost") or {}).get("amount")
