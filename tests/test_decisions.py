@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 
 from bda.decisions.service import DecisionService, DryRunWriter, PolicyViolation
-from bda.decisions.store import Store
 from bda.engine import JsonBillingSource, load_policies
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "synthetic"
@@ -20,9 +19,9 @@ PASS = {"pass": True, "reasons": []}
 
 
 @pytest.fixture
-def svc(tmp_path):
+def svc(make_store):
     writers = {t: DryRunWriter() for t in POL}
-    return DecisionService(Store(tmp_path / "d.sqlite"), writers), writers
+    return DecisionService(make_store(), writers), writers
 
 
 def resolution(did):
@@ -135,7 +134,7 @@ def test_parallel_recording_from_many_threads(svc):
     [t.start() for t in threads]
     [t.join() for t in threads]
     assert not errors
-    rows = {r["dispute_id"]: r for r in s.store.all("SELECT * FROM decisions")}
+    rows = {r["dispute_id"]: r for t in POL for r in s.store.all(t, "SELECT * FROM decisions WHERE tenant_id=?", t)}
     assert set(rows) == set(GOLD)
     issued = sum(len(x.calls) for x in w.values())
     assert issued == sum(1 for g in GOLD.values() if g["credit_minor"] and not g["requires_approval"])
@@ -157,26 +156,26 @@ def test_concurrent_retries_issue_once(svc):
     assert len(w["tenant-a"].calls) == 1
 
 
-def test_rerun_with_fresh_store_does_not_issue_again(tmp_path):
+def test_rerun_with_fresh_store_does_not_issue_again(make_store):
     """Regression (Build Log 41): each run has its own store and Stripe forgets idempotency keys after 24 h.
     A later run must find the movement already in the money system and replay it, not issue a second one."""
     writers = {t: DryRunWriter() for t in POL}
-    first = DecisionService(Store(tmp_path / "run1.sqlite"), writers)
+    first = DecisionService(make_store(), writers)
     a = record(first, "D-B05")
-    later = DecisionService(Store(tmp_path / "run2.sqlite"), writers)    # same money system, new run
+    later = DecisionService(make_store(), writers)    # same money system, new run
     b = record(later, "D-B05")
     assert len(writers["tenant-b"].calls) == 1
     assert b["credit"]["replayed"] and b["credit"]["external_id"] == a["credit"]["external_id"]
 
 
-def test_cap_counts_credits_from_earlier_runs(tmp_path):
+def test_cap_counts_credits_from_earlier_runs(make_store):
     """The per-invoice cap uses what the money system already credited, not only this run's store."""
     writers = {t: DryRunWriter() for t in POL}
     inv = INPUTS["D-A01"]["invoice"]
     collected = SRC["tenant-a"].invoice(inv)["amount_paid"]
     writers["tenant-a"].calls.append({"kind": "credit_note", "invoice": inv, "amount": collected,
                                       "key": "bda-tenant-a-OTHER-x", "id": "cn_earlier"})
-    s = DecisionService(Store(tmp_path / "run.sqlite"), writers)
+    s = DecisionService(make_store(), writers)
     with pytest.raises(PolicyViolation):
         record(s, "D-A01")
     assert len(writers["tenant-a"].calls) == 1

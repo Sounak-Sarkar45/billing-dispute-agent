@@ -1,18 +1,33 @@
-"""Decision store: decisions, approvals, credits and alerts.
+"""Decision store: tenants, API keys, disputes, decisions, approvals, credits and alerts.
 
-SQLite for the build (zero cost, file-based, transactional). Every row carries
-tenant_id and every query filters by it; the schema maps one-to-one onto the
-Postgres tables in Architecture §4.5 for the later move to Cloud SQL.
+Two implementations behind one interface; every call names the tenant it acts for.
+
+  PgStore      PostgreSQL with row-level security (Tenancy invariant T7). The application connects as
+               `bda_app`, which does not own the tables and cannot bypass RLS; every transaction sets
+               `app.tenant_id`, and each tenant table's policy admits only rows of that tenant, for reads
+               and writes alike. With no tenant set, every tenant table is empty to the application.
+  SQLiteStore  Zero-cost local store for the evaluation runs. Same SQL; tenant filtering by query only.
+
+SQL in the service is portable: `?` placeholders (converted for psycopg) and ON CONFLICT upserts.
 """
 from __future__ import annotations
 
 import json
 import sqlite3
 import threading
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-SCHEMA = """
+SQLITE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS tenants (
+  tenant_id TEXT PRIMARY KEY, display_name TEXT NOT NULL, status TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS api_keys (
+  key_sha256 TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, role TEXT NOT NULL, label TEXT NOT NULL,
+  created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS disputes (
+  dispute_id TEXT NOT NULL, tenant_id TEXT NOT NULL, customer_id TEXT NOT NULL, invoice_id TEXT NOT NULL,
+  message TEXT NOT NULL, filed_at TEXT NOT NULL, channel TEXT NOT NULL, status TEXT NOT NULL,
+  created_at TEXT NOT NULL, PRIMARY KEY (tenant_id, dispute_id));
 CREATE TABLE IF NOT EXISTS decisions (
   dispute_id TEXT NOT NULL, tenant_id TEXT NOT NULL, invoice_id TEXT NOT NULL, session_id TEXT,
   filed_at TEXT NOT NULL, decision TEXT NOT NULL, root_cause TEXT NOT NULL, subtype TEXT,
@@ -34,40 +49,56 @@ CREATE TABLE IF NOT EXISTS alerts (
   window_end TEXT NOT NULL, notify TEXT NOT NULL, created_at TEXT NOT NULL);
 """
 
+PG_SCHEMA_FILE = Path(__file__).with_name("schema_pg.sql")
+
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-class Store:
+def dumps(o) -> str:
+    return json.dumps(o, sort_keys=True, separators=(",", ":"))
+
+
+# --------------------------------------------------------------------------- SQLite
+class SQLiteStore:
     def __init__(self, path: Path | str):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
-        self.db.executescript(SCHEMA)
+        self.db.executescript(SQLITE_SCHEMA)
         # One connection is shared by the orchestrator's worker threads. Every transaction and query
         # holds this re-entrant lock; the service also holds it across a whole money operation.
         self.lock = threading.RLock()
 
-    def tx(self):
-        return _Tx(self.db, self.lock)
+    def tx(self, tenant: str):
+        return _SQLiteTx(self.db, self.lock)
 
-    def one(self, sql: str, *args) -> dict | None:
+    def one(self, tenant: str, sql: str, *args) -> dict | None:
         with self.lock:
             r = self.db.execute(sql, args).fetchone()
         return dict(r) if r else None
 
-    def all(self, sql: str, *args) -> list[dict]:
+    def all(self, tenant: str, sql: str, *args) -> list[dict]:
         with self.lock:
             return [dict(r) for r in self.db.execute(sql, args).fetchall()]
 
     def credited_on_invoice(self, tenant: str, invoice_id: str) -> int:
-        r = self.one("SELECT COALESCE(SUM(amount_minor),0) AS s FROM credits WHERE tenant_id=? AND invoice_id=? "
-                     "AND status IN ('issued','pending')", tenant, invoice_id)
-        return r["s"]
+        r = self.one(tenant, "SELECT COALESCE(SUM(amount_minor),0) AS s FROM credits WHERE tenant_id=? AND "
+                     "invoice_id=? AND status IN ('issued','pending')", tenant, invoice_id)
+        return int(r["s"])
+
+    def resolve_api_key(self, key_sha256: str) -> dict | None:
+        with self.lock:
+            r = self.db.execute("SELECT k.tenant_id, k.role FROM api_keys k JOIN tenants t USING (tenant_id) "
+                                "WHERE k.key_sha256=? AND t.status='active'", (key_sha256,)).fetchone()
+        return dict(r) if r else None
 
 
-class _Tx:
+Store = SQLiteStore   # name used by the orchestrator and existing tests
+
+
+class _SQLiteTx:
     def __init__(self, db, lock):
         self.db, self.lock = db, lock
 
@@ -88,5 +119,122 @@ class _Tx:
         return False
 
 
-def dumps(o) -> str:
-    return json.dumps(o, sort_keys=True, separators=(",", ":"))
+# --------------------------------------------------------------------------- PostgreSQL
+def _pg(sql: str) -> str:
+    return sql.replace("?", "%s")
+
+
+def _plain(row: dict) -> dict:
+    """Dates back to ISO strings so the service sees the same values from either store."""
+    return {k: (v.isoformat() if isinstance(v, (date, datetime)) else v) for k, v in row.items()}
+
+
+class PgStore:
+    """Connects as the application role. Schema creation is a separate, owner-privileged step (`migrate`)."""
+
+    def __init__(self, dsn: str):
+        import psycopg
+        from psycopg.rows import dict_row
+        self._conn = psycopg.connect(dsn, row_factory=dict_row, autocommit=False)
+        self.lock = threading.RLock()
+        self._tenant_depth = 0
+
+    def tx(self, tenant: str):
+        return _PgTx(self, tenant)
+
+    def _scoped(self, tenant: str, sql: str, args, fetch: str):
+        with _PgTx(self, tenant) as cur:
+            cur.execute(_pg(sql), args)
+            if fetch == "one":
+                r = cur.fetchone()
+                return _plain(r) if r else None
+            return [_plain(r) for r in cur.fetchall()]
+
+    def one(self, tenant: str, sql: str, *args) -> dict | None:
+        return self._scoped(tenant, sql, args, "one")
+
+    def all(self, tenant: str, sql: str, *args) -> list[dict]:
+        return self._scoped(tenant, sql, args, "all")
+
+    def credited_on_invoice(self, tenant: str, invoice_id: str) -> int:
+        r = self.one(tenant, "SELECT COALESCE(SUM(amount_minor),0) AS s FROM credits WHERE tenant_id=? AND "
+                     "invoice_id=? AND status IN ('issued','pending')", tenant, invoice_id)
+        return int(r["s"])
+
+    def resolve_api_key(self, key_sha256: str) -> dict | None:
+        """The only lookup made before the tenant is known: a SECURITY DEFINER function that returns
+        tenant and role for one key hash and nothing else."""
+        with self.lock:
+            with self._conn.cursor() as cur:
+                cur.execute("SELECT * FROM resolve_api_key(%s)", (key_sha256,))
+                r = cur.fetchone()
+            self._conn.commit()
+        return dict(r) if r and r.get("tenant_id") else None
+
+    def close(self):
+        self._conn.close()
+
+    @staticmethod
+    def migrate(owner_dsn: str, app_password: str | None = None) -> None:
+        """Create roles, tables, policies and grants. Runs with an owner/superuser connection."""
+        import psycopg
+        with psycopg.connect(owner_dsn, autocommit=True) as c:
+            c.execute(PG_SCHEMA_FILE.read_text())
+            if app_password:
+                c.execute(psycopg.sql.SQL("ALTER ROLE bda_app LOGIN PASSWORD {}").format(psycopg.sql.Literal(app_password)))
+
+
+class _PgTx:
+    """One transaction scoped to one tenant: SET LOCAL app.tenant_id, so it ends with the transaction.
+    Nested use inside an open transaction must name the same tenant."""
+
+    def __init__(self, store: PgStore, tenant: str):
+        if not tenant:
+            raise ValueError("a tenant is required for every store operation")
+        self.s, self.tenant = store, tenant
+
+    def __enter__(self):
+        self.s.lock.acquire()
+        try:
+            self.cur = self.s._conn.cursor()
+            if self.s._tenant_depth == 0:
+                self.cur.execute("SELECT set_config('app.tenant_id', %s, true)", (self.tenant,))
+                self.s._outer_tenant = self.tenant
+            elif self.s._outer_tenant != self.tenant:
+                raise RuntimeError("nested transaction for a different tenant")
+            self.s._tenant_depth += 1
+        except BaseException:
+            self.s.lock.release()
+            raise
+        return _Cur(self.cur)
+
+    def __exit__(self, et, ev, tb):
+        try:
+            self.s._tenant_depth -= 1
+            if self.s._tenant_depth == 0:
+                (self.s._conn.rollback if et else self.s._conn.commit)()
+        finally:
+            self.cur.close()
+            self.s.lock.release()
+        return False
+
+
+class _Cur:
+    """Cursor wrapper so the service's `?` SQL runs unchanged on psycopg."""
+
+    def __init__(self, cur):
+        self._c = cur
+
+    def execute(self, sql, args=()):
+        self._c.execute(_pg(sql), args)
+        return self
+
+    def fetchone(self):
+        return self._c.fetchone()
+
+    def fetchall(self):
+        return self._c.fetchall()
+
+    @property
+    def rowcount(self):
+        return self._c.rowcount

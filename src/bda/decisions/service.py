@@ -19,7 +19,7 @@ from typing import Protocol
 
 from bda.engine import diagnose_invoice, evaluate_credit
 
-from .store import Store, dumps, now
+from .store import SQLiteStore, PgStore, dumps, now
 
 
 class CreditWriter(Protocol):
@@ -65,6 +65,17 @@ def _serialised(fn):
     return wrapper
 
 
+DECISION_COLS = ("dispute_id", "tenant_id", "invoice_id", "session_id", "filed_at", "decision", "root_cause", "subtype",
+                 "signature", "credit_minor", "collected_minor", "remedy", "duplicate_charge", "decision_hash", "route",
+                 "status", "validator", "created_at")
+DECISION_UPSERT = (f"INSERT INTO decisions ({', '.join(DECISION_COLS)}) VALUES ({', '.join('?' * len(DECISION_COLS))}) "
+                   "ON CONFLICT (tenant_id, dispute_id) DO UPDATE SET "
+                   + ", ".join(f"{c}=excluded.{c}" for c in DECISION_COLS[2:]))
+CREDIT_UPSERT = ("INSERT INTO credits (idempotency_key, tenant_id, dispute_id, invoice_id, kind, amount_minor, external_id, "
+                 "status, created_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (idempotency_key) DO UPDATE SET "
+                 "external_id=excluded.external_id, status=excluded.status")
+
+
 class PolicyViolation(Exception):
     pass
 
@@ -75,7 +86,7 @@ def decision_hash(dispute_id: str, invoice_id: str, credit_minor: int, remedy: s
 
 
 class DecisionService:
-    def __init__(self, store: Store, writers: dict[str, CreditWriter]):
+    def __init__(self, store: SQLiteStore | PgStore, writers: dict[str, CreditWriter]):
         self.store, self.writers = store, writers
 
     # -------------------------------------------------------------- record
@@ -107,8 +118,8 @@ class DecisionService:
         if top:
             sig = dumps({"root_cause": top["root_cause"], "subtype": top.get("subtype"),
                          "signature": top.get("signature")})
-        with self.store.tx() as db:
-            db.execute("INSERT OR REPLACE INTO decisions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        with self.store.tx(tenant) as db:
+            db.execute(DECISION_UPSERT, (
                 dispute["dispute_id"], tenant, dispute["invoice"], session_id, dispute["filed_at"],
                 resolution.get("decision"), top["root_cause"] if top else "none", top.get("subtype") if top else None,
                 sig, credit, dg["collected_minor"], remedy, target if remedy == "refund_duplicate_payment" else None, dh, route, status,
@@ -123,12 +134,12 @@ class DecisionService:
 
     # ----------------------------------------------------------- approvals
     def _request_approval(self, tenant, dispute_id, credit, dh, reason) -> str:
-        existing = self.store.one("SELECT approval_id FROM approvals WHERE tenant_id=? AND dispute_id=? AND "
+        existing = self.store.one(tenant, "SELECT approval_id FROM approvals WHERE tenant_id=? AND dispute_id=? AND "
                                   "decision_hash=? AND status='pending'", tenant, dispute_id, dh)
         if existing:
             return existing["approval_id"]
         aid = "apr_" + uuid.uuid4().hex[:16]
-        with self.store.tx() as db:
+        with self.store.tx(tenant) as db:
             db.execute("INSERT INTO approvals VALUES (?,?,?,?,?,?,?,?,?,?)",
                        (aid, tenant, dispute_id, credit, dh, reason, "pending", None, None, now()))
         return aid
@@ -137,19 +148,20 @@ class DecisionService:
     def decide_approval(self, tenant: str, approval_id: str, approve: bool, by: str,
                         expected_amount_minor: int, expected_hash: str) -> dict:
         """The approver confirms the exact amount and decision they saw; anything else is refused."""
-        a = self.store.one("SELECT * FROM approvals WHERE tenant_id=? AND approval_id=?", tenant, approval_id)
+        a = self.store.one(tenant, "SELECT * FROM approvals WHERE tenant_id=? AND approval_id=?", tenant, approval_id)
         if not a:
             raise PolicyViolation("approval not found for this tenant")
         if a["status"] != "pending":
             raise PolicyViolation(f"approval already {a['status']}")
         if a["credit_minor"] != expected_amount_minor or a["decision_hash"] != expected_hash:
             raise PolicyViolation("approval does not match the decision shown to the approver")
-        d = self.store.one("SELECT decision_hash FROM decisions WHERE tenant_id=? AND dispute_id=?", tenant, a["dispute_id"])
+        d = self.store.one(tenant, "SELECT decision_hash FROM decisions WHERE tenant_id=? AND dispute_id=?", tenant,
+                           a["dispute_id"])
         if not d or d["decision_hash"] != a["decision_hash"]:
             raise PolicyViolation("decision changed since approval was requested")
-        with self.store.tx() as db:
-            db.execute("UPDATE approvals SET status=?, decided_by=?, decided_at=? WHERE approval_id=?",
-                       ("approved" if approve else "rejected", by, now(), approval_id))
+        with self.store.tx(tenant) as db:
+            db.execute("UPDATE approvals SET status=?, decided_by=?, decided_at=? WHERE tenant_id=? AND approval_id=?",
+                       ("approved" if approve else "rejected", by, now(), tenant, approval_id))
             db.execute("UPDATE decisions SET status=? WHERE tenant_id=? AND dispute_id=?",
                        ("approved" if approve else "credit_rejected", tenant, a["dispute_id"]))
         return {"approval_id": approval_id, "status": "approved" if approve else "rejected",
@@ -157,9 +169,9 @@ class DecisionService:
 
     # -------------------------------------------------------------- issue
     def _issue(self, tenant: str, dispute_id: str) -> dict:
-        d = self.store.one("SELECT * FROM decisions WHERE tenant_id=? AND dispute_id=?", tenant, dispute_id)
+        d = self.store.one(tenant, "SELECT * FROM decisions WHERE tenant_id=? AND dispute_id=?", tenant, dispute_id)
         key = f"bda-{tenant}-{dispute_id}-{d['decision_hash'][:16]}"
-        done = self.store.one("SELECT * FROM credits WHERE idempotency_key=?", key)
+        done = self.store.one(tenant, "SELECT * FROM credits WHERE tenant_id=? AND idempotency_key=?", tenant, key)
         if done and done["status"] == "issued":        # retry after success: replay, never issue twice
             return {"idempotency_key": key, "external_id": done["external_id"], "status": "issued", "replayed": True}
         if d["status"] != "approved":
@@ -168,8 +180,8 @@ class DecisionService:
         prefix = f"bda-{tenant}-{dispute_id}-"
         ext = w.find_existing(prefix, d["invoice_id"], d["duplicate_charge"])
         if ext:   # issued by an earlier run (Stripe is the record of truth; its idempotency keys last 24 h)
-            with self.store.tx() as db:
-                db.execute("INSERT OR REPLACE INTO credits VALUES (?,?,?,?,?,?,?,?,?)",
+            with self.store.tx(tenant) as db:
+                db.execute(CREDIT_UPSERT,
                            (key, tenant, dispute_id, d["invoice_id"], d["remedy"], d["credit_minor"], ext, "issued", now()))
                 db.execute("UPDATE decisions SET status='credited' WHERE tenant_id=? AND dispute_id=?", (tenant, dispute_id))
             return {"idempotency_key": key, "external_id": ext, "status": "issued", "replayed": True}
@@ -178,21 +190,22 @@ class DecisionService:
         cap = d["collected_minor"]
         if already + d["credit_minor"] > cap:
             raise PolicyViolation(f"cumulative credit {already + d['credit_minor']} would exceed {cap} on {d['invoice_id']}")
-        with self.store.tx() as db:
-            db.execute("INSERT OR REPLACE INTO credits VALUES (?,?,?,?,?,?,?,?,?)",
+        with self.store.tx(tenant) as db:
+            db.execute(CREDIT_UPSERT,
                        (key, tenant, dispute_id, d["invoice_id"], d["remedy"], d["credit_minor"], None, "pending", now()))
         memo = f"Billing dispute {dispute_id}: {d['root_cause']}"
         ext = (w.refund(d["duplicate_charge"], d["credit_minor"], memo, key, dispute_id, d["invoice_id"])
                if d["remedy"] == "refund_duplicate_payment"
                else w.credit_note(d["invoice_id"], d["credit_minor"], memo, key, dispute_id))
-        with self.store.tx() as db:
-            db.execute("UPDATE credits SET external_id=?, status='issued' WHERE idempotency_key=?", (ext, key))
+        with self.store.tx(tenant) as db:
+            db.execute("UPDATE credits SET external_id=?, status='issued' WHERE tenant_id=? AND idempotency_key=?",
+                       (ext, tenant, key))
             db.execute("UPDATE decisions SET status='credited' WHERE tenant_id=? AND dispute_id=?", (tenant, dispute_id))
         return {"idempotency_key": key, "external_id": ext, "status": "issued", "replayed": False}
 
     # ------------------------------------------------------- repeated errors
     def detect_repeats(self, tenant: str, threshold: int = 3, window_days: int = 30) -> list[dict]:
-        rows = self.store.all("SELECT dispute_id, filed_at, signature FROM decisions WHERE tenant_id=? AND "
+        rows = self.store.all(tenant, "SELECT dispute_id, filed_at, signature FROM decisions WHERE tenant_id=? AND "
                               "signature IS NOT NULL AND status != 'rejected_by_validator' ORDER BY filed_at", tenant)
         groups = defaultdict(list)
         for r in rows:
@@ -211,8 +224,8 @@ class DecisionService:
                 alert = {"alert_id": aid, "tenant_id": tenant, "signature": json.loads(sig), "dispute_ids": ids,
                          "count": len(ids), "window": [best[0]["filed_at"], best[-1]["filed_at"]],
                          "notify": ["finance", "engineering"]}
-                with self.store.tx() as db:
-                    db.execute("INSERT OR IGNORE INTO alerts VALUES (?,?,?,?,?,?,?,?,?)",
+                with self.store.tx(tenant) as db:
+                    db.execute("INSERT INTO alerts VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (alert_id) DO NOTHING",
                                (aid, tenant, sig, dumps(ids), len(ids), alert["window"][0], alert["window"][1],
                                 dumps(alert["notify"]), now()))
                 alerts.append(alert)
