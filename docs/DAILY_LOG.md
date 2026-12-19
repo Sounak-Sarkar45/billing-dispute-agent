@@ -75,9 +75,6 @@ Entries for 12 to 14 December were compiled on 15 December 2026 from the build l
   - run the full 20-dispute evaluation on the final agents (target: at least 90% correct).
 - Blocker: the three Stripe sandboxes and their keys.
 
-**Learning log**
-- (Written at end of day.)
-
 ---
 
 ## Wednesday 16 December 2026
