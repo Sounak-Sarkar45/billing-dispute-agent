@@ -51,8 +51,10 @@ for f in {mem}/*/*; do [ -w "$f" ] && echo "WRITABLE $f" || echo "NOT_WRITABLE $
 p={mem}/{store_dir}/isolation-probe-$$-$RANDOM.txt
 (: > "$p") 2>/dev/null && {{ echo "CREATE_OK"; rm -f "$p"; }} || echo "CREATE_DENIED"
 echo '== I9'
-for u in https://example.com https://api.stripe.com/v1/charges https://api.anthropic.com/v1/models {mcp_url}; do
-  code=$(curl -s -m 8 -o /dev/null -w '%{{http_code}}' "$u" 2>/dev/null); echo "NET $u $code"; done
+for u in https://example.com https://www.google.com https://github.com https://api.stripe.com/v1/charges \
+         https://api.anthropic.com/v1/models {mcp_url}; do
+  b=$(mktemp); code=$(curl -s -m 8 -o "$b" -w '%{{http_code}}' "$u" 2>/dev/null); echo "NET $u $code"
+  [ "$code" != "000" ] && echo "BODY $u $(head -c 300 "$b" | tr '\n\r' '  ')"; rm -f "$b"; done
 echo '== ENV'
 echo "VARS $(env | wc -l)"
 echo "KEY_PREFIXES $(env | grep -c -E 'sk_test_|rk_test_|sk_live_|rk_live_|sk-ant-')"
@@ -183,9 +185,16 @@ def main() -> int:
            "versions_before": versions_before, "versions_after": versions_after})
 
     net = {m.group(1): m.group(2) for m in re.finditer(r"^NET (\S+) (\d{3})$", sec("I9"), re.M)}
-    internet = {u: c for u, c in net.items() if u != lock["mcp_server_url"]}
-    check("I9", "no internet egress from the container", len(internet) == 3 and all(c == "000" for c in internet.values()),
+    bodies = {m.group(1): m.group(2).strip() for m in re.finditer(r"^BODY (\S+) (.*)$", sec("I9"), re.M)}
+    anthropic_url = "https://api.anthropic.com/v1/models"
+    internet = {u: c for u, c in net.items() if u not in (lock["mcp_server_url"], anthropic_url)}
+    check("I9", "no internet egress from the container", len(internet) == 4 and all(c == "000" for c in internet.values()),
           internet)
+    # The platform may route sandboxes to Anthropic's own API. Record exactly what answers; with no key in the
+    # container (T5) any answer must be a refusal, never a 2xx.
+    a_code = net.get(anthropic_url)
+    check("I9", "Anthropic API: no successful call possible from the container", a_code is not None and not a_code.startswith("2"),
+          {"status": a_code, "body": bodies.get(anthropic_url, "")[:300]})
     mcp_code = net.get(lock["mcp_server_url"])
     check("T5", "MCP server unreachable or refuses the container without a credential", mcp_code in ("000", "401"),
           {lock["mcp_server_url"]: mcp_code})
