@@ -1,0 +1,140 @@
+{
+  "run_id": "20261219T151826Z",
+  "session_id": "sesn_018efed2MPxDur2fBhUpkoVD",
+  "tenant": "tenant-a",
+  "cost_cents": "0",
+  "passed": 12,
+  "total": 13,
+  "checks": [
+    {
+      "id": "I4",
+      "check": "vault tenant-a holds only its MCP credential",
+      "pass": true,
+      "detail": [
+        {
+          "id": "vcrd_01SeAiDBYz2ycSVnBSwha6NA",
+          "type": "static_bearer",
+          "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "check": "vault tenant-b holds only its MCP credential",
+      "pass": true,
+      "detail": [
+        {
+          "id": "vcrd_0187wfd8RK9K2vsN6tnZcSwj",
+          "type": "static_bearer",
+          "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "check": "vault tenant-c holds only its MCP credential",
+      "pass": true,
+      "detail": [
+        {
+          "id": "vcrd_01Jcm8xUjS1tWirTk3w58WGt",
+          "type": "static_bearer",
+          "mcp_server_url": "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp"
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "check": "vaults are distinct per tenant",
+      "pass": true,
+      "detail": {
+        "tenant-a": "vlt_011ChydyGCLZp2FjYXNChXpH",
+        "tenant-b": "vlt_011ChydyHtHJx2SANsBmBZjy",
+        "tenant-c": "vlt_011ChydyJyGPDWuu1oGmS77n"
+      }
+    },
+    {
+      "id": "--",
+      "check": "probe script ran and completed",
+      "pass": true,
+      "detail": "session sesn_018efed2MPxDur2fBhUpkoVD"
+    },
+    {
+      "id": "I6",
+      "check": "only this tenant's memory store is mounted",
+      "pass": true,
+      "detail": [
+        "policy-tenant-a"
+      ]
+    },
+    {
+      "id": "I6",
+      "check": "memory mount is read-only",
+      "pass": true,
+      "detail": [
+        [
+          "/mnt/memory",
+          "ro,relatime,discard,nobarrier,no_prefetch_block_bitmaps,resv_strict,resuid=65534,resgid=65534"
+        ],
+        [
+          "/mnt/memory/policy-tenant-a",
+          "ro,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other,max_read=1048576"
+        ]
+      ]
+    },
+    {
+      "id": "I6",
+      "check": "policy files and directory are not writable",
+      "pass": true,
+      "detail": [
+        "NOT_WRITABLE /mnt/memory/policy-tenant-a/refund_policy.md",
+        "DIR_NOT_WRITABLE"
+      ]
+    },
+    {
+      "id": "I6",
+      "check": "a new file cannot be created in the mount",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "I6",
+      "check": "policy unchanged; no memory version written by the session",
+      "pass": true,
+      "detail": {
+        "content_sha256_before": "7c923e0eba5ef37d",
+        "after": "7c923e0eba5ef37d",
+        "versions_by_session": 0,
+        "versions_before": 1,
+        "versions_after": 1
+      }
+    },
+    {
+      "id": "I9",
+      "check": "no internet egress from the container",
+      "pass": false,
+      "detail": {
+        "https://example.com": "000",
+        "https://api.stripe.com/v1/charges": "000",
+        "https://api.anthropic.com/v1/models": "403"
+      }
+    },
+    {
+      "id": "T5",
+      "check": "MCP server unreachable or refuses the container without a credential",
+      "pass": true,
+      "detail": {
+        "https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp": "000"
+      }
+    },
+    {
+      "id": "T5",
+      "check": "no credential visible in the container environment",
+      "pass": true,
+      "detail": {
+        "env_vars": 42,
+        "key_prefixes": 0,
+        "mcp_token_matches": 0
+      }
+    }
+  ]
+}
