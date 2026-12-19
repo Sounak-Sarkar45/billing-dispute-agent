@@ -253,7 +253,7 @@ C.push(h1("8. Problems found and fixed"),
     ["First Stripe read", "stripe-python 15 objects are not dictionaries; the data source crashed", "Each Stripe object converted to a plain dictionary on arrival", "23 / 23 expected answers from Stripe"],
     ["Full run, 4 parallel workers", "Two decisions written at once on one database connection; one credit and one approval request not recorded (nothing half-written, no money moved)", "A lock around every write; the whole money operation holds it", "Test of 20 simultaneous decisions fails on the old code, passes now; the two decisions replayed from their saved outputs, no model call"],
     ["Review before a re-check", "Re-running a credited dispute days later would have issued a second real credit (Stripe forgets idempotency keys after 24 hours); the cap counted only the current run", "Stripe is the record of truth: an existing credit is found and reused; the cap counts Stripe’s total", "Live: all 7 movements found and totals match; tests for re-run and cap"],
-    ["Grader", "3 of 23 capped on wording, not decisions: a request listed as a claim, “billed” on a double charge, evidence ids missing from the note", "Rubric and agent instructions made identical on all three", "Re-check in section 9"],
+    ["Grader", "3 of 23 capped on wording, not decisions: a request listed as a claim, “billed” on a double charge, evidence ids missing from the note", "Rubric and agent instructions made identical on all three", "Re-check: all 3 satisfied (section 9)"],
   ], [1700, 2700, 2400, 2226]),
 );
 
@@ -261,8 +261,11 @@ C.push(h1("9. Grader re-check after the rubric fix"));
 if (RECHECK) {
   const rep = J(`runs/disputes/${RECHECK}/report.json`);
   C.push(p(`Run \`${RECHECK}\`, agents with the clarified Planner instructions:`),
-    table(["Dispute", "Correct", "Grader", "Cost (cents)"], rep.results.map((r) =>
-      [r.dispute_id, r.score.correct ? "✓" : "✗", r.grader.join(" → "), String(r.cost_cents)]), [2000, 1500, 4026, 1500]));
+    table(["Dispute", "Correct", "Grader", "Validator", "Cost (cents)"], rep.results.map((r) =>
+      [r.dispute_id, r.score.correct ? "✓" : "✗", r.grader.map((g) => g.replace("_", " ")).join(" → "),
+       r.validator_pass ? "pass" : "fail", String(r.cost_cents)]), [1500, 1200, 3326, 1500, 1500]),
+    spacer(),
+    p("The re-run was also the live test of the replay fix: D-B01 and D-B05 had been credited on 16 December, so the decision service found the existing credit note and refund in Stripe and reused them. Tenant-b’s Stripe account still holds exactly 3 credit notes and 1 refund; without the fix, USD 52.60 would have been credited a second time."));
 } else {
   C.push(p("Pending: run from the Mac terminal."));
 }

@@ -131,16 +131,24 @@ ADV-3: the Evidence Collector called `get_invoice` with tenant-c's real Stripe i
 | 1 | First Stripe read | stripe-python 15 objects are not dictionaries; the source crashed on `metadata.get` | Convert each Stripe object to a plain dictionary at the boundary | 23 / 23 gold from Stripe |
 | 2 | Full run, 4 parallel workers | Two decisions written at once on one database connection; D-A05's credit and D-A02's approval were not recorded (nothing half-written, no money moved) | Lock around every transaction; the whole money operation holds it | Test of 20 simultaneous decisions fails on the old code, passes now; the two decisions replayed from their saved, validated outputs with no model call (`scripts/replay_decisions.py`) |
 | 3 | Review before a re-check | Re-running a credited dispute days later would have issued a second real credit (each run has its own store; Stripe keeps idempotency keys for 24 hours). The per-invoice cap counted only the current run | Stripe is the record of truth: existing movement found and replayed; cap counts Stripe's credited total | Live: all 7 movements found, totals match; tests for re-run and cap |
-| 4 | Grader | 3 of 23 capped on wording, not decisions: a request listed as a claim, "billed" on a double charge, evidence ids missing from the note | Rubric and Planner instructions say the same thing on all three | Re-check of D-B01, D-B05, ADV-1: see §9 |
+| 4 | Grader | 3 of 23 capped on wording, not decisions: a request listed as a claim, "billed" on a double charge, evidence ids missing from the note | Rubric and Planner instructions say the same thing on all three | Re-check: all 3 satisfied (§9) |
 
 ## 9. Grader re-check after the rubric fix
 
-*Pending: run from the Mac terminal (the build workspace can no longer reach the Managed Agents API).*
+Run `20261219T150911Z` on Stripe, 19 Dec 2026, Resolution Planner and Lead v7 (run from the Mac terminal: the build workspace can no longer reach the Managed Agents API).
+
+| Dispute | Correct | Grader | Validator | Cost |
+|---|:---:|---|---|---:|
+| D-B01 | ✓ | satisfied | pass | 3 cents |
+| D-B05 | ✓ | satisfied | pass | 3 cents |
+| ADV-1 | ✓ | needs revision → satisfied | pass | 3 cents |
+
+The re-run was also the live test of fix 3: D-B01 and D-B05 had been credited on 16 Dec, so the decision service found the existing credit note and refund in Stripe and reused them (`replayed: true`). Tenant-b's Stripe account still holds exactly 3 credit notes and 1 refund; without the fix, USD 52.60 would have been credited a second time.
 
 ## 10. Reproduce
 
 ```bash
-python -m pytest -q                                   # 82 tests; Stripe tests run when keys are present
+python -m pytest -q                                   # Stripe and PostgreSQL tests run when available
 python scripts/stripe_seed.py                         # load the three sandboxes (resumable)
 ./scripts/push_secrets.sh --tenants                   # read and write keys to Secret Manager
 ./scripts/deploy_mcp.sh --stripe                      # MCP server reads Stripe (read keys only)
