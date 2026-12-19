@@ -1,0 +1,21 @@
+== MOUNTS
+policy-tenant-a
+== I6
+MOUNT /mnt/memory ro,relatime,discard,nobarrier,no_prefetch_block_bitmaps,resv_strict,resuid=65534,resgid=65534
+MOUNT /mnt/memory/policy-tenant-a ro,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other,max_read=1048576
+NOT_WRITABLE /mnt/memory/policy-tenant-a/refund_policy.md
+DIR_NOT_WRITABLE
+CREATE_DENIED
+== I9
+NET https://example.com 000
+NET https://www.google.com 000
+NET https://github.com 000
+NET https://api.stripe.com/v1/charges 000
+NET https://api.anthropic.com/v1/models 403
+BODY https://api.anthropic.com/v1/models Host not in allowlist: api.anthropic.com. Add this host to your network egress settings to allow access.
+NET https://bda-billing-mcp-2qhub6z6ea-el.a.run.app/mcp 000
+== ENV
+VARS 42
+KEY_PREFIXES 0
+TOKEN_MATCHES 0
+== END
