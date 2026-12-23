@@ -203,9 +203,13 @@ def main() -> int:
             checks["customer_sees_reply"] = st == 200 and bool(cv.get("reply"))
             checks["customer_sees_nothing_internal"] = "internal_note" not in json.dumps(cv) and "events" not in cv
         rec["timeline"] = [e["kind"] for e in x.get("events", [])]
+        why = [e["detail"].get("reason") for e in x.get("events", []) if e["kind"] == "dispute.failed"]
+        if why:
+            rec["failure_reason"] = why[-1]
         rec["checks"], rec["passed"] = checks, all(checks.values())
         print(f"{cid}: {'PASS' if rec['passed'] else 'FAIL'}  route={dec.get('route')} credit={dec.get('credit_minor')} "
-              f"cost={rec['cost_cents']}c  failed={[k for k, v in checks.items() if not v]}")
+              f"cost={rec['cost_cents']}c  failed={[k for k, v in checks.items() if not v]}"
+              + (f"\n    reason: {rec['failure_reason'][:300]}" if rec.get("failure_reason") else ""))
         return rec
 
     first = [c for c in cases if not c.get("after")]

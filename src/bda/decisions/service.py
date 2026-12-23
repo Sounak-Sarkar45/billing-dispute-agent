@@ -34,6 +34,9 @@ class DryRunWriter:
         self.calls: list[dict] = []
 
     def find_existing(self, dispute_prefix, invoice_id, charge_id):
+        if charge_id is not None and not str(charge_id).startswith(("ch_", "py_")):
+            # Stripe answers "No such charge" for anything else (e.g. an invoice id); fail the same way here
+            raise ValueError(f"No such charge: {charge_id!r}")
         for c in self.calls:
             if c["key"].startswith(dispute_prefix):
                 return c["id"]
@@ -110,7 +113,8 @@ class DecisionService:
             route, status = "blocked", "rejected_by_validator"
         elif credit == 0:
             route, status = "no_credit", "closed"
-        elif self._credited_by_others(tenant, dispute["dispute_id"], dispute["invoice"], target, credit) > 0:
+        elif self._credited_by_others(tenant, dispute["dispute_id"], dispute["invoice"],
+                                      target if remedy == "refund_duplicate_payment" else None, credit) > 0:
             # The engine's credit is the invoice's whole overcharge. Anything this or another dispute already
             # credited on the invoice was part of it: never pay it twice (same error reported via two channels).
             route, status = "already_credited", "closed"
