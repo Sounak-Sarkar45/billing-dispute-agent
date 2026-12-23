@@ -20,7 +20,7 @@ from bda.decisions.service import DecisionService, PolicyViolation
 
 log = logging.getLogger("bda.runner")
 PUBLIC = {"dispute.filed", "dispute.decided", "dispute.failed", "approval.requested", "approval.decided",
-          "credit.issued"}
+          "credit.issued", "customer.followup"}
 
 
 class Hub:
@@ -92,6 +92,9 @@ class Hub:
         elif link and kind == "approval.decided":
             fd.approval_decided(int(link["external_id"]), detail)
             self._note(tenant, dispute_id, "helpdesk.updated", {"ticket": int(link["external_id"]), "event": kind})
+        elif link and kind == "customer.followup":
+            fd.reply(int(link["external_id"]), detail["text"])
+            self._note(tenant, dispute_id, "helpdesk.updated", {"ticket": int(link["external_id"]), "event": kind})
         elif link and kind == "dispute.failed":
             fd.failed(int(link["external_id"]), detail.get("reason", "unknown"))
             self._note(tenant, dispute_id, "helpdesk.updated", {"ticket": int(link["external_id"]), "event": kind})
@@ -150,10 +153,29 @@ class Approvals:
                   "credit": res.get("credit"), "approval": {k: a[k] for k in ("approval_id", "dispute_id", "credit_minor",
                                                                               "reason", "root_cause", "subtype",
                                                                               "invoice_id")},
-                  "slack_user": slack_user}
+                  "slack_user": slack_user,
+                  "customer_followup": approval_followup(res["status"] == "approved", a["credit_minor"], res.get("credit"))}
         self.hub.emit(tenant, a["dispute_id"], "approval.decided", detail)
         if (res.get("credit") or {}).get("status") == "issued":
             self.hub.emit(tenant, a["dispute_id"], "credit.issued", {"credit": res["credit"], "approval_id": approval_id})
+
+
+def approval_followup(approved: bool, credit_minor: int, credit: dict | None) -> str:
+    """The customer's first reply said the credit was pending review; this tells them the outcome. Written by code
+    from the recorded decision, so it can only state what actually happened."""
+    amount = f"USD {credit_minor / 100:,.2f}"
+    ext = str((credit or {}).get("external_id") or "")
+    if approved and (credit or {}).get("status") == "issued":
+        how = ("refunded to the original payment method" if ext.startswith("re_")
+               else "issued as a credit note on your invoice")
+        body = f"Our billing team has approved the correction. A credit of {amount} has been {how}."
+    elif approved:
+        body = (f"Our billing team has approved the credit of {amount}. We will confirm here as soon as it has been "
+                f"applied to your account.")
+    else:
+        body = (f"Our billing team reviewed the credit of {amount} described in our earlier reply and did not approve "
+                f"it. A member of the team will contact you directly about this invoice.")
+    return f"Hello,\n\nAn update on your billing question. {body}\n\nBest regards,\nBilling Team"
 
 
 def already_credited_reply(src, invoice_id: str, action: dict, reply: str | None, note: str | None):

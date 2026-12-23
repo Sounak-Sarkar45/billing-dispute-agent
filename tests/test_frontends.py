@@ -241,6 +241,12 @@ def test_slack_approval_end_to_end(svc):
     k = kinds(svc, "tenant-a", did)
     assert "slack.approval_posted" in k and "approval.decided" in k and "credit.issued" in k
     assert json.loads(svc.outside.to("freshdesk.com")[-1]["body"]) == {"status": 4}       # ticket resolved
+    # the first reply said "pending review": the customer is told the outcome, everywhere
+    fd_reply = [c for c in svc.outside.to("freshdesk.com") if c["url"].endswith("/reply")][-1]
+    assert "has approved the correction" in fd_reply["body"] and "140.00" in fd_reply["body"]
+    cust = INPUTS["D-A04"]["customer"]
+    view = svc.client.get(f"/v1/widget/disputes/{did}", headers=widget_auth(cust)).json()
+    assert "has approved the correction" in view["followup"] and "credit note" in view["followup"]
 
 
 def test_slack_refuses_bad_signature_wrong_user_and_forged_value(svc):
@@ -273,6 +279,12 @@ def test_approval_in_console_updates_the_slack_card(svc):
     assert "Rejected" in svc.outside.to("chat.update")[-1]["body"]
     assert "Decided in console" in svc.outside.to("chat.postMessage")[-1]["body"]
     assert svc.writers["tenant-a"].calls == []
+    fd_reply = [x for x in svc.outside.to("freshdesk.com") if x["url"].endswith("/reply")][-1]
+    assert "did not approve" in fd_reply["body"]
+    staff = c.get(f"/v1/disputes/{did}").json()
+    assert "did not approve" in staff["followup"] and "has approved" not in staff["followup"]
+    view = c.get(f"/v1/widget/disputes/{did}", headers=widget_auth(INPUTS["D-A04"]["customer"])).json()
+    assert "did not approve" in view["followup"]
 
 
 # ---------------------------------------------------------------- support console
@@ -404,3 +416,36 @@ def test_demo_host_lists_every_customer_with_name_and_brand(svc):
     assert names == sorted(names, key=str.lower)
     page = svc.client.get("/demo/tenant-a").text
     assert "Seatwise" in page and "{{" not in page
+
+
+def test_missed_followups_catch_up_once(svc):
+    """Approvals decided before follow-ups existed: the catch-up script tells those customers once, marked late."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("smf", Path(__file__).resolve().parents[1] / "scripts/send_missed_followups.py")
+    smf = importlib.util.module_from_spec(spec); spec.loader.exec_module(smf)
+    did = file_rest(svc, "D-A04")
+    wait_done(svc, "tenant-a", did)
+    apr = svc.store.one("tenant-a", "SELECT * FROM approvals WHERE dispute_id=?", did)
+    c = svc.client
+    c.post("/console/login", json={"email": "ops@seatwise.test", "password": "correct horse"})
+    assert c.post(f"/v1/approvals/{apr['approval_id']}", headers={"X-BDA-Console": "1"}, json={
+        "approve": False, "expected_amount_minor": apr["credit_minor"],
+        "expected_decision_hash": apr["decision_hash"]}).status_code == 200
+    svc.hub.flush()
+    with svc.store.tx("tenant-a") as db:      # make it look like a decision recorded before this change
+        db.execute("UPDATE dispute_events SET detail = detail - 'customer_followup' "
+                   "WHERE tenant_id=? AND dispute_id=? AND kind='approval.decided'", ("tenant-a", did))
+    assert svc.client.get(f"/v1/widget/disputes/{did}", headers=widget_auth(INPUTS["D-A04"]["customer"])).json()["followup"] is None
+    assert smf.catch_up(svc.store, svc.hub, send=False) == 1           # dry run sends nothing
+    assert "customer.followup" not in kinds(svc, "tenant-a", did)
+    before = len([x for x in svc.outside.to("freshdesk.com") if x["url"].endswith("/reply")])
+    assert smf.catch_up(svc.store, svc.hub, send=True) == 1
+    svc.hub.flush()
+    replies = [x for x in svc.outside.to("freshdesk.com") if x["url"].endswith("/reply")]
+    assert len(replies) == before + 1 and "did not approve" in replies[-1]["body"]
+    view = svc.client.get(f"/v1/widget/disputes/{did}", headers=widget_auth(INPUTS["D-A04"]["customer"])).json()
+    assert "did not approve" in view["followup"]
+    ev = svc.store.one("tenant-a", "SELECT detail FROM dispute_events WHERE dispute_id=? AND kind='customer.followup'", did)
+    det = ev["detail"] if isinstance(ev["detail"], dict) else json.loads(ev["detail"])
+    assert det["late"] is True
+    assert smf.catch_up(svc.store, svc.hub, send=True) == 0           # never twice

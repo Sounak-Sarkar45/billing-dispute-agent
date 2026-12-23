@@ -4,7 +4,7 @@ Dispute lifecycle -> ticket lifecycle:
   dispute.filed       create a ticket (tags: tenant, dispute id; status Open)
   dispute.decided     private note with the decision, amount, root cause and the agents' internal note;
                       public reply with the customer reply; status Resolved, or Pending when awaiting approval
-  approval.decided    private note with who decided; status Resolved
+  approval.decided    private note with who decided; public reply telling the customer the outcome; status Resolved
   dispute.failed      private note; status stays Open for a person
 
 Auth: HTTP Basic with the API key as user name and "X" as password (Freshdesk convention).
@@ -83,7 +83,12 @@ class FreshdeskClient:
         if (decision.get("credit") or {}).get("external_id"):
             txt += f"<br><b>Credit issued:</b> {html.escape(decision['credit']['external_id'])}"
         self._req("POST", f"/tickets/{ticket_id}/notes", {"body": txt, "private": True})
+        if decision.get("customer_followup"):   # the first reply said "pending review": tell the customer the outcome
+            self.reply(ticket_id, decision["customer_followup"])
         self._req("PUT", f"/tickets/{ticket_id}", {"status": RESOLVED})
+
+    def reply(self, ticket_id: int, text: str) -> None:
+        self._req("POST", f"/tickets/{ticket_id}/reply", {"body": "<pre>" + html.escape(text[:4000]) + "</pre>"})
 
     def failed(self, ticket_id: int, reason: str) -> None:
         self._req("POST", f"/tickets/{ticket_id}/notes",

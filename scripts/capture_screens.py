@@ -23,6 +23,8 @@ SLUG = {"tenant-a": "seatwise", "tenant-b": "callgrid", "tenant-c": "annualis"}
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob("*.png"):        # one consistent set per run; nothing stale left behind
+        old.unlink()
     creds = json.loads((ROOT / ".frontends_credentials.json").read_text())
     cases = json.loads((ROOT / "data/synthetic/disputes/showcase_set.json").read_text())
     maps = {t: json.loads((ROOT / f"data/stripe/{t}_map.json").read_text()) for t in SLUG}
@@ -47,10 +49,16 @@ def main():
             page.get_by_role("button", name="Sign in").click()
             items = page.get_by_role("list", name="Disputes").get_by_role("button")
             items.first.wait_for(timeout=20000)
+            page.get_by_role("heading", name="Timeline").wait_for(timeout=15000)   # first dispute's detail loaded
+            page.wait_for_timeout(300)
             shot(page, f"{t}_console_list")
             page.get_by_role("button", name="Waiting for approval").click()
-            page.wait_for_timeout(800)
-            shot(page, f"{t}_console_waiting")
+            page.wait_for_timeout(1000)
+            if items.count():                    # only worth a picture when something is waiting
+                page.get_by_role("heading", name="Timeline").wait_for(timeout=15000)
+                shot(page, f"{t}_console_waiting")
+            else:
+                print("   (approval queue empty: no screenshot)")
             page.get_by_role("button", name="All", exact=True).click()
             items.first.wait_for(timeout=20000)
             for c in (c for c in cases if c["tenant"] == t):
@@ -72,7 +80,9 @@ def main():
                     note.click()
                     note.scroll_into_view_if_needed()
                     shot(page, f"{sid}_console_note")
-                page.get_by_role("heading", name="Timeline").scroll_into_view_if_needed()
+                # long pages (approval cases) leave the timeline below the fold unless it is put at the top
+                page.get_by_role("heading", name="Timeline").evaluate("e => e.scrollIntoView({block: 'start'})")
+                page.wait_for_timeout(300)
                 shot(page, f"{sid}_console_timeline")
             ctx.close()
             for c in (c for c in cases if c["tenant"] == t and c["front_end"] == "widget"):

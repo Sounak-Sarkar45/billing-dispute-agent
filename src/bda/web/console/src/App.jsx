@@ -11,7 +11,7 @@ const REASON = { above_approval_limit: "Above your approval limit", outside_refu
 const EVENT = {
   "dispute.filed": "Dispute filed", "agents.started": "Agents started", "agents.finished": "Agents finished",
   "dispute.decided": "Decision recorded", "dispute.failed": "Could not resolve automatically",
-  "approval.requested": "Approval requested", "approval.decided": "Approval decided", "credit.issued": "Credit issued in Stripe",
+  "approval.requested": "Approval requested", "approval.decided": "Approval decided", "credit.issued": "Credit issued in Stripe", "customer.followup": "Follow-up sent to the customer",
   "helpdesk.ticket_created": "Helpdesk ticket created", "helpdesk.updated": "Helpdesk ticket updated",
   "slack.approval_posted": "Approval card posted in Slack", "slack.card_updated": "Slack card updated",
   "webhooks.sent": "Webhooks delivered", "alert.repeated_error": "Repeated error alert",
@@ -150,6 +150,7 @@ function Detail({ id, me, onChanged }) {
         <blockquote>{ds.message}</blockquote>
       </section>}
 
+      {d.followup && <section><h3>Follow-up sent to the customer</h3><pre className="doc">{d.followup}</pre></section>}
       {result?.customer_reply && <section><h3>Reply sent to the customer</h3><pre className="doc">{result.customer_reply}</pre></section>}
       {result?.internal_note && <details><summary>Internal note from the agents</summary><pre className="doc">{result.internal_note}</pre></details>}
 

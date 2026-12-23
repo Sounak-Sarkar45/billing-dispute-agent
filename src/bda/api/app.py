@@ -192,6 +192,10 @@ def create_app(store, sources: dict, settings: Settings, decisions=None, runner=
         if not d and not dec:
             raise not_found("dispute")
         out = {"dispute": d, "decision": dec}
+        fu = store.one(tenant, "SELECT detail FROM dispute_events WHERE tenant_id=? AND dispute_id=? AND kind IN "
+                       "('approval.decided','customer.followup') ORDER BY event_id DESC LIMIT 1", tenant, dispute_id)
+        fu_detail = ((json.loads(fu["detail"]) if isinstance(fu["detail"], str) else fu["detail"]) if fu else {}) or {}
+        followup = fu_detail.get("customer_followup") or fu_detail.get("text")
         if d:
             r = store.one(tenant, "SELECT session_id, stop_reason, resolution, customer_reply, internal_note, validator, "
                           "decision_action, grader, cost_cents, elapsed_s, tokens FROM dispute_results WHERE tenant_id=? "
@@ -202,12 +206,13 @@ def create_app(store, sources: dict, settings: Settings, decisions=None, runner=
                                           "dispute_id=? ORDER BY event_id", tenant, dispute_id)
                 out["links"] = store.all(tenant, "SELECT system, external_id, detail FROM external_links WHERE "
                                          "tenant_id=? AND dispute_id=?", tenant, dispute_id)
+                out["followup"] = followup
                 out["approval"] = store.one(tenant, "SELECT approval_id, credit_minor, reason, status, decided_by, "
                                             "decided_at, decision_hash FROM approvals WHERE tenant_id=? AND dispute_id=? "
                                             "ORDER BY created_at DESC LIMIT 1", tenant, dispute_id)
             else:   # the customer sees status and the reply written for them; nothing internal
                 out = {"dispute": {k: d[k] for k in ("dispute_id", "invoice_id", "subject", "status", "created_at")},
-                       "reply": (r or {}).get("customer_reply"),
+                       "reply": (r or {}).get("customer_reply"), "followup": followup,
                        "outcome": ({"decision": dec["decision"], "credit_minor": dec["credit_minor"],
                                     "status": dec["status"]} if dec else None)}
         return out

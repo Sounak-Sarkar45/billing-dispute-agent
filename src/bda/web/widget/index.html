@@ -129,7 +129,8 @@
         var o = d.outcome || {}, kids = [];
         if (o.credit_minor > 0 && (o.status === "credited" || o.status === "approved")) kids.push(el("p", {}, ["Credit issued ", el("br"), el("span", { class: "credit", text: money(o.credit_minor) })]));
         else if (o.credit_minor > 0 && o.status === "awaiting_approval") kids.push(el("p", { text: "We found an error. A credit of " + money(o.credit_minor) + " is with our billing team for approval." }));
-        if (d.reply) kids.push(el("div", { class: "reply", text: d.reply }));
+        if (d.followup) kids.push(el("div", { class: "reply", text: d.followup }));
+        if (d.reply) kids.push(el("p", { class: "muted", text: d.followup ? "Our first reply:" : "" }), el("div", { class: "reply", text: d.reply }));
         nodes.push(el("div", { class: "status ok" }, kids));
       }
       render(nodes);
