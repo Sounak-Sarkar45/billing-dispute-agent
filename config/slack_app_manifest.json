@@ -1,0 +1,22 @@
+{
+  "display_information": {
+    "name": "Dispute Approvals",
+    "description": "Approve or reject billing credits that need a person.",
+    "background_color": "#2e6a55"
+  },
+  "features": {
+    "bot_user": { "display_name": "Dispute Approvals", "always_online": false }
+  },
+  "oauth_config": {
+    "scopes": { "bot": ["chat:write"] }
+  },
+  "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://bda-api-2qhub6z6ea-el.a.run.app/slack/interactions"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false
+  }
+}
