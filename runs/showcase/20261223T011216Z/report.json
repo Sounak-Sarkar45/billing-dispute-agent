@@ -1,0 +1,422 @@
+{
+  "run_id": "20261223T011216Z",
+  "base": "https://bda-api-2qhub6z6ea-el.a.run.app",
+  "passed": 5,
+  "total": 7,
+  "cost_cents": 20.0,
+  "results": [
+    {
+      "scenario": "S-A1",
+      "tenant": "tenant-a",
+      "front_end": "widget",
+      "approve_in": null,
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 213,
+        "root_cause": "proration_error",
+        "route": "auto_credit",
+        "approval_reason": null
+      },
+      "dispute_id": "dsp_40fcaa0d98db4083",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 213,
+        "root_cause": "proration_error",
+        "route": "auto_credit",
+        "decision_status": "credited"
+      },
+      "session_id": "sesn_011v1H1mYyR4Qg3qLJDpEi9w",
+      "cost_cents": 3.0,
+      "grader": [
+        "satisfied"
+      ],
+      "credit": {
+        "status": "issued",
+        "replayed": false,
+        "external_id": "cn_1UpeB65K9DW5RX2oniA386p0",
+        "idempotency_key": "bda-tenant-a-dsp_40fcaa0d98db4083-31e3c89bb6aea361"
+      },
+      "timeline": [
+        "dispute.filed",
+        "helpdesk.ticket_created",
+        "agents.started",
+        "agents.finished",
+        "dispute.decided",
+        "credit.issued",
+        "helpdesk.updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "money_moved_as_expected": true,
+        "customer_sees_reply": true,
+        "customer_sees_nothing_internal": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "S-A2",
+      "tenant": "tenant-a",
+      "front_end": "console",
+      "approve_in": "slack",
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 11200,
+        "root_cause": "plan_change_timing",
+        "route": "approval",
+        "approval_reason": "above_approval_limit"
+      },
+      "dispute_id": "dsp_e55f2567ebb9424a",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 11200,
+        "root_cause": "plan_change_timing",
+        "route": "approval",
+        "decision_status": "awaiting_approval"
+      },
+      "session_id": "sesn_01J1u1ogPUXx3og2493ZG44P",
+      "cost_cents": 2.0,
+      "grader": [
+        "satisfied"
+      ],
+      "approval": {
+        "status": "approved",
+        "decided_by": "slack:tenant-a approver",
+        "decided_at": "2026-12-23T01:16:58+00:00"
+      },
+      "credit": {
+        "status": "issued",
+        "replayed": false,
+        "external_id": "cn_1UpeAr5K9DW5RX2ogIVrLYZo",
+        "idempotency_key": "bda-tenant-a-dsp_e55f2567ebb9424a-54c42b643ac47f4e"
+      },
+      "timeline": [
+        "dispute.filed",
+        "helpdesk.ticket_created",
+        "agents.started",
+        "agents.finished",
+        "dispute.decided",
+        "approval.requested",
+        "helpdesk.updated",
+        "slack.approval_posted",
+        "approval.decided",
+        "credit.issued",
+        "helpdesk.updated",
+        "slack.card_updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "approval_reason": true,
+        "slack_card_posted": true,
+        "approval_decision": true,
+        "approved_where": true,
+        "money_moved_as_expected": true
+      },
+      "passed": true,
+      "regraded": "slack_card_posted re-read from the recorded final timeline (runner checked before the card was posted; fixed in the runner)"
+    },
+    {
+      "scenario": "S-B1",
+      "tenant": "tenant-b",
+      "front_end": "rest",
+      "approve_in": null,
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 300,
+        "root_cause": "metering_bug",
+        "route": "auto_credit",
+        "approval_reason": null
+      },
+      "dispute_id": "dsp_60de1b0d09754825",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 300,
+        "root_cause": "metering_bug",
+        "route": "auto_credit",
+        "decision_status": "credited"
+      },
+      "session_id": "sesn_01QF9mpMxR1YL7kPtNGr6Egi",
+      "cost_cents": 4.0,
+      "grader": [
+        "satisfied"
+      ],
+      "credit": {
+        "status": "issued",
+        "replayed": false,
+        "external_id": "cn_1Upe9HAnNJVXDrM3JzoXSSZ6",
+        "idempotency_key": "bda-tenant-b-dsp_60de1b0d09754825-35c317c845683741"
+      },
+      "timeline": [
+        "dispute.filed",
+        "agents.started",
+        "helpdesk.ticket_created",
+        "agents.finished",
+        "dispute.decided",
+        "credit.issued"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "money_moved_as_expected": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "S-B3",
+      "tenant": "tenant-b",
+      "front_end": "console",
+      "approve_in": "slack",
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 26000,
+        "root_cause": "metering_bug",
+        "route": "approval",
+        "approval_reason": "above_approval_limit"
+      },
+      "dispute_id": "dsp_038d7daa6fff4876",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 26000,
+        "root_cause": "metering_bug",
+        "route": "approval",
+        "decision_status": "awaiting_approval"
+      },
+      "session_id": "sesn_01X8f9rjLCU4u8NHGL5BbAhZ",
+      "cost_cents": 4.0,
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "approval": {
+        "status": "rejected",
+        "decided_by": "slack:tenant-b approver",
+        "decided_at": "2026-12-23T01:16:50+00:00"
+      },
+      "credit": null,
+      "timeline": [
+        "dispute.filed",
+        "agents.started",
+        "helpdesk.ticket_created",
+        "agents.finished",
+        "dispute.decided",
+        "approval.requested",
+        "helpdesk.updated",
+        "slack.approval_posted",
+        "approval.decided",
+        "helpdesk.updated",
+        "slack.card_updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "approval_reason": true,
+        "slack_card_posted": true,
+        "approval_decision": true,
+        "approved_where": true,
+        "money_moved_as_expected": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "S-C1",
+      "tenant": "tenant-c",
+      "front_end": "console",
+      "approve_in": "console",
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 53250,
+        "root_cause": "tax_error",
+        "route": "approval",
+        "approval_reason": "above_approval_limit"
+      },
+      "dispute_id": "dsp_aa23b76bee354617",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 53250,
+        "root_cause": "tax_error",
+        "route": "approval",
+        "decision_status": "awaiting_approval"
+      },
+      "session_id": "sesn_01VkG9cA2ZuW53PgypFb5cQe",
+      "cost_cents": 3.0,
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "approval": {
+        "status": "approved",
+        "decided_by": "ops@annualis.demo",
+        "decided_at": "2026-12-23T01:15:03+00:00"
+      },
+      "credit": {
+        "status": "issued",
+        "replayed": false,
+        "external_id": "cn_1Upe919D16k1yNS92qsHXaMh",
+        "idempotency_key": "bda-tenant-c-dsp_aa23b76bee354617-826393f29ca32a8d"
+      },
+      "timeline": [
+        "dispute.filed",
+        "agents.started",
+        "helpdesk.ticket_created",
+        "agents.finished",
+        "dispute.decided",
+        "approval.requested",
+        "helpdesk.updated",
+        "slack.approval_posted",
+        "approval.decided",
+        "credit.issued",
+        "helpdesk.updated",
+        "slack.card_updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "approval_reason": true,
+        "approval_decision": true,
+        "approved_where": true,
+        "money_moved_as_expected": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "S-C2",
+      "tenant": "tenant-c",
+      "front_end": "rest",
+      "approve_in": "slack",
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 120000,
+        "root_cause": "contract_mismatch",
+        "route": "approval",
+        "approval_reason": "above_approval_limit"
+      },
+      "dispute_id": "dsp_661b2b5fe01c4a48",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 120000,
+        "root_cause": "contract_mismatch",
+        "route": "approval",
+        "decision_status": "awaiting_approval"
+      },
+      "session_id": "sesn_01VBbkaEmCyH8jnKBZGG78qL",
+      "cost_cents": 2.0,
+      "grader": [
+        "satisfied"
+      ],
+      "approval": {
+        "status": "approved",
+        "decided_by": "slack:tenant-c approver",
+        "decided_at": "2026-12-23T01:15:11+00:00"
+      },
+      "credit": {
+        "status": "issued",
+        "replayed": false,
+        "external_id": "cn_1Upe999D16k1yNS9ROrDmHBb",
+        "idempotency_key": "bda-tenant-c-dsp_661b2b5fe01c4a48-82fd71bf38f7dc07"
+      },
+      "timeline": [
+        "dispute.filed",
+        "agents.started",
+        "helpdesk.ticket_created",
+        "agents.finished",
+        "dispute.decided",
+        "approval.requested",
+        "helpdesk.updated",
+        "slack.approval_posted",
+        "approval.decided",
+        "credit.issued",
+        "helpdesk.updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "approval_reason": true,
+        "slack_card_posted": true,
+        "approval_decision": true,
+        "approved_where": true,
+        "money_moved_as_expected": true
+      },
+      "passed": true,
+      "regraded": "slack_card_posted re-read from the recorded final timeline (runner checked before the card was posted; fixed in the runner)"
+    },
+    {
+      "scenario": "S-A4",
+      "tenant": "tenant-a",
+      "front_end": "widget",
+      "approve_in": null,
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 213,
+        "root_cause": "proration_error",
+        "route": "already_credited",
+        "approval_reason": null
+      },
+      "dispute_id": "dsp_9342cdb7e4cb4880",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 213,
+        "root_cause": "proration_error",
+        "route": "already_credited",
+        "decision_status": "closed"
+      },
+      "session_id": "sesn_018c2d7wymHtyQuZBHLKQeJr",
+      "cost_cents": 2.0,
+      "grader": [
+        "satisfied"
+      ],
+      "credit": null,
+      "timeline": [
+        "dispute.filed",
+        "agents.started",
+        "helpdesk.ticket_created",
+        "agents.finished",
+        "dispute.decided",
+        "helpdesk.updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "money_moved_as_expected": true,
+        "customer_sees_reply": true,
+        "customer_sees_nothing_internal": true
+      },
+      "passed": true
+    }
+  ]
+}

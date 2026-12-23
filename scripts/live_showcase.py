@@ -180,7 +180,6 @@ def main() -> int:
             elif case.get("approve_in") == "slack":
                 print(f"\n>>> {cid}: in Slack #billing-approvals, click {want.upper()} on the card for {did} "
                       f"(USD {approval['credit_minor'] / 100:,.2f}). Waiting up to {a.slack_wait_min} min...\n")
-                checks["slack_card_posted"] = any(e["kind"] == "slack.approval_posted" for e in x.get("events", []))
             t0 = time.time()
             while time.time() - t0 < a.slack_wait_min * 60:
                 x = detail(t, did)
@@ -190,6 +189,8 @@ def main() -> int:
             ap_ = x.get("approval") or {}
             checks["approval_decision"] = ap_.get("status") == ("approved" if want == "approve" else "rejected")
             checks["approved_where"] = (case["approve_in"] == "slack") == str(ap_.get("decided_by", "")).startswith("slack:")
+            if case.get("approve_in") == "slack":   # read after the wait: the card is posted asynchronously
+                checks["slack_card_posted"] = any(e["kind"] == "slack.approval_posted" for e in x.get("events", []))
             rec["approval"] = {k: ap_.get(k) for k in ("status", "decided_by", "decided_at")}
             time.sleep(5)
             x = detail(t, did)
