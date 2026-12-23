@@ -156,6 +156,24 @@ class Approvals:
             self.hub.emit(tenant, a["dispute_id"], "credit.issued", {"credit": res["credit"], "approval_id": approval_id})
 
 
+def already_credited_reply(src, invoice_id: str, action: dict, reply: str | None, note: str | None):
+    """Deterministic customer reply for an invoice whose error was already credited; the agents' draft is kept in
+    the internal note for the record."""
+    try:
+        number = src.invoice(invoice_id).get("number") or invoice_id
+    except Exception:
+        number = invoice_id
+    amount = f"{(action.get('credit_minor') or 0) / 100:,.2f}"
+    text = (f"Hello,\n\nThank you for following up on invoice {number}. We checked it again and the error you "
+            f"describe was already corrected when it was first raised: a credit of USD {amount} has been applied to "
+            f"this invoice. That credit covers this request too, so no further credit is due and nothing else is "
+            f"needed from you.\n\nIf you see a different problem on this invoice, reply here and tell us what looks "
+            f"wrong.\n\nBest regards,\nBilling Team")
+    note = ((note or "") + "\n\n---\nCustomer reply replaced by the decision service: the invoice was already "
+            "credited, so the agents' draft (below) would have read as a second credit.\n\n" + (reply or "(no draft)"))
+    return text, note
+
+
 class DisputeRunner:
     """Runs filed disputes in worker threads. The agent call is injected (`run_agents`), so the same runner drives
     the real orchestrator in production and a recorded agent result in the integration tests."""
@@ -193,6 +211,10 @@ class DisputeRunner:
                 reply = (out / "customer_reply.md").read_text() if (out / "customer_reply.md").exists() else None
                 note = (out / "internal_note.md").read_text() if (out / "internal_note.md").exists() else None
             res, action = summary.get("resolution"), summary.get("decision_action") or {}
+            if action.get("route") == "already_credited":
+                # The agents wrote their reply before the decision service found the invoice already credited
+                # (the same error reported again). Customers must not read that as a second credit.
+                reply, note = already_credited_reply(self.sources[tenant], rec["invoice"], action, reply, note)
             usage = summary.get("usage") or {}
             cost = (usage.get("list_cost") or {}).get("amount")
             grader = [e.get("result") for e in summary.get("outcome_evaluations") or []]

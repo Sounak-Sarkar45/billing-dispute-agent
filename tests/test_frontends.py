@@ -382,3 +382,25 @@ def test_same_agent_and_tenants_across_front_ends(svc):
                     for i in (rest, con, wid))
     assert routes == ["already_credited", "already_credited", "auto_credit"]
     assert len(svc.writers["tenant-a"].calls) == 1          # one billing error, three channels: paid once
+    # the repeat disputes must not tell the customer about a (second) credit being applied
+    for did in (rest, con, wid):
+        route = svc.store.one("tenant-a", "SELECT route FROM decisions WHERE dispute_id=?", did)["route"]
+        r = svc.store.one("tenant-a", "SELECT customer_reply, internal_note FROM dispute_results WHERE dispute_id=?", did)
+        if route == "already_credited":
+            assert "already corrected" in r["customer_reply"] and "no further credit" in r["customer_reply"]
+            assert "replaced by the decision service" in r["internal_note"]
+            view = c.get(f"/v1/widget/disputes/{did}", headers=widget_auth(d["customer"])).json()
+            assert "already corrected" in view["reply"]
+        else:
+            assert "already corrected" not in (r["customer_reply"] or "")
+
+
+def test_demo_host_lists_every_customer_with_name_and_brand(svc):
+    """The demo page's customer menu must include every customer (the showcase customers were cut off at 12)."""
+    got = svc.client.get("/demo/tenant-a/customers").json()["customers"]
+    ids = {c["id"] for c in SRC["tenant-a"].customers()}
+    assert {c["id"] for c in got} == ids and len(got) == len(ids)
+    names = [c["name"] or c["id"] for c in got]
+    assert names == sorted(names, key=str.lower)
+    page = svc.client.get("/demo/tenant-a").text
+    assert "Seatwise" in page and "{{" not in page

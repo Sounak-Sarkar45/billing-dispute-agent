@@ -458,7 +458,8 @@ def create_app(store, sources: dict, settings: Settings, decisions=None, runner=
     def demo_customers(tenant: str):
         if tenant not in settings.demo_widget_keys:
             raise not_found("page")
-        return {"customers": [{"id": x["id"], "name": x.get("name")} for x in sources[tenant].customers()][:12]}
+        rows = [{"id": x["id"], "name": x.get("name")} for x in sources[tenant].customers()]
+        return {"customers": sorted(rows, key=lambda r: (r["name"] or r["id"]).lower())}
 
     @app.get("/")
     def root():
