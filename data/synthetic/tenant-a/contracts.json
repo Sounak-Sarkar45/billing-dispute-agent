@@ -130,5 +130,38 @@
       "Downgrades take effect at the next renewal (1st of the next month).",
       "Monthly invoices are issued on the 1st, billed in advance."
     ]
+  },
+  {
+    "id": "ctr_syn_a_0013",
+    "customer": "cus_syn_a_0013",
+    "terms": [
+      "Seat additions and upgrades take effect immediately, prorated daily and invoiced immediately.",
+      "Proration = monthly amount x remaining_days / days_in_billing_month, rounded half-up to the cent.",
+      "Seat removals take effect on the next monthly invoice; no refund for the current month.",
+      "Downgrades take effect at the next renewal (1st of the next month).",
+      "Monthly invoices are issued on the 1st, billed in advance."
+    ]
+  },
+  {
+    "id": "ctr_syn_a_0014",
+    "customer": "cus_syn_a_0014",
+    "terms": [
+      "Seat additions and upgrades take effect immediately, prorated daily and invoiced immediately.",
+      "Proration = monthly amount x remaining_days / days_in_billing_month, rounded half-up to the cent.",
+      "Seat removals take effect on the next monthly invoice; no refund for the current month.",
+      "Downgrades take effect at the next renewal (1st of the next month).",
+      "Monthly invoices are issued on the 1st, billed in advance."
+    ]
+  },
+  {
+    "id": "ctr_syn_a_0015",
+    "customer": "cus_syn_a_0015",
+    "terms": [
+      "Seat additions and upgrades take effect immediately, prorated daily and invoiced immediately.",
+      "Proration = monthly amount x remaining_days / days_in_billing_month, rounded half-up to the cent.",
+      "Seat removals take effect on the next monthly invoice; no refund for the current month.",
+      "Downgrades take effect at the next renewal (1st of the next month).",
+      "Monthly invoices are issued on the 1st, billed in advance."
+    ]
   }
 ]

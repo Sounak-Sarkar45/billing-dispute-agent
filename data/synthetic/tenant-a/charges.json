@@ -736,5 +736,203 @@
     },
     "refunded": false,
     "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0042",
+    "customer": "cus_syn_a_0013",
+    "invoice": "in_syn_a_0041",
+    "amount": 15000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-10-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "visa",
+        "last4": "4242"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0043",
+    "customer": "cus_syn_a_0013",
+    "invoice": "in_syn_a_0042",
+    "amount": 15000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-11-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "visa",
+        "last4": "4242"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0044",
+    "customer": "cus_syn_a_0013",
+    "invoice": "in_syn_a_0043",
+    "amount": 15000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-12-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "visa",
+        "last4": "4242"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0045",
+    "customer": "cus_syn_a_0013",
+    "invoice": "in_syn_a_0044",
+    "amount": 6600,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-12-10",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "visa",
+        "last4": "4242"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0046",
+    "customer": "cus_syn_a_0014",
+    "invoice": "in_syn_a_0045",
+    "amount": 16000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-10-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "discover",
+        "last4": "1117"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0047",
+    "customer": "cus_syn_a_0014",
+    "invoice": "in_syn_a_0046",
+    "amount": 16000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-11-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "discover",
+        "last4": "1117"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0048",
+    "customer": "cus_syn_a_0014",
+    "invoice": "in_syn_a_0047",
+    "amount": 16000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-12-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "discover",
+        "last4": "1117"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0049",
+    "customer": "cus_syn_a_0015",
+    "invoice": "in_syn_a_0048",
+    "amount": 25000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-10-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "amex",
+        "last4": "8431"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0050",
+    "customer": "cus_syn_a_0015",
+    "invoice": "in_syn_a_0049",
+    "amount": 25000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-11-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "amex",
+        "last4": "8431"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0051",
+    "customer": "cus_syn_a_0015",
+    "invoice": "in_syn_a_0050",
+    "amount": 30000,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-12-01",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "amex",
+        "last4": "8431"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
+  },
+  {
+    "id": "ch_syn_a_0052",
+    "customer": "cus_syn_a_0015",
+    "invoice": "in_syn_a_0051",
+    "amount": 1833,
+    "currency": "usd",
+    "status": "succeeded",
+    "created": "2026-11-20",
+    "payment_method_details": {
+      "type": "card",
+      "card": {
+        "brand": "amex",
+        "last4": "8431"
+      }
+    },
+    "refunded": false,
+    "amount_refunded": 0
   }
 ]

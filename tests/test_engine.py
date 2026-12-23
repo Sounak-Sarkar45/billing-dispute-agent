@@ -31,7 +31,9 @@ def test_engine_reproduces_gold(g):
 
 
 def test_no_findings_on_undisputed_invoices():
-    disputed = {INPUTS[g["dispute_id"]]["invoice"] for g in GOLD if g["credit_minor"]}
+    showcase = json.loads((ROOT / "gold/showcase_gold.json").read_text())
+    disputed = ({INPUTS[g["dispute_id"]]["invoice"] for g in GOLD if g["credit_minor"]}
+                | {g["invoice"] for g in showcase if g["credit_minor"]})
     for t, src in SRC.items():
         for inv_id in src._invoices:
             dg = diagnose_invoice(src, inv_id)

@@ -218,5 +218,93 @@
     "metadata": {
       "region": "us"
     }
+  },
+  {
+    "id": "cus_syn_b_0011",
+    "name": "Lattice Freight",
+    "email": "billing@latticefreight.example.com",
+    "address": {
+      "country": "US",
+      "state": "TX"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0012",
+    "name": "Mosaic Learning",
+    "email": "billing@mosaiclearning.example.com",
+    "address": {
+      "country": "US",
+      "state": "WA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
+  },
+  {
+    "id": "cus_syn_b_0013",
+    "name": "Summit Payroll",
+    "email": "billing@summitpayroll.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {
+      "region": "eu"
+    }
+  },
+  {
+    "id": "cus_syn_b_0014",
+    "name": "Nimbus Media",
+    "email": "billing@nimbusmedia.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {
+      "region": "us"
+    }
   }
 ]

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seatwise billing (demo host app)</title>
+<title>{{NAME}} billing (demo host app)</title>
 <style>
-  :root { --brand: #3a4fb8; --ink: #1c2130; --grey: #6a7180; --rule: #e1e4ea; --bg: #f4f5f8; }
+  :root { --brand: {{ACCENT}}; --ink: #1c2130; --grey: #6a7180; --rule: #e1e4ea; --bg: #f4f5f8; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .demo { background: #fff6d8; border-bottom: 1px solid #ecd98f; padding: 8px 16px; font-size: 13px; }
@@ -26,9 +26,9 @@
 </style>
 </head>
 <body>
-<div class="demo">Demo host application. Seatwise is a fictional SaaS company (tenant <code>{{TENANT}}</code>) used to show the in-app billing widget. Its "signed-in customer" is chosen below; in a real product it is whoever is logged in, and the token comes from the product's own backend.</div>
+<div class="demo">Demo host application. {{NAME}} is a fictional SaaS company (tenant <code>{{TENANT}}</code>) used to show the in-app billing widget. Its "signed-in customer" is chosen below; in a real product it is whoever is logged in, and the token comes from the product's own backend.</div>
 <header>
-  <span class="logo">Seatwise</span>
+  <span class="logo">{{NAME}}</span>
   <nav><a href="#">Workspace</a><a href="#">Members</a><a class="on" href="#">Billing</a></nav>
   <label class="as">Signed in as <select id="who" aria-label="Signed-in customer (demo)"></select></label>
 </header>
@@ -36,7 +36,7 @@
   <h1>Billing</h1>
   <section>
     <h2>Your plan</h2>
-    <dl id="plan"><dt>Customer</dt><dd id="cname">…</dd><dt>Billing</dt><dd>Per seat, monthly in advance</dd></dl>
+    <dl id="plan"><dt>Customer</dt><dd id="cname">…</dd><dt>Billing</dt><dd>{{PLAN}}</dd></dl>
   </section>
   <section>
     <div id="billing-help"></div>
@@ -60,7 +60,7 @@
     s.dataset.target = "#billing-help";
     s.dataset.tenant = tenant;
     s.dataset.tokenUrl = "/demo/" + tenant + "/token";
-    s.dataset.accent = "#3a4fb8";
+    s.dataset.accent = "{{ACCENT}}";
     document.body.appendChild(s);
   });
 </script>

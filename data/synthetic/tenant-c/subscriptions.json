@@ -130,5 +130,57 @@
       }
     ],
     "history": []
+  },
+  {
+    "id": "sub_syn_c_0009",
+    "customer": "cus_syn_c_0009",
+    "status": "active",
+    "start_date": "2025-12-01",
+    "items": [
+      {
+        "price": "price_syn_c_0001",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0010",
+    "customer": "cus_syn_c_0010",
+    "status": "active",
+    "start_date": "2025-12-01",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0011",
+    "customer": "cus_syn_c_0011",
+    "status": "active",
+    "start_date": "2025-12-01",
+    "items": [
+      {
+        "price": "price_syn_c_0001",
+        "quantity": 1
+      }
+    ],
+    "history": []
+  },
+  {
+    "id": "sub_syn_c_0012",
+    "customer": "cus_syn_c_0012",
+    "status": "active",
+    "start_date": "2025-12-01",
+    "items": [
+      {
+        "price": "price_syn_c_0002",
+        "quantity": 1
+      }
+    ],
+    "history": []
   }
 ]

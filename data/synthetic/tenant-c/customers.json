@@ -158,5 +158,85 @@
       }
     },
     "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0009",
+    "name": "Hudson Literacy Trust",
+    "email": "billing@hudsonliteracytrust.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "exempt",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0010",
+    "name": "Pacific Grid Analytics",
+    "email": "billing@pacificgridanalytics.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0011",
+    "name": "Empire Logistics Group",
+    "email": "billing@empirelogisticsgroup.example.com",
+    "address": {
+      "country": "US",
+      "state": "NY"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "1881"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_c_0012",
+    "name": "Golden Gate Ventures",
+    "email": "billing@goldengateventures.example.com",
+    "address": {
+      "country": "US",
+      "state": "CA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
   }
 ]

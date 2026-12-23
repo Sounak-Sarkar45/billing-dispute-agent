@@ -7,8 +7,8 @@ Reads NEON_DATABASE_URL (owner) and FRESHDESK_DOMAIN / SLACK_APPROVALS_CHANNEL /
   4. Creates per tenant: a REST caller key and an approver key, and two desk accounts (approver, support).
      The plain values are written once to .frontends_credentials.json (git-ignored); the database stores
      only SHA-256 of keys and scrypt hashes of passwords. Existing keys and accounts are kept.
-  5. Creates tenant-a's widget signing key for the demo host app: the public key goes to the database, the
-     private key to .env (DEMO_WIDGET_KEY_TENANT_A), as a tenant's own backend would hold it.
+  5. Creates each tenant's widget signing key for its demo host page: the public key goes to the database, the
+     private key to .env (DEMO_WIDGET_KEY_TENANT_{A,B,C}), as a tenant's own backend would hold it.
   6. Writes BDA_SERVER_SECRET to .env if missing.
   7. Registers Slack approvers from SLACK_APPROVER_IDS ("tenant-a:U123,tenant-b:U123,...") when set.
 
@@ -111,15 +111,17 @@ def main() -> int:
         os.chmod(CREDS, 0o600)
         print(f"API keys: {len(creds['api_keys'])}, desk accounts: {len(creds['desk_accounts'])} -> {CREDS.name} (git-ignored)")
 
-        # 5 widget key for the demo host app
-        if not env.get("DEMO_WIDGET_KEY_TENANT_A"):
-            priv, pub = auth.new_widget_keypair()
-            kid = "wk_seatwise_" + secrets.token_hex(4)
-            c.execute("INSERT INTO widget_keys (key_id, tenant_id, public_key) VALUES (%s,'tenant-a',%s)", (kid, pub))
-            set_env("DEMO_WIDGET_KEY_TENANT_A", f"{kid}:{priv}")
-            print(f"widget key {kid}: public key stored, private key in .env")
-        else:
-            print("widget key: kept")
+        # 5 widget keys for the demo host pages (one per tenant)
+        for t, (_, slug) in TENANTS.items():
+            var = f"DEMO_WIDGET_KEY_TENANT_{t[-1].upper()}"
+            if not env.get(var):
+                priv, pub = auth.new_widget_keypair()
+                kid = f"wk_{slug}_" + secrets.token_hex(4)
+                c.execute("INSERT INTO widget_keys (key_id, tenant_id, public_key) VALUES (%s,%s,%s)", (kid, t, pub))
+                set_env(var, f"{kid}:{priv}")
+                print(f"widget key {kid} ({t}): public key stored, private key in .env")
+            else:
+                print(f"widget key ({t}): kept")
 
         # 7 Slack approvers
         for pair in filter(None, (env.get("SLACK_APPROVER_IDS") or "").split(",")):

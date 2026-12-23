@@ -238,5 +238,65 @@
       }
     },
     "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0013",
+    "name": "Copperleaf Design",
+    "email": "billing@copperleafdesign.example.com",
+    "address": {
+      "country": "US",
+      "state": "OR"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "visa",
+          "last4": "4242"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0014",
+    "name": "Brightwater Clinics",
+    "email": "billing@brightwaterclinics.example.com",
+    "address": {
+      "country": "US",
+      "state": "MA"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "discover",
+          "last4": "1117"
+        }
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "cus_syn_a_0015",
+    "name": "Redwood Robotics",
+    "email": "billing@redwoodrobotics.example.com",
+    "address": {
+      "country": "US",
+      "state": "CO"
+    },
+    "tax_exempt": "none",
+    "invoice_settings": {
+      "default_payment_method": {
+        "type": "card",
+        "card": {
+          "brand": "amex",
+          "last4": "8431"
+        }
+      }
+    },
+    "metadata": {}
   }
 ]

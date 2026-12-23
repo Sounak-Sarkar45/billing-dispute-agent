@@ -7,7 +7,7 @@ Everything secret comes from the environment (Secret Manager on Cloud Run):
   STRIPE_READ_TENANT_{A,B,C} / STRIPE_WRITE_TENANT_{A,B,C}
   FRESHDESK_API_KEY          helpdesk (key reference "fd_main" in tenant_settings)
   SLACK_BOT_TOKEN, SLACK_SIGNING_SECRET
-  DEMO_WIDGET_KEY_TENANT_A   "<key id>:<private key>" for the labelled demo host app only (optional)
+  DEMO_WIDGET_KEY_TENANT_{A,B,C}  "<key id>:<private key>" for the labelled demo host pages only (optional)
 Non-secret ids (agents, environment, vaults, memory stores, Stripe id maps) ship in the image under config/ and data/.
 """
 from __future__ import annotations
@@ -64,9 +64,11 @@ def create() -> object:
     tenant_res = json.loads((ROOT / "config" / "tenant_resources.json").read_text())
     client = anthropic.Anthropic(api_key=_env("ANTHROPIC_API_KEY"), max_retries=3)
     demo = {}
-    if _env("DEMO_WIDGET_KEY_TENANT_A", required=False):
-        kid, priv = _env("DEMO_WIDGET_KEY_TENANT_A").split(":", 1)
-        demo["tenant-a"] = (kid, priv)
+    for t in TENANTS:
+        v = _env(f"DEMO_WIDGET_KEY_TENANT_{t[-1].upper()}", required=False)
+        if v:
+            kid, priv = v.split(":", 1)
+            demo[t] = (kid, priv)
     settings = Settings(server_secret=_env("BDA_SERVER_SECRET"), slack_signing_secret=_env("SLACK_SIGNING_SECRET", False),
                         secure_cookies=True, demo_widget_keys=demo)
     svc = build(store, sources, writers, settings,
@@ -77,7 +79,7 @@ def create() -> object:
                 workers=int(os.environ.get("BDA_WORKERS", "2")))
     _recover(store)
     log.info(json.dumps({"event": "started", "tenants": list(TENANTS), "slack": bool(_env("SLACK_BOT_TOKEN", False)),
-                         "freshdesk": bool(_env("FRESHDESK_API_KEY", False)), "demo_widget": bool(demo)}))
+                         "freshdesk": bool(_env("FRESHDESK_API_KEY", False)), "demo_widget": sorted(demo)}))
     return svc.app
 
 

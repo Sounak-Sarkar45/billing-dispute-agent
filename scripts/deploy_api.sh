@@ -39,7 +39,8 @@ for S in BDA_DATABASE_URL BDA_SERVER_SECRET; do
   push "$S" || { echo "  $S missing in .env: run scripts/provision_api.py first"; exit 1; }
   SECRETS+=("$S")
 done
-for S in FRESHDESK_API_KEY DEMO_WIDGET_KEY_TENANT_A SLACK_BOT_TOKEN SLACK_SIGNING_SECRET; do
+for S in FRESHDESK_API_KEY DEMO_WIDGET_KEY_TENANT_A DEMO_WIDGET_KEY_TENANT_B DEMO_WIDGET_KEY_TENANT_C \
+         SLACK_BOT_TOKEN SLACK_SIGNING_SECRET; do
   if push "$S"; then SECRETS+=("$S"); else echo "  $S: not set, feature off"; fi
 done
 MAP=""
@@ -57,10 +58,11 @@ gcloud builds submit --project "$PROJECT" --region "$REGION" --config cloudbuild
 # keeps running after the request that filed it has returned; the instance still scales to zero when idle.
 gcloud run deploy "$SERVICE" --image "$IMAGE" --project "$PROJECT" --region "$REGION" \
   --service-account "$SA" --allow-unauthenticated --min-instances 0 --max-instances 1 --no-cpu-throttling \
-  --cpu 1 --memory 1Gi --concurrency 40 --timeout 300 --set-secrets "${MAP%,}" --quiet >/dev/null
+  --cpu 1 --memory 1Gi --concurrency 40 --timeout 300 --set-env-vars BDA_WORKERS=4 \
+  --set-secrets "${MAP%,}" --quiet >/dev/null
 
 URL="$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format='value(status.url)')"
 echo "API_URL=${URL}"
 echo "console:  ${URL}/console/"
-echo "widget demo: ${URL}/demo/tenant-a"
+echo "widget demos: ${URL}/demo/tenant-a  ${URL}/demo/tenant-b  ${URL}/demo/tenant-c"
 echo "Slack interactivity URL: ${URL}/slack/interactions"

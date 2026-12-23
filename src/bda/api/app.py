@@ -39,6 +39,10 @@ from bda.integrations.webhooks import EVENTS, new_secret
 log = logging.getLogger("bda.api")
 WEB = Path(__file__).resolve().parents[1] / "web"
 COOKIE = "bda_session"
+# Fictional tenants for the labelled demo host pages only (name, billing model, brand colour).
+DEMO_BRANDS = {"tenant-a": ("Seatwise", "Per seat, monthly in advance", "#3a4fb8"),
+               "tenant-b": ("Callgrid", "Platform fee in advance, API usage in arrears", "#0f766e"),
+               "tenant-c": ("Annualis", "Annual plan, New York sales tax", "#7c3aed")}
 
 
 def _audit(event: str, **kw) -> None:
@@ -431,7 +435,9 @@ def create_app(store, sources: dict, settings: Settings, decisions=None, runner=
     def demo_host(tenant: str):
         if tenant not in settings.demo_widget_keys:
             raise not_found("page")
-        html = (WEB / "demo" / "host.html").read_text().replace("{{TENANT}}", tenant)
+        name, plan, accent = DEMO_BRANDS.get(tenant, (tenant, "", "#3a4fb8"))
+        html = ((WEB / "demo" / "host.html").read_text().replace("{{TENANT}}", tenant).replace("{{NAME}}", name)
+                .replace("{{PLAN}}", plan).replace("{{ACCENT}}", accent))
         return HTMLResponse(html, headers={"Content-Security-Policy": "frame-ancestors 'none'"})
 
     @app.post("/demo/{tenant}/token")

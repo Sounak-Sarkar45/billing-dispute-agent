@@ -205,15 +205,17 @@ def validate(root: Path) -> Checker:
     dupes = [k for k, v in all_ids.items() if v > 1]
     ck.check(not dupes, f"duplicate ids across dataset: {dupes[:5]}")
 
-    for name in ("test_set", "adversarial_set"):
+    for name in ("test_set", "adversarial_set", "showcase_set"):
         rows = json.loads((root / "disputes" / f"{name}.json").read_text())
         leaked = [k for row in rows for k in row if k in GOLD_KEYS]
         ck.check(not leaked, f"{name} leaks gold keys {leaked}")
 
     # 2. gold answers
-    gold = (json.loads((root / "gold" / "test_set_gold.json").read_text())
-            + json.loads((root / "gold" / "adversarial_gold.json").read_text()))
-    inputs = {x["dispute_id"]: x for n in ("test_set", "adversarial_set")
+    eval_gold = (json.loads((root / "gold" / "test_set_gold.json").read_text())
+                 + json.loads((root / "gold" / "adversarial_gold.json").read_text()))
+    showcase_gold = json.loads((root / "gold" / "showcase_gold.json").read_text())
+    gold = eval_gold + showcase_gold        # every planted error, evaluation and live showcase, is checked the same way
+    inputs = {x["dispute_id"]: x for n in ("test_set", "adversarial_set", "showcase_set")
               for x in json.loads((root / "disputes" / f"{n}.json").read_text())}
     explained: set[str] = set()
     for g in gold:
@@ -277,7 +279,7 @@ def validate(root: Path) -> Checker:
     # 4. expected alerts
     alerts = json.loads((root / "gold" / "expected_alerts.json").read_text())
     groups = defaultdict(list)
-    for g in gold:
+    for g in eval_gold:                 # expected alerts describe the evaluation cohort
         if g["decision"] != "invalid" and g.get("subtype"):
             key = (g["tenant"], g["root_cause"], g["subtype"], json.dumps(g.get("signature"), sort_keys=True))
             groups[key].append(g["dispute_id"])

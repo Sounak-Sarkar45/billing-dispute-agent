@@ -1070,5 +1070,413 @@
     "amount_paid": 5024,
     "status": "paid",
     "description": null
+  },
+  {
+    "id": "in_syn_b_0022",
+    "number": "B-202611-0022",
+    "customer": "cus_syn_b_0011",
+    "subscription": "sub_syn_b_0011",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0043",
+        "description": "Growth platform fee (Nov 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0044",
+        "description": "API calls Oct 2026: 120,000 calls, 100,000 included",
+        "amount": 800,
+        "price": "price_syn_b_0003",
+        "quantity": 20000,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 120000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 5700,
+    "tax": 0,
+    "total": 5700,
+    "amount_paid": 5700,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0023",
+    "number": "B-202612-0023",
+    "customer": "cus_syn_b_0011",
+    "subscription": "sub_syn_b_0011",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0045",
+        "description": "Growth platform fee (Dec 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0046",
+        "description": "API calls Nov 2026: 182,500 calls, 100,000 included",
+        "amount": 3300,
+        "price": "price_syn_b_0003",
+        "quantity": 82500,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 182500,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 8200,
+    "tax": 0,
+    "total": 8200,
+    "amount_paid": 8200,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0024",
+    "number": "B-202611-0024",
+    "customer": "cus_syn_b_0012",
+    "subscription": "sub_syn_b_0012",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0047",
+        "description": "Growth platform fee (Nov 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0048",
+        "description": "API calls Oct 2026: 90,000 calls, 100,000 included",
+        "amount": 0,
+        "price": "price_syn_b_0003",
+        "quantity": 0,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 90000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 4900,
+    "tax": 0,
+    "total": 4900,
+    "amount_paid": 4900,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0025",
+    "number": "B-202612-0025",
+    "customer": "cus_syn_b_0012",
+    "subscription": "sub_syn_b_0012",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0049",
+        "description": "Growth platform fee (Dec 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0050",
+        "description": "API calls Nov 2026: 130,000 calls, 100,000 included",
+        "amount": 1200,
+        "price": "price_syn_b_0003",
+        "quantity": 30000,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 130000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 6100,
+    "tax": 0,
+    "total": 6100,
+    "amount_paid": 12200,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0026",
+    "number": "B-202611-0026",
+    "customer": "cus_syn_b_0013",
+    "subscription": "sub_syn_b_0013",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0051",
+        "description": "Growth platform fee (Nov 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0052",
+        "description": "API calls Oct 2026: 1,800,000 calls, 100,000 included",
+        "amount": 68000,
+        "price": "price_syn_b_0003",
+        "quantity": 1700000,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 1800000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 72900,
+    "tax": 0,
+    "total": 72900,
+    "amount_paid": 72900,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0027",
+    "number": "B-202612-0027",
+    "customer": "cus_syn_b_0013",
+    "subscription": "sub_syn_b_0013",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0053",
+        "description": "Growth platform fee (Dec 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0054",
+        "description": "API calls Nov 2026: 2,650,000 calls, 100,000 included",
+        "amount": 102000,
+        "price": "price_syn_b_0003",
+        "quantity": 2550000,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 2650000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 106900,
+    "tax": 0,
+    "total": 106900,
+    "amount_paid": 106900,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0028",
+    "number": "B-202611-0028",
+    "customer": "cus_syn_b_0014",
+    "subscription": "sub_syn_b_0014",
+    "created": "2026-11-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0055",
+        "description": "Growth platform fee (Nov 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0056",
+        "description": "API calls Oct 2026: 150,000 calls, 100,000 included",
+        "amount": 2000,
+        "price": "price_syn_b_0003",
+        "quantity": 50000,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-11-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 150000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 6900,
+    "tax": 0,
+    "total": 6900,
+    "amount_paid": 6900,
+    "status": "paid",
+    "description": null
+  },
+  {
+    "id": "in_syn_b_0029",
+    "number": "B-202612-0029",
+    "customer": "cus_syn_b_0014",
+    "subscription": "sub_syn_b_0014",
+    "created": "2026-12-01",
+    "currency": "usd",
+    "lines": [
+      {
+        "id": "il_syn_b_0057",
+        "description": "Growth platform fee (Dec 2026)",
+        "amount": 4900,
+        "price": "price_syn_b_0001",
+        "quantity": 1,
+        "unit_amount": 4900,
+        "unit_amount_decimal": null,
+        "proration": false,
+        "period": {
+          "start": "2026-12-01",
+          "end": "2027-01-01"
+        },
+        "tax_amounts": [],
+        "metadata": {}
+      },
+      {
+        "id": "il_syn_b_0058",
+        "description": "API calls Nov 2026: 290,000 calls, 100,000 included",
+        "amount": 7600,
+        "price": "price_syn_b_0003",
+        "quantity": 190000,
+        "unit_amount": null,
+        "unit_amount_decimal": "0.04",
+        "proration": false,
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-12-01"
+        },
+        "tax_amounts": [],
+        "metadata": {
+          "calls_billed": 290000,
+          "included_calls": 100000
+        }
+      }
+    ],
+    "subtotal": 12500,
+    "tax": 0,
+    "total": 12500,
+    "amount_paid": 12500,
+    "status": "paid",
+    "description": null
   }
 ]
