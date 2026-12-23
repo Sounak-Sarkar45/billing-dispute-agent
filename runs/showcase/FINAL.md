@@ -20,3 +20,7 @@ Run 1 (20261223T005354Z) passed 5/12; the 7 credit-note scenarios failed on a de
 | S-C4 | tenant-c | widget | — | no_credit | 0 | dsp_8a8bd717c4d04f99 | 20261223T005354Z | pass |
 
 \* `slack_card_posted` re-read from the recorded timeline; the runner had checked it before the asynchronous card was posted. Approval in Slack, credit and helpdesk checks passed in the run itself.
+
+S-A4 was filed once more after the fix in build log 54 (run 20261223T031621Z, dispute dsp_662be59302584aa9): route `already_credited`, nothing paid, and the customer now gets the code-written "already corrected, no further credit" reply. Total spend across the three runs USD 0.52 (20 live disputes).
+
+The four approval decisions above were made before customer follow-ups existed (build log 55); each customer was sent the outcome on 23 Dec at 10:29 IST by `scripts/send_missed_followups.py`, recorded on the timeline as a late `customer.followup`.

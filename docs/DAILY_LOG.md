@@ -124,3 +124,39 @@ Entries for 12 to 14 December were compiled on 15 December 2026 from the build l
 - A test that only ever passes proves little: break the protection on purpose and confirm the test fails.
 - A security test must itself be safe. My first probe modified live data and printed the environment, and the agent rightly refused it. The rewrite changes nothing and reports only counts and status codes.
 - Read the actual response before concluding: a 403 I took for the remote service was the platform's own gateway blocking the request.
+
+---
+
+## Tuesday 22 December 2026
+
+**Update**
+- Set up the hosted services for Area 5 on free tiers: Neon (hosted PostgreSQL, Singapore), Freshdesk (helpdesk) and a Slack workspace with a "Dispute Approvals" app.
+- Provisioned the database on Neon: schema with row-level security, the three tenants, API keys, console accounts and widget keys.
+- First deploy of the dispute API to Cloud Run. The container failed to start because a library used for widget token signatures was missing from the deploy requirements; added it and verified the image in a clean environment.
+
+**Learning log**
+- A boot test is only as good as its environment: mine passed because my local environment already had the library the deployed image lacked. Verify in a clean environment.
+- When a new hostname will not resolve, check DNS before the service: my router's DNS refused the new Neon host while public DNS resolved it.
+- Neon's owner role is not a superuser, so the schema had to grant its own roles explicitly instead of assuming superuser rights.
+
+---
+
+## Wednesday 23 December 2026
+
+**Update**
+- Area 5 live: the dispute API, support console, in-app widget, Slack approvals and Freshdesk all run on Cloud Run against Neon.
+- Built a showcase set of 12 scenarios of our own (4 per tenant), each tenant going through REST, console, widget and Slack; seeded into the three Stripe sandboxes. Area 3 evaluation data unchanged byte for byte.
+- Live end-to-end run: 12 of 12 pass across three runs, USD 0.52 in agent time. Two credits approved in Slack, one rejected in Slack, one approved in the console; the repeat report paid once; the prompt injection ignored.
+- The live run found five defects, all fixed with tests that fail without the fix:
+  - credit-note decisions failed at a Stripe lookup (an invoice id passed as a charge id); no money moved;
+  - the showcase runner checked for the Slack card too early;
+  - the reply to a repeat report implied a second credit; it is now written by code;
+  - the demo page menu showed the wrong customer;
+  - customers whose credit needed approval were never told the outcome; follow-ups now go out on approve or reject, and the four live approvals were sent theirs.
+- Captured 49 screenshots of the live service and wrote the Area 5 document (markdown and Word).
+
+**Learning log**
+- A test double that accepts anything hides bugs: mine accepted any id, so the wrong id only failed against real Stripe. Make doubles reject what the real service rejects.
+- Check the outcome after asynchronous work completes, not right after the request returns.
+- When code changes what is true for a customer after the agent has written its reply, the code must write the message.
+- Look at the product as the customer sees it: the rejected customer's silence only showed up in the screenshots.

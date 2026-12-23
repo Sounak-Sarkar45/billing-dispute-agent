@@ -1,0 +1,58 @@
+{
+  "run_id": "20261223T031621Z",
+  "base": "https://bda-api-2qhub6z6ea-el.a.run.app",
+  "passed": 1,
+  "total": 1,
+  "cost_cents": 3.0,
+  "results": [
+    {
+      "scenario": "S-A4",
+      "tenant": "tenant-a",
+      "front_end": "widget",
+      "approve_in": null,
+      "expected": {
+        "decision": "valid",
+        "credit_minor": 213,
+        "root_cause": "proration_error",
+        "route": "already_credited",
+        "approval_reason": null
+      },
+      "dispute_id": "dsp_662be59302584aa9",
+      "actual": {
+        "status": "decided",
+        "decision": "valid",
+        "credit_minor": 213,
+        "root_cause": "proration_error",
+        "route": "already_credited",
+        "decision_status": "closed"
+      },
+      "session_id": "sesn_015TsPa3bxtjf2sN2zX5uuer",
+      "cost_cents": 3.0,
+      "grader": [
+        "satisfied"
+      ],
+      "credit": null,
+      "timeline": [
+        "dispute.filed",
+        "agents.started",
+        "helpdesk.ticket_created",
+        "agents.finished",
+        "dispute.decided",
+        "alert.repeated_error",
+        "helpdesk.updated"
+      ],
+      "checks": {
+        "decided": true,
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "route": true,
+        "helpdesk_ticket": true,
+        "money_moved_as_expected": true,
+        "customer_sees_reply": true,
+        "customer_sees_nothing_internal": true
+      },
+      "passed": true
+    }
+  ]
+}
