@@ -56,3 +56,32 @@ def test_cross_tenant_invoice_is_not_found():
 def test_contract_uplift_note():
     notes = diagnose_invoice(SRC["tenant-c"], INPUTS["D-C05"]["invoice"])["contract_notes"]
     assert any("4.35% uplift" in n and "Complies" in n for n in notes)
+
+
+def test_fresh_invoices_report_nothing_returned():
+    for g in GOLD:
+        dg = diagnose_invoice(SRC[g["tenant"]], INPUTS[g["dispute_id"]]["invoice"])
+        assert dg["already_returned_minor"] == 0 and dg["remaining_credit_minor"] == dg["credit_candidate_minor"]
+
+
+def test_money_already_returned_is_reported_not_subtracted():
+    """Stripe D-B05 after an earlier run refunded the duplicate charge (v11 pilot): the engine still reports the
+    whole overcharge as the credit candidate (the decision service pays only what is not yet returned) and now
+    says how much was already returned and what remains."""
+    import copy
+    src = copy.copy(SRC["tenant-b"])
+    inv = INPUTS["D-B05"]["invoice"]
+    before = diagnose_invoice(src, inv)
+    dup = before["findings"][-1]["duplicate_charges"][-1]["id"]
+    src._charges = [{**c, "refunded": True, "amount_refunded": c["amount"]} if c["id"] == dup else c
+                    for c in SRC["tenant-b"]._charges]
+    dg = diagnose_invoice(src, inv)
+    assert dg["credit_candidate_minor"] == before["credit_candidate_minor"] == 4_900
+    assert (dg["refunded_minor"], dg["already_returned_minor"], dg["remaining_credit_minor"]) == (4_900, 4_900, 0)
+    # a credit note already on the invoice counts too, and part of a credit can remain
+    src._invoices = {**SRC["tenant-b"]._invoices}
+    src._charges = SRC["tenant-b"]._charges
+    a01 = INPUTS["D-B01"]["invoice"]
+    src._invoices[a01] = {**src._invoices[a01], "credited": 100}
+    dg = diagnose_invoice(src, a01)
+    assert (dg["credit_notes_minor"], dg["remaining_credit_minor"]) == (100, dg["credit_candidate_minor"] - 100)

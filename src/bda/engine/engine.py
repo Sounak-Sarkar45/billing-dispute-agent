@@ -17,7 +17,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from .source import BillingSource
 
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"   # 1.1.0: reports money already returned on the invoice
 
 
 # ----------------------------------------------------------------- primitives
@@ -370,11 +370,18 @@ def diagnose_invoice(src: BillingSource, invoice_id: str) -> dict:
         f.setdefault("billing_impact", f["credit_minor"] != 0)
     notes = _contract_notes(src, inv)
     credit = sum(f["credit_minor"] for f in findings if f["credit_minor"] > 0)
+    # Money already returned on this invoice (refunds on its charges, credit notes on it), whoever issued it. The
+    # credit candidate stays the invoice's whole overcharge: the decision service pays only what is not yet returned
+    # (route already_credited), so it is reported here as a fact for the reply, not subtracted twice.
+    refunded = sum(c.get("amount_refunded") or 0 for c in charges)
+    credited = inv.get("credited") or 0
+    returned = refunded + credited
     return {"engine_version": ENGINE_VERSION, "invoice_id": inv["id"], "customer_id": inv["customer"],
             "created": inv["created"], "billed_total_minor": inv["total"], "expected_total_minor": rc["expected_total_minor"],
             "collected_minor": rc["collected_minor"], "billing_error_found": credit > 0,
             "findings": findings, "credit_candidate_minor": credit, "credit_candidate": usd(credit),
-            "contract_notes": notes}
+            "contract_notes": notes, "refunded_minor": refunded, "credit_notes_minor": credited,
+            "already_returned_minor": returned, "remaining_credit_minor": max(0, credit - returned)}
 
 
 def _merge(findings: list[dict]) -> list[dict]:

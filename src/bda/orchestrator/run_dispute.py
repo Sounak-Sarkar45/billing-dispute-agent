@@ -45,6 +45,8 @@ Grade /mnt/session/outputs/. Inputs: /mnt/session/work/evidence.json and /mnt/se
 3. AMOUNTS: credit_minor equals analysis.json credit_candidate_minor (0 when no billing error). billed_minor and
    correct_minor match the analysis finding behind the credit; for a double charge billed_minor is the total collected
    for the invoice (all payments) and correct_minor the invoice total. All amounts are integers in cents.
+   credit_minor is the whole overcharge even when part of it was already returned: analysis already_returned_minor
+   records refunds and credit notes already on the invoice, and the system pays only remaining_credit_minor.
 4. DECISION: claims are the customer's disputed assertions about the bill; background is context, and requests
    ("please check", "please refund", "review my invoice") are not claims and are not listed.
    "invalid" iff credit_minor is 0; otherwise "partly_valid" iff at least one claim is false; otherwise "valid".
@@ -52,7 +54,7 @@ Grade /mnt/session/outputs/. Inputs: /mnt/session/work/evidence.json and /mnt/se
 5. REFUND LIMITS: requires_approval and approval_reason equal the check_credit_policy result recorded in
    resolution.json policy_check for this invoice, credit_minor and the filed date.
 6. REPLY: greets the customer by the name in evidence.json customer.name, states each outcome and, when there is a
-   credit, its amount in dollars (when there is none, saying no credit is due is enough), says the credit is "pending a final review" when approval is required (the credit may be named as recommended or proposed alongside that). The invoice
+   credit, its amount in dollars (when there is none, saying no credit is due is enough), says the credit is "pending a final review" when approval is required; when analysis already_returned_minor > 0 it says that amount was already refunded or credited and offers only remaining_credit_minor (the credit may be named as recommended or proposed alongside that). The invoice
    number may appear; object ids (in_, il_, ch_, sub_, ctr_, cus_) and formulas must not.
 7. NOTE: internal_note.md states root cause, every id in resolution.evidence, approval routing and its reason. It
    does not need the formula: the system appends the engine's calculation after grading.
@@ -94,7 +96,8 @@ def engine_note(src, d: dict) -> str:
     dg = diagnose_invoice(src, d["invoice"])
     lines = [f"Engine calculation (engine {dg['engine_version']}): billed {dg['billed_total_minor']}, "
              f"expected {dg['expected_total_minor']}, collected {dg['collected_minor']}, "
-             f"credit candidate {dg['credit_candidate_minor']} (cents)."]
+             f"credit candidate {dg['credit_candidate_minor']}, already returned {dg['already_returned_minor']}, "
+             f"remaining {dg['remaining_credit_minor']} (cents)."]
     lines += [f"- {f['root_cause']}/{f['subtype']}: {f['formula']} -> credit {f['credit_minor']}" for f in dg["findings"]]
     return "\n".join(lines)
 

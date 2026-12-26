@@ -50,6 +50,8 @@ class Analysis(BaseModel):
     credit_candidate_minor: int
     primary_root_cause: RootCause
     contract_notes: list[str] = Field(default_factory=list)
+    already_returned_minor: int = 0
+    remaining_credit_minor: int = 0
 
 
 @functools.lru_cache(maxsize=8)

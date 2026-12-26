@@ -123,6 +123,8 @@ class StripeBillingSource:
                                 "subscription": None, "created": inv.metadata.get("bda_created") or _iso(inv.created),
                                 "currency": inv.currency, "lines": lines, "subtotal": subtotal, "tax": tax,
                                 "total": inv.total, "amount_paid": inv.amount_paid, "status": inv.status,
+                                "credited": (inv.post_payment_credit_notes_amount or 0)
+                                            + (inv.pre_payment_credit_notes_amount or 0),
                                 "description": inv.description}
 
             charges = []
