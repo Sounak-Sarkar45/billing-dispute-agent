@@ -260,7 +260,8 @@ def get_dispute_evidence(customer_id: str, invoice_id: str, ctx: Context) -> dic
                          "tax_exempt": c["tax_exempt"]},
             "invoice": _invoice(src, inv),
             "payments": [compact({"id": x["id"], "amount_minor": x["amount"], "status": x["status"],
-                                  "created": x["created"], "amount_refunded_minor": x["amount_refunded"] or None})
+                                  "created": x["created"], "method": _pm(x["payment_method_details"]),
+                                  "amount_refunded_minor": x["amount_refunded"] or None})
                          for x in src.charges_for_invoice(invoice_id)],
             "subscription": {"id": s["id"], "start_date": s["start_date"],
                              "items": [{"price_key": keys.get(i["price"]), "quantity": i.get("quantity")} for i in s["items"]],

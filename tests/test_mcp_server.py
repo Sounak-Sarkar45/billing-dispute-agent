@@ -121,7 +121,7 @@ def test_dispute_evidence_bundle_matches_single_tools(server):
     _, usage = tool(server, tok, "get_usage", {"customer_id": d["customer"], "period_start": b["usage"]["period"][0],
                                               "period_end": b["usage"]["period"][1]})
     assert b["invoice"] == inv
-    assert [p["id"] for p in b["payments"]] == [p["id"] for p in pays["payments"]]
+    assert b["payments"] == [{k: v for k, v in p.items() if k != "invoice_id"} for p in pays["payments"]]
     assert b["usage"]["record_count"] == usage["record_count"] and b["usage"]["raw_total"] == usage["raw_total"]
     assert sum(x["records"] for x in b["usage"]["batches"]) == usage["record_count"]
     assert "name_untrusted" in b["customer"] and "email" not in json.dumps(b)
@@ -136,3 +136,13 @@ def test_dispute_evidence_is_tenant_scoped(server):
     err, msg = tool(server, TOKENS["tenant-c"], "get_dispute_evidence",       # invoice of another customer
                     {"customer_id": other["customer"], "invoice_id": d["invoice"]})
     assert err and "does not exist for this tenant" in msg
+
+
+def test_dispute_evidence_keeps_payment_methods(server):
+    """D-C06 ("paid by bank transfer and also charged to our card") needs each payment's method (v8 dropped it)."""
+    d = INPUTS["D-C06"]
+    err, b = tool(server, TOKENS[d["tenant"]], "get_dispute_evidence", {"customer_id": d["customer"], "invoice_id": d["invoice"]})
+    assert not err and len(b["payments"]) == 2
+    assert {p["method"]["type"] for p in b["payments"]} == {x["method"]["type"] for x in
+            tool(server, TOKENS[d["tenant"]], "list_payments", {"invoice_id": d["invoice"]})[1]["payments"]}
+    assert all(set(p["method"]) <= {"type", "brand", "last4", "bank"} for p in b["payments"])

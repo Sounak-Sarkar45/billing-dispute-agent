@@ -49,8 +49,8 @@ Grade /mnt/session/outputs/. Inputs: /mnt/session/work/evidence.json and /mnt/se
    ("please check", "please refund", "review my invoice") are not claims and are not listed.
    "invalid" iff credit_minor is 0; otherwise "partly_valid" iff at least one claim is false; otherwise "valid".
    An unverifiable claim does not make a dispute partly_valid. root_cause matches analysis primary_root_cause.
-5. REFUND LIMITS: requires_approval and approval_reason equal the result of check_credit_policy for this invoice,
-   credit_minor and the filed date.
+5. REFUND LIMITS: requires_approval and approval_reason equal the check_credit_policy result recorded in
+   resolution.json policy_check for this invoice, credit_minor and the filed date.
 6. REPLY: greets the customer by the name in evidence.json customer.name, states each outcome and, when there is a
    credit, its amount in dollars (when there is none, saying no credit is due is enough), says "pending a final review" when approval is required and does not promise the credit. The invoice
    number may appear; object ids (in_, il_, ch_, sub_, ctr_, cus_) and formulas must not.
