@@ -24,9 +24,9 @@
   },
   "lead": {
     "id": "agent_01JetHw44ktvMbN5cpZvcTVm",
-    "version": 10,
+    "version": 11,
     "name": "Dispute Lead",
-    "spec_hash": "3f94fd7028c28330"
+    "spec_hash": "00cbac442abdf190"
   },
   "model": "claude-haiku-5-5"
 }

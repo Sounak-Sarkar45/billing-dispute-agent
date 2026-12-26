@@ -1,0 +1,50 @@
+{
+  "dispute_id": "D-B04",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTfkPBmvMvIF",
+  "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "November overage is way above normal; metering is broken.",
+      "verdict": "false",
+      "reason": "Billed 310,000 calls matches the November usage summary (raw_total 310000) and contract math (210,000 over included x USD 0.0004 = 8400 cents). Two high-volume days were recorded in usage, but no metering error was found."
+    }
+  ],
+  "billed_minor": 13300,
+  "correct_minor": 13300,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTfkPBmvMvIF",
+    "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "ii_1UnDkqAnNJVXDrM3LxCmLNgb",
+    "ii_1UnDkqAnNJVXDrM39WXedIj9",
+    "ch_3UnDksAnNJVXDrM30aNmIa7F",
+    "sub_syn_b_0004",
+    "ctr_syn_b_0004",
+    "in_1UnDkmAnNJVXDrM3FjpnGyeu",
+    "batch_20261120_00267",
+    "batch_20261121_00268",
+    "batch_20261114_00261",
+    "batch_20261104_00251"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes the November API overage (invoice UGRBATBX-0002) as above normal and suspects broken metering. Usage of 310,000 calls against 100,000 included matches the usage summary and the contract rate, and the 8400-cent overage line is correct. Two high-usage days were recorded but no billing error was found. Decision invalid, no credit.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

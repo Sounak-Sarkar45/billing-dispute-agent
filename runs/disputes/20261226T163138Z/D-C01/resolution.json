@@ -1,0 +1,51 @@
+{
+  "dispute_id": "D-C01",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorT2ShLMEpcxx",
+  "invoice_id": "in_1UnDkS9D16k1yNS9jaat6F8o",
+  "decision": "valid",
+  "root_cause": "tax_error",
+  "subtype": "tax_on_exempt_customer",
+  "claims": [
+    {
+      "claim": "Customer is a registered nonprofit with a NY exemption certificate on file.",
+      "verdict": "true",
+      "reason": "Registry shows certificate NY-ST119-2025-004417 (nonprofit, valid through 2028-06-30) and the customer marked tax-exempt in NY."
+    },
+    {
+      "claim": "Renewal invoice includes sales tax, which last year's invoice did not.",
+      "verdict": "true",
+      "reason": "Renewal invoice carries tax of 53250 on a 600000 subtotal; the prior-year invoice total equals its 600000 subtotal with no tax."
+    }
+  ],
+  "billed_minor": 653250,
+  "correct_minor": 600000,
+  "credit_minor": 53250,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "in_1UnDkS9D16k1yNS9jaat6F8o",
+    "ii_1UnDkS9D16k1yNS9JmV8i6dL",
+    "ch_3UnDkU9D16k1yNS91cpS9rLV",
+    "cus_VorT2ShLMEpcxx",
+    "ctr_syn_c_0001",
+    "NN4WBHCD-0002",
+    "in_1UnDkO9D16k1yNS9A9kQnGGl",
+    "sub_syn_c_0001"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Renewal invoice charged 53250 NY sales tax to a customer holding a valid nonprofit tax-exemption certificate. Both claims confirmed. Credit note of 53250 recommended; exceeds approval limit so routed for approval.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkS9D16k1yNS9jaat6F8o",
+    "credit_minor": 53250,
+    "credit": "USD 532.50",
+    "approval_limit_minor": 10000,
+    "refund_window_days": 45,
+    "days_since_invoice": 4,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

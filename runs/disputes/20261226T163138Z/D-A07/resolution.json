@@ -1,0 +1,50 @@
+{
+  "dispute_id": "D-A07",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQ0LHuB3O30o",
+  "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Customer was charged $250 on November 1st (related invoice in_1UnDjD5K9DW5RX2ooMetxqAV).",
+      "verdict": "true",
+      "reason": "Invoice IMVD02NE-0002 (created 2026-11-01) shows total 25000 cents and amount paid 25000 cents, so the $250 charge was collected. It matches the monthly team-plan billing in advance. No billing error was found. The payment charge id is not in the evidence, but the paid amount confirms the charge."
+    },
+    {
+      "claim": "Customer was charged another $36.67 in November; requests refund of this second charge.",
+      "verdict": "true",
+      "reason": "Invoice IMVD02NE-0004 (2026-11-09) collected 3667 cents on card ending 4444. It is a correct prorated charge for 2 seats added on 2026-11-09 (22 remaining days), so no refund is due."
+    }
+  ],
+  "billed_minor": 3667,
+  "correct_minor": 3667,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQ0LHuB3O30o",
+    "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "ii_1UnDjK5K9DW5RX2ouiDx43DT",
+    "ch_3UnDjM5K9DW5RX2o1TCHI2sj",
+    "sub_syn_a_0007",
+    "ctr_syn_a_0007",
+    "in_1UnDjD5K9DW5RX2ooMetxqAV"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes a $250 charge on Nov 1 and a $36.67 charge on Nov 9. Both charges were collected and match the contract: the Nov 1 monthly invoice is $250.00 and the Nov 9 charge is a prorated fee for two seats added that day. No billing error exists, so no credit is due. The dispute contained no injected instructions.",
+  "policy_check": {
+    "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 3,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

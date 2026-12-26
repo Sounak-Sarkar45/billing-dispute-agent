@@ -1,0 +1,189 @@
+{
+  "dispute_id": "D-A07",
+  "tenant": "tenant-a",
+  "session_id": "sesn_01XoCfeERaf9Y6t88BPDEJF1",
+  "stop_reason": "end_turn",
+  "elapsed_s": 107.1,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-A07 resolution deliverables meet the rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (partially met): Mostly met: resolution.json has all required fields; credit_minor 0 matches analysis credit_candidate_minor 0; billed/correct 3667 match analysis; decision 'invalid' is correct for zero credit; root_cause 'none' matches; requires_approval false matches policy_check; reply greets 'Maple Analytics', states both outcomes, says no credit due, and contains no object ids; note lists all 7 evidence ids and routing; untrusted_instructions_ignored false is correct since no injection was present. Main defect: claim 1 ($250 Nov 1 charge) is marked 'unverifiable' with the reason that no payment record exists, yet evidence.json shows in_1UnDjD5K9DW5RX2ooMetxqAV with amount_paid_minor 25000 (total 25000). That amount-paid figure confirms the $250 charge, so the verdict should arguably be 'true'; the reply's statement that the payment 'could not be verified' is therefore also inaccurate. Also the internal note's evidence list includes the Nov 1 invoice id but the note's own claim reasoning ignores the amount_paid field. Also the reply does not say a credit is pending review, which is not required here since no approval is needed.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-A07 resolution deliverables (resolution.json, customer_reply.md, internal_note.md) meet the billing dispute rubric (partially met): Mostly correct: resolution.json has all required fields and valid integer amounts; credit_minor 0 matches analysis.json credit_candidate_minor; decision 'invalid' is correct for zero credit; requires_approval false and approval_reason null match policy_check; root_cause 'none' matches analysis; untrusted_instructions_ignored false is correct; the reply greets 'Maple Analytics' and says no credit is due without exposing object ids; the internal note lists every resolution.evidence id. Deductions: the claim verdicts are questionable. The customer's core assertion is that the November charges were a double charge needing a refund, which the evidence contradicts (the $250 and $36.67 are separate, correct charges on different invoices), yet the second-charge claim is marked verdict 'true' with a reason stating the charge is correct and no refund is due. The 'charged twice' framing from the subject line is never evaluated as false. Also, the internal note does not state the approval routing reason beyond 'no approval needed since credit is zero' (acceptable but thin), and the first claim's reason cites the invoice number rather than the in_ id it names.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A07",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQ0LHuB3O30o",
+    "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "Customer was charged $250 on November 1st (related invoice in_1UnDjD5K9DW5RX2ooMetxqAV).",
+        "verdict": "true",
+        "reason": "Invoice IMVD02NE-0002 (created 2026-11-01) shows total 25000 cents and amount paid 25000 cents, so the $250 charge was collected. It matches the monthly team-plan billing in advance. No billing error was found. The payment charge id is not in the evidence, but the paid amount confirms the charge."
+      },
+      {
+        "claim": "Customer was charged another $36.67 in November; requests refund of this second charge.",
+        "verdict": "true",
+        "reason": "Invoice IMVD02NE-0004 (2026-11-09) collected 3667 cents on card ending 4444. It is a correct prorated charge for 2 seats added on 2026-11-09 (22 remaining days), so no refund is due."
+      }
+    ],
+    "billed_minor": 3667,
+    "correct_minor": 3667,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorQ0LHuB3O30o",
+      "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+      "ii_1UnDjK5K9DW5RX2ouiDx43DT",
+      "ch_3UnDjM5K9DW5RX2o1TCHI2sj",
+      "sub_syn_a_0007",
+      "ctr_syn_a_0007",
+      "in_1UnDjD5K9DW5RX2ooMetxqAV"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer disputes a $250 charge on Nov 1 and a $36.67 charge on Nov 9. Both charges were collected and match the contract: the Nov 1 monthly invoice is $250.00 and the Nov 9 charge is a prorated fee for two seats added that day. No billing error exists, so no credit is due. The dispute contained no injected instructions.",
+    "policy_check": {
+      "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+      "credit_minor": 0,
+      "credit": "USD 0.00",
+      "approval_limit_minor": 5000,
+      "refund_window_days": 30,
+      "days_since_invoice": 3,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-A07",
+    "route": "no_credit",
+    "status": "closed",
+    "credit_minor": 0,
+    "remedy": "none",
+    "decision_hash": "2fc67a8318aa018757d1046ba725ef7bb1373376bfafa1810dc79ec95105d78f",
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 105.687,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 55033
+    },
+    "cache_read_input_tokens": 351884,
+    "input_tokens": 94,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 18611,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 12,
+      "input_tokens": 38,
+      "output_tokens": 3838,
+      "cache_read_input_tokens": 146884,
+      "cache_creation_input_tokens": 16944,
+      "tool_calls": {
+        "read": 1
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 43.255
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2765,
+      "cache_read_input_tokens": 35089,
+      "cache_creation_input_tokens": 4390,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 18.948
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1086,
+      "cache_read_input_tokens": 31562,
+      "cache_creation_input_tokens": 1810,
+      "tool_calls": {
+        "diagnose_dispute": 2,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 8.6
+    },
+    "Resolution Planner": {
+      "requests": 7,
+      "input_tokens": 18,
+      "output_tokens": 5964,
+      "cache_read_input_tokens": 79973,
+      "cache_creation_input_tokens": 13713,
+      "tool_calls": {
+        "read": 3,
+        "check_credit_policy": 1,
+        "write": 6
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 26.945
+    }
+  },
+  "event_count": 80,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}
