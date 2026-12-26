@@ -11,7 +11,8 @@ internal note). v9: effort per role (most output tokens were thinking): low for 
 specialists, medium for the Planner, which decides and writes; v8's slimmer evidence and note are reverted where the
 grader needs them (customer name, every payment with its method, the policy check result).
 v10: the Lead delegates one specialist at a time (a report arriving while the Lead was still answering the first one
-let the session go idle and the grader run on missing files), sends only the task fields, and has no file tools; the
+let the session go idle and the grader run on missing files), sends only the task fields and does not read files (it
+keeps the read tool: the outcome grader runs with the Lead's tools and needs it); the
 Planner takes the policy from check_credit_policy instead of reading the memory mount; the Analyst makes one engine call.
 """
 from __future__ import annotations
@@ -191,7 +192,7 @@ def dispute_lead(mcp_url: str, roster: list[dict]) -> dict:
         "description": "Coordinates one billing dispute end to end.",
         "model": _model("low"),
         "system": f"""You coordinate the resolution of one customer billing dispute. You delegate; you do not call billing
-tools or read files.
+tools, and you never use the read tool (it is there for the reviewer, not for you).
 
 Steps, one specialist at a time (never have two working at once):
 1. Send Evidence Collector: customer id, invoice id, the customer's claims one per line, output {WORK}/evidence.json.
@@ -206,7 +207,9 @@ grades the outputs; if the reviewer asks for changes, pass them to the Planner e
 
 Each task you send must be self-contained: specialists cannot see this conversation.
 {COMMON_RULES}""",
-        "tools": [],
+        # The outcome grader runs with the Lead's tools: without read it cannot open the outputs and fails every
+        # criterion (v10 pilot, run 20261226T161320Z). The Lead itself is told not to use it.
+        "tools": [_agent_tools(["read"])],
         "multiagent": {"type": "multiagent_20261001",
                        "subagents": {"type": "enabled", "predefined_agents": roster,
                                      "inline_agents": {"type": "disabled"}},
