@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQTfSyVMQjhd",
+  "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "Upgrade from Team to Business on Dec 3 for 10 seats was charged higher than it should be for the rest of the month.",
+      "verdict": "true",
+      "reason": "Invoice prorates the unused Team and remaining Business lines over a 30-day month instead of the 31-day billing month; the charge is overstated by 468 minor units."
+    }
+  ],
+  "billed_minor": 14500,
+  "correct_minor": 14032,
+  "credit_minor": 468,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQTfSyVMQjhd",
+    "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "ii_1UnDiA5K9DW5RX2outYN59Za",
+    "ii_1UnDiA5K9DW5RX2oBiizl9fJ",
+    "ch_3UnDiC5K9DW5RX2o0GEUY5Uw",
+    "sub_syn_a_0001",
+    "ctr_syn_a_0001"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer's claim that the Dec 3 Team-to-Business upgrade charge was too high is confirmed. Proration used a 30-day month rather than the 31-day billing month, overstating the charge by USD 4.68. Credit note of 468 minor units; within approval limit and refund window, so no approval required.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "credit_minor": 468,
+    "credit": "USD 4.68",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

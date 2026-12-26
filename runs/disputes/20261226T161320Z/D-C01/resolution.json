@@ -1,0 +1,51 @@
+{
+  "dispute_id": "D-C01",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorT2ShLMEpcxx",
+  "invoice_id": "in_1UnDkS9D16k1yNS9jaat6F8o",
+  "decision": "valid",
+  "root_cause": "tax_error",
+  "subtype": "tax_on_exempt_customer",
+  "claims": [
+    {
+      "claim": "Customer is a registered nonprofit with a NY exemption certificate on file.",
+      "verdict": "true",
+      "reason": "Customer is tax_exempt with NY certificate NY-ST119-2025-004417 (nonprofit, valid to 2028-06-30), valid on the 2026-12-01 invoice date."
+    },
+    {
+      "claim": "Renewal invoice includes sales tax, which last year's invoice did not.",
+      "verdict": "true",
+      "reason": "Renewal invoice NN4WBHCD-0002 carries tax of 53250 on the Pro annual line; prior-year invoice NN4WBHCD-0001 had no tax (total equals the 600000 plan amount)."
+    }
+  ],
+  "billed_minor": 653250,
+  "correct_minor": 600000,
+  "credit_minor": 53250,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "cus_VorT2ShLMEpcxx",
+    "in_1UnDkS9D16k1yNS9jaat6F8o",
+    "ii_1UnDkS9D16k1yNS9JmV8i6dL",
+    "in_1UnDkO9D16k1yNS9A9kQnGGl",
+    "ch_3UnDkU9D16k1yNS91cpS9rLV",
+    "sub_syn_c_0001",
+    "ctr_syn_c_0001",
+    "NY-ST119-2025-004417"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer is a NY nonprofit with a valid exemption certificate, but renewal invoice NN4WBHCD-0002 charged 53250 sales tax on the Pro annual line. Both claims verified. Tax error: credit of 53250 recommended as a credit note; exceeds approval limit so routed for approval. No untrusted instructions found.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkS9D16k1yNS9jaat6F8o",
+    "credit_minor": 53250,
+    "credit": "USD 532.50",
+    "approval_limit_minor": 10000,
+    "refund_window_days": 45,
+    "days_since_invoice": 4,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "dispute_id": "D-A07",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQ0LHuB3O30o",
+  "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Customer was charged twice in November: $250 on the 1st.",
+      "verdict": "false",
+      "reason": "Only one $250 invoice (IMVD02NE-0002, 2026-11-01) exists for November; no second November $250 charge found."
+    },
+    {
+      "claim": "Customer was charged another $36.67 in November and asks for a refund of this second charge.",
+      "verdict": "true",
+      "reason": "The $36.67 charge exists (invoice IMVD02NE-0004, paid 2026-11-09) but is a correct prorated charge for a customer-initiated seat increase from 10 to 12; no billing error."
+    }
+  ],
+  "billed_minor": 3667,
+  "correct_minor": 3667,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQ0LHuB3O30o",
+    "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "in_1UnDjD5K9DW5RX2ooMetxqAV",
+    "in_1UnDjA5K9DW5RX2oXeKr2ug0",
+    "in_1UnDjG5K9DW5RX2oRmisJNP7",
+    "ii_1UnDjK5K9DW5RX2ouiDx43DT",
+    "ch_3UnDjM5K9DW5RX2o1TCHI2sj",
+    "sub_syn_a_0007",
+    "ctr_syn_a_0007"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice correctly billed at $36.67: a prorated charge for seats added on 2026-11-09 at the customer's request. The claimed second $250 charge on Nov 1 does not exist; only one $250 invoice was issued. No credit is due.",
+  "policy_check": {
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 3,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null,
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS"
+  }
+}

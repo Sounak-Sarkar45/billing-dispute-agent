@@ -1,0 +1,54 @@
+{
+  "dispute_id": "D-B04",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTfkPBmvMvIF",
+  "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "November overage is way above normal",
+      "verdict": "true",
+      "reason": "November usage was elevated: 310,000 calls (210,000 over the 100,000 included) on two spike days (41,000 and 38,500 calls) versus about 4,100-12,500 on other days. The overage charge itself matches contract ctr_syn_b_0004, so the usage is high but billed correctly."
+    },
+    {
+      "claim": "metering appears broken",
+      "verdict": "false",
+      "reason": "Billed calls (310,000) reconcile exactly to daily usage batch totals and raw total; no billed-versus-usage gap and no metering outage record was found."
+    }
+  ],
+  "billed_minor": 13300,
+  "correct_minor": 13300,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTfkPBmvMvIF",
+    "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "UGRBATBX-0002",
+    "ii_1UnDkqAnNJVXDrM3LxCmLNgb",
+    "ii_1UnDkqAnNJVXDrM39WXedIj9",
+    "ch_3UnDksAnNJVXDrM30aNmIa7F",
+    "sub_syn_b_0004",
+    "ctr_syn_b_0004",
+    "in_1UnDkmAnNJVXDrM3FjpnGyeu",
+    "batch_20261120_00267",
+    "batch_20261121_00268"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "No billing error found. The November overage (210,000 billable calls over the included 100,000) is charged per contract ctr_syn_b_0004 and reconciles to usage records. Usage was elevated on 2026-11-20 and 2026-11-21, but the charge is correct. The metering-bug claim is contradicted by reconciliation. No credit is due.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}
