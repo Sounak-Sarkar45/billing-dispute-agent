@@ -81,7 +81,7 @@ def replay(decisions):
         for f in ("customer_reply.md", "internal_note.md"):
             shutil.copy(rec / f, out / f)
         s = json.loads((rec / "summary.json").read_text())
-        val = validate_decision(src, d, res)
+        val = validate_decision(src, d, res, {f: (rec / f).read_text() for f in ("customer_reply.md", "internal_note.md")})
         action = decisions.record(src, d, res, val, s["session_id"]) if val["pass"] else None
         return {"session_id": s["session_id"], "stop_reason": s["stop_reason"], "resolution": res, "validator": val,
                 "decision_action": action, "outcome_evaluations": s["outcome_evaluations"], "usage": s["usage"],

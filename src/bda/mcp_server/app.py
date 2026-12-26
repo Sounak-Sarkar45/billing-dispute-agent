@@ -224,6 +224,56 @@ def get_contract_terms(customer_id: str, ctx: Context) -> dict:
     return _call(ctx, "get_contract_terms", {"customer_id": customer_id}, run)
 
 
+def _usage_summary(src, customer_id: str, inv: dict) -> dict | None:
+    """Usage for the invoice's metered period, grouped by ingestion batch (records can run to hundreds)."""
+    line = next((l for l in inv["lines"] if "calls_billed" in (l.get("metadata") or {})), None)
+    if not line:
+        return None
+    ps, pe = line["period"]["start"], line["period"]["end"]
+    recs = [u for u in src.usage_for(customer_id) if ps <= u["date"] < pe]
+    batches = {}
+    for u in recs:
+        b = batches.setdefault(u["ingestion_batch"], {"batch": u["ingestion_batch"], "records": 0, "total": 0,
+                                                      "first_date": u["date"], "last_date": u["date"]})
+        b["records"] += 1
+        b["total"] += u["value"]
+        b["first_date"], b["last_date"] = min(b["first_date"], u["date"]), max(b["last_date"], u["date"])
+    return {"period": [ps, pe], "calls_billed": line["metadata"]["calls_billed"], "record_count": len(recs),
+            "raw_total": sum(u["value"] for u in recs), "batches": sorted(batches.values(), key=lambda b: b["first_date"])}
+
+
+@mcp.tool(annotations=RO, description="Everything the evidence step needs for one disputed invoice in one call: "
+                                      "customer, the invoice with lines, its payments, subscription history, contract "
+                                      "terms, the customer's other invoices, and usage for the metered period grouped "
+                                      "by ingestion batch. Same data as the single-object tools, compacted.")
+def get_dispute_evidence(customer_id: str, invoice_id: str, ctx: Context) -> dict:
+    def run(src):
+        inv = src.invoice(invoice_id)
+        if inv["customer"] != customer_id:
+            raise NotFound(f"invoice {invoice_id} for customer {customer_id}")
+        c = src.customer(customer_id)
+        s = src.subscription_for(customer_id)
+        keys = {p["id"]: p["lookup_key"] for p in src.prices()}
+        ct = src.contract_for(customer_id)
+        return compact({
+            "customer": {"id": c["id"], "name_untrusted": c["name"], "tax_state": c["address"]["state"],
+                         "tax_exempt": c["tax_exempt"]},
+            "invoice": _invoice(src, inv),
+            "payments": [compact({"id": x["id"], "amount_minor": x["amount"], "status": x["status"],
+                                  "created": x["created"], "amount_refunded_minor": x["amount_refunded"] or None})
+                         for x in src.charges_for_invoice(invoice_id)],
+            "subscription": {"id": s["id"], "start_date": s["start_date"],
+                             "items": [{"price_key": keys.get(i["price"]), "quantity": i.get("quantity")} for i in s["items"]],
+                             "history": s.get("history", [])},
+            "contract": {k: v for k, v in ct.items() if k != "id"} | {"contract_id": ct.get("id")},
+            "other_invoices": [{"id": i["id"], "number": i["number"], "created": i["created"], "total_minor": i["total"],
+                                "amount_paid_minor": i["amount_paid"]}
+                               for i in src.invoices_for(customer_id) if i["id"] != invoice_id],
+            "usage": _usage_summary(src, customer_id, inv),
+        })
+    return _call(ctx, "get_dispute_evidence", {"customer_id": customer_id, "invoice_id": invoice_id}, run)
+
+
 @mcp.tool(annotations=RO, description="Deterministic recalculation of an invoice: expected vs billed amount and tax for "
                                       "every line, with the formula used, plus amount collected.")
 def recalculate_invoice_tool(invoice_id: str, ctx: Context) -> dict:

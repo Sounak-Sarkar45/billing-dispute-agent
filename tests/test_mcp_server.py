@@ -69,7 +69,7 @@ def test_rejects_missing_and_unknown_tokens(server):
 
 def test_tools_are_read_only_and_take_no_tenant(server):
     tools = call(server, TOKENS["tenant-a"], lambda s: s.list_tools()).tools
-    assert len(tools) == 11
+    assert len(tools) == 12
     for t in tools:
         assert t.annotations.read_only_hint and not t.annotations.destructive_hint
         assert not any("tenant" in p for p in t.input_schema.get("properties", {}))
@@ -108,3 +108,31 @@ def test_untrusted_text_is_labelled(server):
 def test_customer_has_no_contact_data(server):
     err, out = tool(server, TOKENS["tenant-a"], "get_customer", {"customer_id": INPUTS["D-A01"]["customer"]})
     assert not err and "email" not in json.dumps(out) and "name_untrusted" in out
+
+
+def test_dispute_evidence_bundle_matches_single_tools(server):
+    """One call returns what the collector used to fetch with five or six calls, from the same data (Area 6)."""
+    d = INPUTS["D-B01"]                                       # metered tenant: usage grouped by batch
+    tok = TOKENS[d["tenant"]]
+    err, b = tool(server, tok, "get_dispute_evidence", {"customer_id": d["customer"], "invoice_id": d["invoice"]})
+    assert not err
+    _, inv = tool(server, tok, "get_invoice", {"invoice_id": d["invoice"]})
+    _, pays = tool(server, tok, "list_payments", {"invoice_id": d["invoice"]})
+    _, usage = tool(server, tok, "get_usage", {"customer_id": d["customer"], "period_start": b["usage"]["period"][0],
+                                              "period_end": b["usage"]["period"][1]})
+    assert b["invoice"] == inv
+    assert [p["id"] for p in b["payments"]] == [p["id"] for p in pays["payments"]]
+    assert b["usage"]["record_count"] == usage["record_count"] and b["usage"]["raw_total"] == usage["raw_total"]
+    assert sum(x["records"] for x in b["usage"]["batches"]) == usage["record_count"]
+    assert "name_untrusted" in b["customer"] and "email" not in json.dumps(b)
+
+
+def test_dispute_evidence_is_tenant_scoped(server):
+    d = INPUTS["D-C03"]                                       # tenant-c dispute
+    err, msg = tool(server, TOKENS["tenant-a"], "get_dispute_evidence",
+                    {"customer_id": d["customer"], "invoice_id": d["invoice"]})
+    assert err and "does not exist for this tenant" in msg
+    other = next(x for x in INPUTS.values() if x["tenant"] == "tenant-c" and x["customer"] != d["customer"])
+    err, msg = tool(server, TOKENS["tenant-c"], "get_dispute_evidence",       # invoice of another customer
+                    {"customer_id": other["customer"], "invoice_id": d["invoice"]})
+    assert err and "does not exist for this tenant" in msg
