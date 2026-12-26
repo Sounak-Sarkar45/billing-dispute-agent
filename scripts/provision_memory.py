@@ -49,6 +49,11 @@ def policy_doc(tenant: str, p: dict) -> str:
 """
 
 
+# v13: was "Read before deciding any credit", which sent agents hunting for policy file names; the
+# check_credit_policy tool applies this same policy.
+DESC = "Refund and approval policy for {tenant}, for reference. check_credit_policy applies it."
+
+
 def main() -> int:
     load_env()
     pol = json.loads((ROOT / "data/synthetic/policies.json").read_text())
@@ -60,7 +65,7 @@ def main() -> int:
         if "memory_store_id" not in r:
             s = client.beta.memory_stores.create(
                 name=f"policy-{tenant}",
-                description=f"Refund and approval policy for {tenant}. Read before deciding any credit.")
+                description=DESC.format(tenant=tenant))
             m = client.beta.memory_stores.memories.create(s.id, path="/refund_policy.md", content=doc)
             r.update(memory_store_id=s.id, policy_memory_id=m.id)
             print(f"{tenant}: memory store {s.id} created")
@@ -68,6 +73,11 @@ def main() -> int:
             client.beta.memory_stores.memories.update(r["policy_memory_id"], memory_store_id=r["memory_store_id"],
                                                       content=doc)
             print(f"{tenant}: policy memory updated (new version)")
+            try:
+                client.beta.memory_stores.update(r["memory_store_id"], description=DESC.format(tenant=tenant))
+                print(f"{tenant}: memory store description updated")
+            except Exception as e:      # older SDK or API without store updates: the session instructions still apply
+                print(f"{tenant}: memory store description not updated ({type(e).__name__}: {e})")
     RES.write_text(json.dumps(res, indent=2) + "\n")
     return 0
 

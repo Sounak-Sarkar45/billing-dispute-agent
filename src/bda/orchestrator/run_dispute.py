@@ -172,7 +172,11 @@ def run_one(client, d: dict, gold: dict | None, lock: dict, tenant_res: dict, sr
         "title": f"{d['dispute_id']} ({d['tenant']})",
         "vault_ids": [tr["vault_id"]],
         "resources": [{"type": "memory_store", "memory_store_id": tr["memory_store_id"], "access": "read_only",
-                       "instructions": "Tenant refund and approval policy. Read before deciding any credit."}],
+                       # v13: this used to say "Read before deciding any credit"; the Planner then guessed policy
+                       # file names (about 110 failed reads in 20 disputes, run 20261226T170226Z) although
+                       # check_credit_policy applies the same policy.
+                       "instructions": "Tenant refund and approval policy, for reference only. The check_credit_policy "
+                                       "tool applies it; do not read these files to decide a dispute."}],
         "budget": {"type": "limit", "max_list_cost": {"amount": str(budget_cents), "currency": "USD"}},
         "metadata": {"project": "billing-dispute-agent", "tenant": d["tenant"], "dispute_id": d["dispute_id"]},
         "initial_events": [{"type": "user.define_outcome", "description": task_text(d),
