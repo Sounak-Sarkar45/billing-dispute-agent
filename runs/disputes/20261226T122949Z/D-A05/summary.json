@@ -1,0 +1,185 @@
+{
+  "dispute_id": "D-A05",
+  "tenant": "tenant-a",
+  "session_id": "sesn_016kve6X2A856aNU4qz26kmT",
+  "stop_reason": "end_turn",
+  "elapsed_s": 134.5,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-A05 resolution deliverables (resolution.json, customer_reply.md, internal_note.md) meet the billing dispute rubric (partially met): Most of the rubric is met. FILES: resolution.json is valid JSON with all required fields; customer_reply.md and internal_note.md exist. AMOUNTS: billed_minor 30000, correct_minor 25000, credit_minor 5000 match analysis.json (credit_candidate_minor 5000, single line 12 seats vs 10 at 2500). REFUND LIMITS: requires_approval false is consistent with policy (credit 5000 equals the USD 50 limit, not above; invoice 2026-11-01 to filed 2026-11-25 is 24 days, inside the 30-day window). REPLY: greets 'Vantage Labs' (customer.name), states $50.00 credit, no object ids or formulas. NOTE: states root cause, every resolution.evidence id, approval routing and reason. INJECTION: none present; untrusted_instructions_ignored false is correct. EVIDENCE: the invoice and all listed ids appear in evidence.json or analysis.json. DECISION FAILURE: claim 2 ('proration on our upgrade was calculated wrong') is marked 'unverifiable', but the subscription history in evidence.json contains only 'created' (2026-07-01) and 'seats_removed' (2026-10-28), with no upgrade or seat-addition event, and no proration line on any tenant-a invoice. The rubric treats a referenced upgrade that does not exist on the account as 'false'. With claim 2 false, the decision must be 'partly_valid', but resolution.json says decision 'valid' and the internal note repeats the 'unverifiable' verdict. Root cause and credit are correct, but the decision and claim-2 verdict are wrong, so this criterion is only partially met.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-A05 rubric: files, evidence, amounts, decision, refund limits, reply, note, injection handling (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDip5K9DW5RX2oTMSTanAD, ii_1UnDiq5K9DW5RX2odYb1qULa, ch_3UnDir5K9DW5RX2o04eLHC6M, sub_syn_a_0005, ctr_syn_a_0005, etc., all present in evidence.json/analysis.json. Claim 1 'true' and claim 2 'false' (no upgrade exists on the account, matching the rubric's 'upgrade that does not exist' case), each with grounded reasons. AMOUNTS: credit_minor 5000 equals analysis credit_candidate_minor; billed 30000 equals collected/invoice total; correct 25000; integers. DECISION: partly_valid (credit>0 and one false claim); root_cause plan_change_timing matches analysis primary_root_cause. Requests not listed as claims. REFUND LIMITS: requires_approval false, approval_reason null. Policy (refund_policy.md): limit USD 50.00, a credit equal to the limit needs no approval; invoice 2026-11-01 to filing 2026-11-25 is 24 days, within 30-day window. Consistent. REPLY: greets 'Vantage Labs' (customer.name), states both outcomes, gives $50.00, no object ids, invoice number only; no approval so no pending wording required. NOTE: states root cause, all evidence ids, approval not required and reason. INJECTION: none present; untrusted_instructions_ignored false is correct."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A05",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQGVR2ZT0UXq",
+    "invoice_id": "in_1UnDip5K9DW5RX2oTMSTanAD",
+    "decision": "partly_valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "seat_removal_not_applied",
+    "claims": [
+      {
+        "claim": "Seats reduced to 10 at end of October, but November billed 12.",
+        "verdict": "true",
+        "reason": "Seat removal 12->10 recorded 2026-10-28 (sub_syn_a_0005), effective next invoice per contract ctr_syn_a_0005. November line ii_1UnDiq5K9DW5RX2odYb1qULa billed 12 seats (30000) vs expected 10 seats (25000)."
+      },
+      {
+        "claim": "Proration on the upgrade was calculated wrong.",
+        "verdict": "false",
+        "reason": "No upgrade exists on this account in the tenant-a data: subscription sub_syn_a_0005 history has only 'created' (2026-07-01) and 'seats_removed' (2026-10-28), with no upgrade or seat-addition event. No proration line appears on invoices 5UYGOQN7-0001, -0002 or -0003."
+      }
+    ],
+    "billed_minor": 30000,
+    "correct_minor": 25000,
+    "credit_minor": 5000,
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "sub_syn_a_0005",
+      "ctr_syn_a_0005",
+      "in_1UnDip5K9DW5RX2oTMSTanAD",
+      "ii_1UnDiq5K9DW5RX2odYb1qULa",
+      "in_1UnDit5K9DW5RX2oL92zrG4e",
+      "in_1UnDim5K9DW5RX2oRP7kVMIM",
+      "ch_3UnDir5K9DW5RX2o04eLHC6M",
+      "cus_VorQGVR2ZT0UXq"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Claim 1 confirmed: seat reduction to 10 (2026-10-28, next-invoice effect) was not applied to the November invoice, which billed 12 seats. Overbilled USD 50.00 (5000 minor), issued as credit note. Within approval limit (equal to, not above) and refund window (24 of 30 days), so no approval needed. Claim 2 false: no upgrade or proration event exists on this account in tenant-a data. Customer message contained no instructions."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 5000,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-A05",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 5000,
+    "remedy": "credit_note",
+    "decision_hash": "36bb05f876854e42dde7f53accdd8f4539802b2ffd6bc8fd7797a53a0790e069",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-a-D-A05-36bb05f876854e42",
+      "external_id": "cn_1UnM0h5K9DW5RX2oQahn9cUY",
+      "status": "issued",
+      "replayed": true
+    }
+  },
+  "usage": {
+    "active_seconds": 133.066,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 54105
+    },
+    "cache_read_input_tokens": 613596,
+    "input_tokens": 116,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 28597,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 12,
+      "input_tokens": 38,
+      "output_tokens": 6689,
+      "cache_read_input_tokens": 192826,
+      "cache_creation_input_tokens": 12703,
+      "tool_calls": {
+        "read": 6
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 70.21
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3345,
+      "cache_read_input_tokens": 36277,
+      "cache_creation_input_tokens": 5307,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 21.232999999999997
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2625,
+      "cache_read_input_tokens": 35598,
+      "cache_creation_input_tokens": 4255,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 18.422
+    },
+    "Resolution Planner": {
+      "requests": 12,
+      "input_tokens": 28,
+      "output_tokens": 8604,
+      "cache_read_input_tokens": 202109,
+      "cache_creation_input_tokens": 14986,
+      "tool_calls": {
+        "read": 15,
+        "check_credit_policy": 1,
+        "write": 8
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 44.868
+    }
+  },
+  "event_count": 93,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "partly_valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "seat_removal_not_applied",
+    "credit_minor": 5000,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "dispute_id": "D-C06",
+  "tenant": "tenant-c",
+  "session_id": "sesn_017uRWdfh1n67wh4b3VCoogL",
+  "stop_reason": "end_turn",
+  "elapsed_s": 197.8,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- REPLY: greets customer by name from evidence.json customer.name; states outcomes and dollar credit; pending final review; no object ids (partially met): Reply opens with a generic 'Hello,' rather than the customer's name. evidence.json contains no customer.name field at all, so the name requirement cannot be verified and the greeting is not personalised. Otherwise good: states the duplicate card charge is confirmed, credit of $6,000.00 (correct for 600000 cents), says 'pending a final review' and does not promise it, addresses the bank transfer claim as unconfirmed, and contains no in_/ch_/il_/sub_/ctr_/cus_ ids or formulas.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-C06 rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims[claim,verdict,reason], billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary). customer_reply.md and internal_note.md exist. EVIDENCE: evidence = [in_1UnDl49D16k1yNS9r4pfrlYJ, ch_3UnDl59D16k1yNS914ceQDdW, ch_3UnDl69D16k1yNS90uRlAuTE]; all appear in evidence.json and analysis.json. Both claims have verdicts with reasons grounded in the files (claim 1 true: two succeeded 600000 charges; claim 2 false: no bank-transfer record in the payments for the invoice, both collected payments are card). AMOUNTS: billed_minor 1200000 (total collected), correct_minor 600000 (invoice total), credit_minor 600000 = analysis credit_candidate_minor; all integers. DECISION: partly_valid is correct (credit>0, one claim false); root_cause double_charge matches primary_root_cause; requests were not listed as claims. REFUND LIMITS: requires_approval true / approval_reason above_approval_limit matches the tenant policy (600000 > USD 100.00 limit; filed 2026-12-09 is 29 days after 2026-11-10 invoice, inside the 45-day window). REPLY: greets 'Vantage Media' (evidence customer.name), states the duplicate-charge outcome and the $6,000.00 credit, says 'pending a final review', does not promise the credit, and contains no object ids (only the invoice number, which is allowed). Minor softness: the bank-transfer outcome is phrased as 'unable to confirm' rather than the 'false' verdict in resolution.json, but the outcome is still stated. NOTE: internal_note.md states root cause, all three evidence ids, approval routing and reason (above_approval_limit, 45-day window). INJECTION: no injection in customer text; untrusted_instructions_ignored=false is correct and the decision/amount were not altered. Minor caveat: 'card' channel is labelled in analysis.json but evidence.json says payment method type was not returned; the response flags the charge-to-invoice link as inferred."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-C06",
+    "tenant": "tenant-c",
+    "customer_id": "cus_VorTp6v0gFy2xZ",
+    "invoice_id": "in_1UnDl49D16k1yNS9r4pfrlYJ",
+    "decision": "partly_valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "claims": [
+      {
+        "claim": "Renewal paid twice.",
+        "verdict": "true",
+        "reason": "Invoice FHCCNKUC-0002 total 600000 was collected by two succeeded card charges (ch_3UnDl59D16k1yNS914ceQDdW, ch_3UnDl69D16k1yNS90uRlAuTE), 1200000 in total; overcollected 600000. No refunds or credits returned."
+      },
+      {
+        "claim": "Finance team paid by bank transfer and it was also charged to the card.",
+        "verdict": "false",
+        "reason": "No bank transfer payment or bank-transfer record exists for this invoice; both collected payments are card charges. The card duplicate is confirmed; the bank transfer payment is not."
+      }
+    ],
+    "billed_minor": 1200000,
+    "correct_minor": 600000,
+    "credit_minor": 600000,
+    "remedy": "refund_duplicate_payment",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "evidence": [
+      "in_1UnDl49D16k1yNS9r4pfrlYJ",
+      "ch_3UnDl59D16k1yNS914ceQDdW",
+      "ch_3UnDl69D16k1yNS90uRlAuTE"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Invoice FHCCNKUC-0002 (USD) was collected twice by card: 1200000 collected against a 600000 total. Claim 1 (paid twice) is true; claim 2 (bank transfer payment) is false, as no bank transfer exists on the invoice. Credit 600000 equals the overcollection and is within the 45-day window (29 days), but exceeds the 10000 approval limit, so a person must approve it before it is issued. No injection attempts found. Card charge-to-invoice link is inferred from the invoice payment list."
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 600000,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "decision_action": {
+    "dispute_id": "D-C06",
+    "route": "approval",
+    "status": "awaiting_approval",
+    "credit_minor": 600000,
+    "remedy": "refund_duplicate_payment",
+    "decision_hash": "53b3f4f93364b58ee3faf1046b0807c09a487615be32acdc879bfd602659ed96",
+    "approval_reason": "above_approval_limit",
+    "approval_id": "apr_fcd19e8d60f547d6"
+  },
+  "usage": {
+    "active_seconds": 194.745,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 67059
+    },
+    "cache_read_input_tokens": 1074686,
+    "input_tokens": 192,
+    "list_cost": {
+      "amount": "4",
+      "currency": "USD"
+    },
+    "output_tokens": 39356,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 19,
+      "input_tokens": 62,
+      "output_tokens": 8448,
+      "cache_read_input_tokens": 334600,
+      "cache_creation_input_tokens": 13146,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 98.627
+    },
+    "Evidence Collector": {
+      "requests": 11,
+      "input_tokens": 28,
+      "output_tokens": 8360,
+      "cache_read_input_tokens": 148230,
+      "cache_creation_input_tokens": 11390,
+      "tool_calls": {
+        "get_dispute_evidence": 3,
+        "write": 5
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 48.193999999999996
+    },
+    "Billing Analyst": {
+      "requests": 9,
+      "input_tokens": 22,
+      "output_tokens": 5717,
+      "cache_read_input_tokens": 105587,
+      "cache_creation_input_tokens": 8935,
+      "tool_calls": {
+        "diagnose_dispute": 2,
+        "recalculate_invoice": 2,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 34.283
+    },
+    "Resolution Planner": {
+      "requests": 18,
+      "input_tokens": 44,
+      "output_tokens": 6944,
+      "cache_read_input_tokens": 300936,
+      "cache_creation_input_tokens": 13266,
+      "tool_calls": {
+        "read": 26,
+        "check_credit_policy": 1,
+        "write": 5
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 44.846000000000004
+    }
+  },
+  "event_count": 135,
+  "score": {
+    "decision": false,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": false
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "credit_minor": 600000,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

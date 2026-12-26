@@ -1,0 +1,40 @@
+{
+  "dispute_id": "D-B01",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorToWOJXpZB7H",
+  "invoice_id": "in_1UnDkTAnNJVXDrM34WgruoCD",
+  "decision": "valid",
+  "root_cause": "metering_bug",
+  "subtype": "duplicate_ingestion",
+  "claims": [
+    {
+      "claim": "Customer's own logs show about 180,000 API calls in November 2026.",
+      "verdict": "unverifiable",
+      "reason": "Customer-side logs are not available to billing tools. Billing records show 180,000 unique calls once the duplicate batch is removed, which is consistent with the customer's figure but does not verify their logs."
+    },
+    {
+      "claim": "Customer was billed for 189,000 API calls.",
+      "verdict": "true",
+      "reason": "Invoice line ii_1UnDkTAnNJVXDrM34nZGSbDy bills 189,000 calls (89,000 over the 100,000 included); metered usage total is 189,000 including a duplicate ingestion of batch_20261114_00045 (9,000 calls)."
+    }
+  ],
+  "billed_minor": 8460,
+  "correct_minor": 8100,
+  "credit_minor": 360,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_1UnDkTAnNJVXDrM34WgruoCD",
+    "ii_1UnDkTAnNJVXDrM34nZGSbDy",
+    "ii_1UnDkTAnNJVXDrM3Gwc5qvkA",
+    "ch_3UnDkVAnNJVXDrM30iu75Kyo",
+    "cus_VorToWOJXpZB7H",
+    "sub_syn_b_0001",
+    "ctr_syn_b_0001",
+    "batch_20261114_00045",
+    "mtr_syn_b_0046"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Usage batch batch_20261114_00045 was ingested twice, adding 9,000 duplicate API calls to November usage (189,000 billed vs 180,000 unique). Over-billing is 360 cents (USD 3.60) against the 8,460 invoice total, corrected to 8,100. Credit note for 360 issued within the approval limit and refund window; no approval required. Customer's own log count cannot be verified."
+}

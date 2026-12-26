@@ -1,0 +1,29 @@
+{
+  "dispute_id": "D-A06",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQtdlMD5wIKa",
+  "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "Prorated charge for the October upgrade to Business does not match the pricing page",
+      "verdict": "unverifiable",
+      "reason": "No pricing-page content was retrieved, and the contract inputs (monthly per-seat prices, days_in_billing_month) were not returned, so the pricing-page comparison cannot be made. The billed-versus-recalculated difference (6600 vs 6387 minor, root cause proration_error, 30-day month used instead of 31) comes from the billing engine recalculation in analysis.json, not from the pricing page."
+    }
+  ],
+  "billed_minor": 6600,
+  "correct_minor": 6387,
+  "credit_minor": 213,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "outside_refund_window",
+  "evidence": [
+    "in_1UnDj65K9DW5RX2oD9hSURJo",
+    "ii_1UnDj65K9DW5RX2oEWTd0ChW",
+    "ii_1UnDj75K9DW5RX2oyBp8gmbn"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade proration on invoice 1Z0JZNH3-0004 used a 30-day month instead of 31, overbilling USD 2.13 (credit_minor 213). Credit is within the approval limit but the dispute was filed 53 days after the invoice date, outside the 30-day refund window, so a person must approve before any credit is issued. The pricing-page claim is unverifiable; the billed-versus-recalculated difference comes from the billing engine recalculation, not the pricing page. Request to recheck was actioned; no injection found. Billing Analyst could not read the policy store at analysis time; policy was read directly from tenant-a refund_policy.md. "
+}

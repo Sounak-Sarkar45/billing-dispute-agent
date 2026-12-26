@@ -1,0 +1,38 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQTfSyVMQjhd",
+  "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "Moved from Team to Business on December 3 for 10 seats",
+      "verdict": "true",
+      "reason": "Subscription history shows an immediate upgrade from team to business, 10 seats, effective 2026-12-03."
+    },
+    {
+      "claim": "Upgrade charge is higher than it should be for the rest of the month",
+      "verdict": "true",
+      "reason": "Invoice prorated the remaining 29 days over a 30-day month; December has 31 days per contract. Net overbilling of 468 minor units confirmed by recalculation."
+    }
+  ],
+  "billed_minor": 14500,
+  "correct_minor": 14032,
+  "credit_minor": 468,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQTfSyVMQjhd",
+    "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "ii_1UnDiA5K9DW5RX2outYN59Za",
+    "ii_1UnDiA5K9DW5RX2oBiizl9fJ",
+    "ch_3UnDiC5K9DW5RX2o0GEUY5Uw",
+    "sub_syn_a_0001",
+    "ctr_syn_a_0001"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade on 2026-12-03 (Team to Business, 10 seats) was prorated over 30 days instead of the 31-day December billing month, overcharging 468 minor units net. Credit note of 468 is within the 5000 approval limit and the 30-day refund window (dispute filed 5 days after invoice), so no approval needed."
+}

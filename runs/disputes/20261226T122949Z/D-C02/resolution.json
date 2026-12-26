@@ -1,0 +1,48 @@
+{
+  "dispute_id": "D-C02",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTW7PBEOVsOr",
+  "invoice_id": "in_1UnDkZ9D16k1yNS9HIEYOP65",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "months_instead_of_days",
+  "claims": [
+    {
+      "claim": "The upgrade charge from Pro to Enterprise looks slightly off compared with a day-based calculation.",
+      "verdict": "true",
+      "reason": "Line ii_1UnDkZ9D16k1yNS9ZY5Mcp7B is labelled remaining_months=4.5 (month-based), while contract ctr_syn_c_0002 requires proration by days; the Analyst's day-based expected amount is 1438 minor units lower."
+    }
+  ],
+  "billed_minor": 225000,
+  "correct_minor": 223562,
+  "credit_minor": 1438,
+  "currency": "USD",
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "approval_route": "none",
+  "policy_reference": "/mnt/memory/policy-tenant-c/refund_policy.md: Credits (credit = over-billed amount); Approval (limit USD 100.00; refund window 45 days); Billing rules (mid-term upgrades prorated by days)",
+  "policy_checks": {
+    "approval_limit_minor": 10000,
+    "credit_within_limit": true,
+    "days_since_invoice": 15,
+    "refund_window_days": 45,
+    "within_refund_window": true
+  },
+  "evidence": [
+    "cus_VorTW7PBEOVsOr",
+    "in_1UnDkZ9D16k1yNS9HIEYOP65",
+    "ii_1UnDkZ9D16k1yNS9ZY5Mcp7B",
+    "ctr_syn_c_0002",
+    "sub_syn_c_0002",
+    "ch_3UnDkb9D16k1yNS90l6arcbm",
+    "in_1UnDkW9D16k1yNS9GoR0aDl8"
+  ],
+  "evidence_paths": [
+    "/mnt/session/work/evidence.json",
+    "/mnt/session/work/analysis.json"
+  ],
+  "expected_amount_verified": false,
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade Pro->Enterprise (16 Nov 2026) was prorated by months (4.5/12) instead of the contract's day-based method, overcharging 1438 minor units. Credit note of USD 14.38, within approval limit and refund window; no approval required. Expected amount rests on the Analyst's price_difference, which the tools did not return; confirm before posting."
+}

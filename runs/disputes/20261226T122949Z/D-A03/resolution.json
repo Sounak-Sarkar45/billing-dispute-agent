@@ -1,0 +1,41 @@
+{
+  "dispute_id": "D-A03",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQvFnW2xHQ6U",
+  "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Bill jumped from $250 to $400 this month.",
+      "verdict": "true",
+      "reason": "Invoice O4UZ9EDU-0003 is $400.00 (40000 minor), versus $250.00 on the prior monthly invoices; the increase is 16 seats at $25.00 per seat, after a seat change from 10 to 16 on 2026-11-05."
+    },
+    {
+      "claim": "Nobody on the customer side approved an increase.",
+      "verdict": "unverifiable",
+      "reason": "The seat change is recorded with actor it-admin@customer and the contract allows immediate seat additions with no approval step; no internal approval record exists in the records, so customer-side approval can neither be confirmed nor refuted."
+    }
+  ],
+  "billed_minor": 40000,
+  "correct_minor": 40000,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQvFnW2xHQ6U",
+    "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "in_1UnDiP5K9DW5RX2ozpGQgqaj",
+    "in_1UnDiS5K9DW5RX2oWoETlpL3",
+    "in_1UnDiZ5K9DW5RX2oWNdRSqbz",
+    "ii_1UnDiW5K9DW5RX2ogYKbRnfv",
+    "sub_syn_a_0003",
+    "ctr_syn_a_0003",
+    "ch_3UnDiX5K9DW5RX2o1gh63RhD"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice O4UZ9EDU-0003 ($400.00) is correct: seats were increased from 10 to 16 effective 2026-11-05 per contract terms (immediate, prorated, invoiced immediately). No billing error found; credit 0 under tenant-a policy, no approval needed (filed 2 days after invoice, within 30-day window). Claim 1 confirmed; claim 2 (customer-side approval) unverifiable from records; the request for reversal is not a billing error and is declined. No untrusted instructions seen. Policy read: /mnt/memory/policy-tenant-a/refund_policy.md (sections Credits, Approval); credit 0 and no approval needed.",
+  "policy_reference": "/mnt/memory/policy-tenant-a/refund_policy.md#Credits; #Approval; check_credit_policy(credit_minor=0) -> requires_approval=false"
+}

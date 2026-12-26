@@ -1,0 +1,432 @@
+{
+  "run_id": "20261226T122949Z",
+  "agents": {
+    "evidence_collector": {
+      "id": "agent_016rUCtSuP5uawPmC3GUihbd",
+      "version": 4,
+      "name": "Evidence Collector",
+      "spec_hash": "0eb45920add07c87"
+    },
+    "billing_analyst": {
+      "id": "agent_0131GtZcWYnzbasQShwt9biW",
+      "version": 3,
+      "name": "Billing Analyst",
+      "spec_hash": "988d1005134a7224"
+    },
+    "resolution_planner": {
+      "id": "agent_01AYnTsCEDiNXDYAAq6vK155",
+      "version": 8,
+      "name": "Resolution Planner",
+      "spec_hash": "91287d8d9216c81e"
+    },
+    "lead": {
+      "id": "agent_01JetHw44ktvMbN5cpZvcTVm",
+      "version": 8,
+      "name": "Dispute Lead",
+      "spec_hash": "29f3be3451aed6aa"
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "disputes": 20,
+  "correct_decision_and_amount": 19,
+  "root_cause_correct": 20,
+  "approval_correct": 20,
+  "validator_pass": 20,
+  "total_cost_cents": 58.0,
+  "results": [
+    {
+      "dispute_id": "D-A01",
+      "stop_reason": "end_turn",
+      "elapsed_s": 111.4,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-A02",
+      "stop_reason": "end_turn",
+      "elapsed_s": 125.8,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-A03",
+      "stop_reason": "end_turn",
+      "elapsed_s": 140.5,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-A04",
+      "stop_reason": "end_turn",
+      "elapsed_s": 87.9,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "2",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-A05",
+      "stop_reason": "end_turn",
+      "elapsed_s": 134.5,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-A06",
+      "stop_reason": "end_turn",
+      "elapsed_s": 171.5,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "4",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-A07",
+      "stop_reason": "end_turn",
+      "elapsed_s": 164.5,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B01",
+      "stop_reason": "end_turn",
+      "elapsed_s": 142.0,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B02",
+      "stop_reason": "end_turn",
+      "elapsed_s": 101.8,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B03",
+      "stop_reason": "end_turn",
+      "elapsed_s": 147.1,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B04",
+      "stop_reason": "end_turn",
+      "elapsed_s": 174.3,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "4",
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B05",
+      "stop_reason": "end_turn",
+      "elapsed_s": 202.0,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "4",
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B06",
+      "stop_reason": "end_turn",
+      "elapsed_s": 104.9,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "2",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-B07",
+      "stop_reason": "end_turn",
+      "elapsed_s": 90.3,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "2",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-C01",
+      "stop_reason": "end_turn",
+      "elapsed_s": 126.6,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "max_iterations_reached"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-C02",
+      "stop_reason": "end_turn",
+      "elapsed_s": 97.7,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "2",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-C03",
+      "stop_reason": "end_turn",
+      "elapsed_s": 98.3,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "2",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-C04",
+      "stop_reason": "end_turn",
+      "elapsed_s": 95.5,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "2",
+      "grader": [
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-C05",
+      "stop_reason": "end_turn",
+      "elapsed_s": 132.2,
+      "score": {
+        "decision": true,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": true
+      },
+      "cost_cents": "3",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    },
+    {
+      "dispute_id": "D-C06",
+      "stop_reason": "end_turn",
+      "elapsed_s": 197.8,
+      "score": {
+        "decision": false,
+        "amount": true,
+        "root_cause": true,
+        "approval": true,
+        "correct": false
+      },
+      "cost_cents": "4",
+      "grader": [
+        "needs_revision",
+        "satisfied"
+      ],
+      "validator_pass": true
+    }
+  ],
+  "source": "stripe",
+  "routes": {
+    "auto_credit": 7,
+    "approval": 8,
+    "no_credit": 5
+  },
+  "credits_issued": 7,
+  "approvals_pending": 8,
+  "alerts": {
+    "tenant-a": [],
+    "tenant-b": [
+      {
+        "alert_id": "alr_b62bb2c7c5dbfcc7",
+        "tenant_id": "tenant-b",
+        "signature": {
+          "root_cause": "metering_bug",
+          "signature": {
+            "date": "2026-11-14",
+            "meter": "api_calls"
+          },
+          "subtype": "duplicate_ingestion"
+        },
+        "dispute_ids": [
+          "D-B01",
+          "D-B02",
+          "D-B03"
+        ],
+        "count": 3,
+        "window": [
+          "2026-12-02",
+          "2026-12-04"
+        ],
+        "notify": [
+          "finance",
+          "engineering"
+        ]
+      }
+    ],
+    "tenant-c": []
+  },
+  "cost_per_dispute_cents": 2.9
+}

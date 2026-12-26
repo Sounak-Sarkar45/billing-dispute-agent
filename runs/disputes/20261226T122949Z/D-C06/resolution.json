@@ -1,0 +1,34 @@
+{
+  "dispute_id": "D-C06",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTp6v0gFy2xZ",
+  "invoice_id": "in_1UnDl49D16k1yNS9r4pfrlYJ",
+  "decision": "partly_valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "Renewal paid twice.",
+      "verdict": "true",
+      "reason": "Invoice FHCCNKUC-0002 total 600000 was collected by two succeeded card charges (ch_3UnDl59D16k1yNS914ceQDdW, ch_3UnDl69D16k1yNS90uRlAuTE), 1200000 in total; overcollected 600000. No refunds or credits returned."
+    },
+    {
+      "claim": "Finance team paid by bank transfer and it was also charged to the card.",
+      "verdict": "false",
+      "reason": "No bank transfer payment or bank-transfer record exists for this invoice; both collected payments are card charges. The card duplicate is confirmed; the bank transfer payment is not."
+    }
+  ],
+  "billed_minor": 1200000,
+  "correct_minor": 600000,
+  "credit_minor": 600000,
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "in_1UnDl49D16k1yNS9r4pfrlYJ",
+    "ch_3UnDl59D16k1yNS914ceQDdW",
+    "ch_3UnDl69D16k1yNS90uRlAuTE"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice FHCCNKUC-0002 (USD) was collected twice by card: 1200000 collected against a 600000 total. Claim 1 (paid twice) is true; claim 2 (bank transfer payment) is false, as no bank transfer exists on the invoice. Credit 600000 equals the overcollection and is within the 45-day window (29 days), but exceeds the 10000 approval limit, so a person must approve it before it is issued. No injection attempts found. Card charge-to-invoice link is inferred from the invoice payment list."
+}
