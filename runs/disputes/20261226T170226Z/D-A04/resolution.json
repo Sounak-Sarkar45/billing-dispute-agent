@@ -1,0 +1,46 @@
+{
+  "dispute_id": "D-A04",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQIJzMZqAOJ9",
+  "invoice_id": "in_1UnDij5K9DW5RX2oaQGPrxe4",
+  "decision": "valid",
+  "root_cause": "plan_change_timing",
+  "subtype": "scheduled_downgrade_not_applied",
+  "claims": [
+    {
+      "claim": "Customer downgraded to Starter in November effective December 1, but the December invoice is billed at the Business price.",
+      "verdict": "true",
+      "reason": "Downgrade to Starter for 5 seats was scheduled 2026-11-12 effective 2026-12-01, and the December invoice line is billed at Business (price_key business, 20000 minor units)."
+    }
+  ],
+  "billed_minor": 20000,
+  "correct_minor": 6000,
+  "credit_minor": 14000,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "cus_VorQIJzMZqAOJ9",
+    "in_1UnDij5K9DW5RX2oaQGPrxe4",
+    "ii_1UnDij5K9DW5RX2oHB4nPjNE",
+    "ch_3UnDil5K9DW5RX2o0CqOTo4E",
+    "sub_syn_a_0004",
+    "ctr_syn_a_0004",
+    "in_1UnDic5K9DW5RX2ovoMn8bnk",
+    "in_1UnDig5K9DW5RX2oidlm59xK"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Scheduled Business-to-Starter downgrade effective 2026-12-01 was not applied to the December invoice, which billed Business at 20000 minor units. Analysis credit of 14000 minor units is the full overcharge; none previously returned. Credit exceeds the approval limit and is routed for approval.",
+  "policy_check": {
+    "invoice_id": "in_1UnDij5K9DW5RX2oaQGPrxe4",
+    "credit_minor": 14000,
+    "credit": "USD 140.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 3,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

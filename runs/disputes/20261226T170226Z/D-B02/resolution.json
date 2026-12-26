@@ -1,0 +1,46 @@
+{
+  "dispute_id": "D-B02",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTvR3noI5U7D",
+  "invoice_id": "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+  "decision": "partly_valid",
+  "root_cause": "metering_bug",
+  "subtype": "duplicate_ingestion",
+  "claims": [
+    {
+      "claim": "Customer never exceeds the 100k included calls, so the November overage charge should be zero and removed.",
+      "verdict": "false",
+      "reason": "Usage for November 2026 is 146,500 calls against 100,000 included, so an overage is owed. A duplicated usage batch (batch_20261114_00117) double-billed 6,500 calls, which is the only billing error; it is credited."
+    }
+  ],
+  "billed_minor": 6760,
+  "correct_minor": 6500,
+  "credit_minor": 260,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTvR3noI5U7D",
+    "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+    "ii_1UnDkbAnNJVXDrM3Gs5QAoO7",
+    "ch_3UnDkcAnNJVXDrM30O6CZKOH",
+    "ctr_syn_b_0002",
+    "sub_syn_b_0002",
+    "batch_20261114_00117",
+    "mtr_syn_b_0119"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes the November API overage as zero. Usage was 146,500 calls vs 100,000 included, so the overage is owed. A duplicate ingestion of batch_20261114_00117 double-billed 6,500 calls: overcharge USD 2.60 (260 minor), already credited via credit note, so remaining_credit_minor is 0. Within 60-day window (3 days), under USD 200 limit; no approval required.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+    "credit_minor": 260,
+    "credit": "USD 2.60",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 3,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

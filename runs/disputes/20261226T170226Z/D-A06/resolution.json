@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-A06",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQtdlMD5wIKa",
+  "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "The prorated charge for the October upgrade to Business does not match the pricing page. Recheck it.",
+      "verdict": "unverifiable",
+      "reason": "Pricing page figures were not available, so the pricing-page comparison cannot be made. The records do show a proration error: the 22 remaining days were divided by 30 instead of the 31-day billing month, overcharging the invoice by 213 minor units."
+    }
+  ],
+  "billed_minor": 6600,
+  "correct_minor": 6387,
+  "credit_minor": 213,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "outside_refund_window",
+  "evidence": [
+    "cus_VorQtdlMD5wIKa",
+    "in_1UnDj65K9DW5RX2oD9hSURJo",
+    "ii_1UnDj65K9DW5RX2oEWTd0ChW",
+    "ii_1UnDj75K9DW5RX2oyBp8gmbn",
+    "ch_3UnDj85K9DW5RX2o03VRO1Ro",
+    "sub_syn_a_0006",
+    "ctr_syn_a_0006"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade of Cedar Collective from Team to Business on 2026-10-10 (6 seats) was prorated over 30 days instead of the 31-day October billing month. Correct charge is 6387 vs billed 6600, a 213 minor-unit overcharge. Pricing-page comparison could not be performed (no pricing data available), so that claim is unverifiable; the proration error is confirmed by the records. No prior returns. Credit is outside the 30-day refund window (53 days since invoice), so it is routed for approval. No untrusted instructions were present in the dispute or tool text.",
+  "policy_check": {
+    "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+    "credit_minor": 213,
+    "credit": "USD 2.13",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 53,
+    "within_refund_window": false,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "outside_refund_window"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "dispute_id": "D-B05",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTdTGC4K5gp6",
+  "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+  "decision": "valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "Two charges for the same invoice: card shows $49.00 on Nov 1 and again on Nov 2; customer should only pay once.",
+      "verdict": "true",
+      "reason": "Two succeeded $49.00 card charges (2026-11-01 and 2026-11-02) exist against invoice U4OAL7JA-0001, whose total is $49.00. The duplicate was already fully refunded."
+    }
+  ],
+  "billed_minor": 9800,
+  "correct_minor": 4900,
+  "credit_minor": 4900,
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_1UnDktAnNJVXDrM3b79egwI3",
+    "ch_3UnDkwAnNJVXDrM31mI05Do7",
+    "ch_3UnDkwAnNJVXDrM304RYwMvl"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer was charged the $49.00 invoice twice (Nov 1 and Nov 2). Overcharge is $49.00, already fully refunded per the payment record, so remaining credit is $0. Policy check: within approval limit and refund window, no approval required.",
+  "policy_check": {
+    "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+    "credit_minor": 4900,
+    "credit": "USD 49.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 14,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "dispute_id": "D-B06",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTzJsLsxU95l",
+  "invoice_id": "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+  "decision": "valid",
+  "root_cause": "metering_bug",
+  "subtype": "period_boundary",
+  "claims": [
+    {
+      "claim": "Our dashboard shows 250,000 calls for November, but the invoice says 262,000.",
+      "verdict": "true",
+      "reason": "Invoice line states 262,000 calls billed for Nov 2026, while November usage records total 250,000; the extra 12,000 calls are dated 2026-12-01, outside the billing period, but were billed."
+    }
+  ],
+  "billed_minor": 11380,
+  "correct_minor": 10900,
+  "credit_minor": 480,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTzJsLsxU95l",
+    "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+    "VBEMPHQY-0002",
+    "ii_1UnDl6AnNJVXDrM3DIQwC7q0",
+    "mtr_syn_b_0425",
+    "ctr_syn_b_0006",
+    "batch_20261101_00392",
+    "batch_20261130_00421"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputed November API overage (262,000 billed vs 250,000 on dashboard). Usage records total 250,000 for November; 12,000 calls dated 2026-12-01 were billed in the November period, causing a 480-cent overage. Claim confirmed. Credit candidate 480 cents, already returned in full (already_returned_minor 480); remaining_credit_minor 0. Within refund window, under approval limit, no approval required.",
+  "policy_check": {
+    "invoice_id": "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+    "credit_minor": 480,
+    "credit": "USD 4.80",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 3,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

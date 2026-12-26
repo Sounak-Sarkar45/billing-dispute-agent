@@ -1,0 +1,51 @@
+{
+ "dispute_id": "D-C05",
+ "tenant": "tenant-c",
+ "customer_id": "cus_VorTuMGTxDGCZY",
+ "invoice_id": "in_1UnDkw9D16k1yNS9tGnhMk9C",
+ "decision": "partly_valid",
+ "root_cause": "contract_mismatch",
+ "subtype": "included_item_charged",
+ "claims": [
+  {
+   "claim": "Renewal price went up without notice.",
+   "verdict": "false",
+   "reason": "Renewal uplift is 4.35% (USD 11,500.00 to 12,000.00), within the contract's 5% cap; notice was sent 2026-09-15, 77 days before renewal, above the 60-day requirement."
+  },
+  {
+   "claim": "Charged for premium support, which is included in Enterprise.",
+   "verdict": "true",
+   "reason": "Contract states premium support is included at no charge on Enterprise plans; the invoice bills a USD 1,200.00 premium support line that the subscription does not include."
+  }
+ ],
+ "billed_minor": 1437150,
+ "correct_minor": 1306500,
+ "credit_minor": 130650,
+ "remedy": "credit_note",
+ "requires_approval": true,
+ "approval_reason": "above_approval_limit",
+ "evidence": [
+  "cus_VorTuMGTxDGCZY",
+  "in_1UnDkw9D16k1yNS9tGnhMk9C",
+  "ii_1UnDkw9D16k1yNS9v3YrPIpi",
+  "ii_1UnDkx9D16k1yNS9gsfXECeq",
+  "ch_3UnDkz9D16k1yNS91JEexNQ9",
+  "sub_syn_c_0005",
+  "ctr_syn_c_0005",
+  "in_1UnDks9D16k1yNS9bkBHMqXR"
+ ],
+ "untrusted_instructions_ignored": false,
+ "summary": "Customer's premium support charge is an error: premium support is included at no charge on Enterprise, so the USD 1,306.50 overcharge is credited. The price-increase claim is false: the 4.35% uplift is within the 5% cap and notice was given on time. Credit exceeds the USD 100.00 approval limit, so it is routed for approval. Dispute filed 5 days after invoice, inside the 45-day window. No amount already returned.",
+ "policy_check": {
+  "invoice_id": "in_1UnDkw9D16k1yNS9tGnhMk9C",
+  "credit_minor": 130650,
+  "credit": "USD 1,306.50",
+  "approval_limit_minor": 10000,
+  "refund_window_days": 45,
+  "days_since_invoice": 5,
+  "within_refund_window": true,
+  "credit_within_invoice_amount": true,
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit"
+ }
+}

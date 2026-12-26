@@ -1,0 +1,183 @@
+{
+  "dispute_id": "D-C02",
+  "tenant": "tenant-c",
+  "session_id": "sesn_0136d4X8rJC2EBL8UYxtdZX1",
+  "stop_reason": "end_turn",
+  "elapsed_s": 83.7,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-C02 resolution deliverables meet the rubric (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims with claim/verdict/reason, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists the invoice id, line ii_1UnDkZ9D16k1yNS9ZY5Mcp7B, charge ch_3UnDkb9D16k1yNS90l6arcbm, sub_syn_c_0002, ctr_syn_c_0002 and prior invoice; all appear in evidence.json evidence_ids. The single claim has verdict 'true' with a reason grounded in the invoice line metadata (remaining_months=4.5 vs contract day-based method). AMOUNTS: billed_minor 225000 and correct_minor 223562 match analysis; credit_minor 1438 equals credit_candidate_minor and is the whole overcharge; remaining_credit_minor is 0 and already_returned is 1438, and the reply offers no further payment, consistent with the rule. DECISION: 'valid' is correct (credit>0, no false claim); root_cause proration_error matches primary_root_cause. REFUND LIMITS: requires_approval false and approval_reason null match policy_check (credit 1438, 15 days within 45-day window, under 10000 limit). REPLY: greets 'Dear Lumen Collective' (matches customer name), states the outcome, gives $14.38, says it was already refunded/credited, no object ids or formulas. INTERNAL NOTE: states root cause, all evidence ids, and routing with reason. INJECTION: none present; untrusted_instructions_ignored false is correct. Minor quibble: the claim reason states the day-based amount is 'lower by 1438' while evidence.json notes the price difference is not in tool results; this is derived in analysis so not a grading failure."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-C02",
+    "tenant": "tenant-c",
+    "customer_id": "cus_VorTW7PBEOVsOr",
+    "invoice_id": "in_1UnDkZ9D16k1yNS9HIEYOP65",
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "months_instead_of_days",
+    "claims": [
+      {
+        "claim": "The upgrade charge from Pro to Enterprise looks slightly off compared with a day-based calculation.",
+        "verdict": "true",
+        "reason": "The invoice line was prorated by months (4.5 of 12) instead of the contract's day-based method; the day-based amount is lower by 1438 minor units."
+      }
+    ],
+    "billed_minor": 225000,
+    "correct_minor": 223562,
+    "credit_minor": 1438,
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorTW7PBEOVsOr",
+      "in_1UnDkZ9D16k1yNS9HIEYOP65",
+      "ii_1UnDkZ9D16k1yNS9ZY5Mcp7B",
+      "ch_3UnDkb9D16k1yNS90l6arcbm",
+      "sub_syn_c_0002",
+      "ctr_syn_c_0002",
+      "in_1UnDkW9D16k1yNS9GoR0aDl8"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer disputed the Pro-to-Enterprise upgrade proration on invoice LQCNYDXM-0002. The line used a 4.5-month method, but the contract prorates by days. The day-based correct total is 223562 vs billed 225000, an overcharge of 1438 minor units. The 1438 was already returned per analysis (already_returned_minor), so remaining_credit_minor is 0. Within the refund window and below the approval limit; no approval needed. No untrusted instructions found.",
+    "policy_check": {
+      "invoice_id": "in_1UnDkZ9D16k1yNS9HIEYOP65",
+      "credit_minor": 1438,
+      "credit": "USD 14.38",
+      "approval_limit_minor": 10000,
+      "refund_window_days": 45,
+      "days_since_invoice": 15,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 1438,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-C02",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 1438,
+    "remedy": "credit_note",
+    "decision_hash": "db126e82ae52d08a6c84c6e2ccfccca0f45d65659ac54fa3ebe1fc8e38166fe8",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-c-D-C02-db126e82ae52d08a",
+      "external_id": "cn_1UnLsd9D16k1yNS9yx2BlBVK",
+      "status": "issued",
+      "replayed": true
+    }
+  },
+  "usage": {
+    "active_seconds": 75.64,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24588
+    },
+    "cache_read_input_tokens": 353243,
+    "input_tokens": 86,
+    "list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "output_tokens": 12683,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 10,
+      "input_tokens": 32,
+      "output_tokens": 2437,
+      "cache_read_input_tokens": 123638,
+      "cache_creation_input_tokens": 4788,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 23.994
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1577,
+      "cache_read_input_tokens": 33655,
+      "cache_creation_input_tokens": 3061,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 10.491
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1143,
+      "cache_read_input_tokens": 32225,
+      "cache_creation_input_tokens": 1953,
+      "tool_calls": {
+        "write": 2,
+        "diagnose_dispute": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 8.254999999999999
+    },
+    "Resolution Planner": {
+      "requests": 10,
+      "input_tokens": 24,
+      "output_tokens": 5309,
+      "cache_read_input_tokens": 127576,
+      "cache_creation_input_tokens": 8291,
+      "tool_calls": {
+        "read": 12,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 32.056000000000004
+    }
+  },
+  "event_count": 69,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "months_instead_of_days",
+    "credit_minor": 1438,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

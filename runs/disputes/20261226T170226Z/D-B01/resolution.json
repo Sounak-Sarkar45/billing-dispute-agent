@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-B01",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorToWOJXpZB7H",
+  "invoice_id": "in_1UnDkTAnNJVXDrM34WgruoCD",
+  "decision": "valid",
+  "root_cause": "metering_bug",
+  "subtype": "duplicate_ingestion",
+  "claims": [
+    {
+      "claim": "November API usage is inflated: customer logs show about 180k calls but billed for 189,000.",
+      "verdict": "true",
+      "reason": "Usage records show 9,000 calls (mtr_syn_b_0045 and mtr_syn_b_0046, same batch and day, same value) ingested twice, so billed 189,000 vs 180,000 unique calls. Customer's own logs are not in the records, but the duplicate is confirmed by the billing data."
+    }
+  ],
+  "billed_minor": 8460,
+  "correct_minor": 8100,
+  "credit_minor": 360,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_1UnDkTAnNJVXDrM34WgruoCD",
+    "ii_1UnDkTAnNJVXDrM34nZGSbDy",
+    "mtr_syn_b_0045",
+    "mtr_syn_b_0046",
+    "batch_20261114_00045",
+    "ctr_syn_b_0001",
+    "cus_VorToWOJXpZB7H"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Duplicate ingestion of 9,000 November 14 API calls (batch_20261114_00045) overbilled 360 minor units. Analysis already returned 360 via credit note, so remaining credit is 0. Policy check: within 200 USD approval limit, within 60-day window (2 days since invoice), no approval required. Decision valid; credit_minor 360 per analysis.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkTAnNJVXDrM34WgruoCD",
+    "credit_minor": 360,
+    "credit": "USD 3.60",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 2,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

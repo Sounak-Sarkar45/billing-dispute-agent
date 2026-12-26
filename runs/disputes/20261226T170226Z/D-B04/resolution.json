@@ -1,0 +1,55 @@
+{
+  "dispute_id": "D-B04",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTfkPBmvMvIF",
+  "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "November overage is way above normal",
+      "verdict": "unverifiable",
+      "reason": "The 8,400 overage line matches 210,000 billable calls at the contract rate, so the amount is correct as billed. Nov 20-21 batches (41,000 and 38,500 calls) are 3-4x typical days, but no prior-period overage exists in the records to benchmark 'normal'."
+    },
+    {
+      "claim": "metering appears broken",
+      "verdict": "unverifiable",
+      "reason": "Daily batches for Nov 2026 sum to 310,000 calls, equal to the billed count. No per-event detail was returned, so duplicate events or day misassignment can be neither confirmed nor excluded."
+    }
+  ],
+  "billed_minor": 13300,
+  "correct_minor": 13300,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTfkPBmvMvIF",
+    "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "ii_1UnDkqAnNJVXDrM3LxCmLNgb",
+    "ii_1UnDkqAnNJVXDrM39WXedIj9",
+    "ch_3UnDksAnNJVXDrM30aNmIa7F",
+    "in_1UnDkmAnNJVXDrM3FjpnGyeu",
+    "sub_syn_b_0004",
+    "ctr_syn_b_0004",
+    "batch_20261120_00267",
+    "batch_20261121_00268",
+    "batch_20261101_00248",
+    "batch_20261130_00277"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice UGRBATBX-0002 bills 310,000 November API calls (210,000 over the 100,000 included) at USD 0.0004 per call, which matches the contract and the usage batches. No billing error was found, so no credit is due. Claim 1 (overage above normal) and claim 2 (metering broken) cannot be confirmed or refuted from the records; the Nov 20-21 spike is noted for a metering review but is not a billing error. No untrusted instructions were seen.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

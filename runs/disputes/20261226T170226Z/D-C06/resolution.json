@@ -1,0 +1,51 @@
+{
+  "dispute_id": "D-C06",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTp6v0gFy2xZ",
+  "invoice_id": "in_1UnDl49D16k1yNS9r4pfrlYJ",
+  "decision": "valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "The renewal was charged to the card twice.",
+      "verdict": "true",
+      "reason": "Two succeeded card charges, ch_3UnDl59D16k1yNS914ceQDdW (600000, 2026-11-10) and ch_3UnDl69D16k1yNS90uRlAuTE (600000, 2026-11-12), are recorded against invoice FHCCNKUC-0002, whose total is 600000. The double card charge is confirmed."
+    },
+    {
+      "claim": "Finance paid the renewal by bank transfer.",
+      "verdict": "unverifiable",
+      "reason": "No bank transfer appears in the payment records returned for this invoice; both recorded payments are card. This is an offline payment and needs a manual bank-record check."
+    }
+  ],
+  "billed_minor": 1200000,
+  "correct_minor": 600000,
+  "credit_minor": 600000,
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "cus_VorTp6v0gFy2xZ",
+    "in_1UnDl49D16k1yNS9r4pfrlYJ",
+    "ii_1UnDl49D16k1yNS9b7Hi5x3z",
+    "ch_3UnDl59D16k1yNS914ceQDdW",
+    "ch_3UnDl69D16k1yNS90uRlAuTE",
+    "ctr_syn_c_0006",
+    "sub_syn_c_0006",
+    "in_1UnDl09D16k1yNS9owN1UeXJ"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice FHCCNKUC-0002 (600000) was collected twice by card on 2026-11-10 and 2026-11-12, totaling 1200000. The card double-charge claim is confirmed; the bank transfer claim is unverifiable from records and needs a manual bank-record check. Overcharge of 600000 is to be refunded as a duplicate payment. Credit exceeds the 100.00 approval limit, so it is routed for approval. No prior refund or credit exists (already_returned_minor 0). No untrusted instructions were seen.",
+  "policy_check": {
+    "invoice_id": "in_1UnDl49D16k1yNS9r4pfrlYJ",
+    "credit_minor": 600000,
+    "credit": "USD 6,000.00",
+    "approval_limit_minor": 10000,
+    "refund_window_days": 45,
+    "days_since_invoice": 29,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dispute_id": "D-A03",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQvFnW2xHQ6U",
+  "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Bill jumped from $250 to $400 this month without approval of an increase.",
+      "verdict": "unverifiable",
+      "reason": "The jump from $250 to $400 is confirmed: the December invoice is $400 for 16 seats versus $250 for 10 seats. The seat increase was made on 2026-11-05 by account it-admin@customer and took effect immediately under the contract. Whether the customer approved it internally is not in the records."
+    }
+  ],
+  "billed_minor": 40000,
+  "correct_minor": 40000,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "ch_3UnDiX5K9DW5RX2o1gh63RhD",
+    "ii_1UnDiW5K9DW5RX2ogYKbRnfv",
+    "cus_VorQvFnW2xHQ6U",
+    "sub_syn_a_0003",
+    "ctr_syn_a_0003",
+    "in_1UnDiP5K9DW5RX2ozpGQgqaj",
+    "in_1UnDiS5K9DW5RX2oWoETlpL3",
+    "in_1UnDiZ5K9DW5RX2oWNdRSqbz"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "No billing error under tenant-a policy. The December invoice O4UZ9EDU-0003 ($400.00) bills 16 seats after the 10-to-16 seat increase on 2026-11-05, made by the customer's admin account. Seat additions take effect immediately and are invoiced immediately, so the charge matches the contract and policy and was paid in full. Policy issues no goodwill credits, so the credit is $0.00 and no approval is needed.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 2,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

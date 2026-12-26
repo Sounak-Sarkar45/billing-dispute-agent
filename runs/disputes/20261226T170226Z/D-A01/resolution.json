@@ -1,0 +1,50 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQTfSyVMQjhd",
+  "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "The customer moved from Team to Business on December 3 for 10 seats.",
+      "verdict": "true",
+      "reason": "Subscription history shows an immediate upgrade from team to business on 2026-12-03 with 10 seats; invoice lines cover Team x 10 and Business x 10 for the same period."
+    },
+    {
+      "claim": "The upgrade charge appears higher than it should be for the rest of the month.",
+      "verdict": "true",
+      "reason": "Proration used a 30-day month instead of the actual 31-day billing month, overbilling the invoice by 468 minor units (expected total 14032 vs billed 14500)."
+    }
+  ],
+  "billed_minor": 14500,
+  "correct_minor": 14032,
+  "credit_minor": 468,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "ii_1UnDiA5K9DW5RX2outYN59Za",
+    "ii_1UnDiA5K9DW5RX2oBiizl9fJ",
+    "ch_3UnDiC5K9DW5RX2o0GEUY5Uw",
+    "sub_syn_a_0001",
+    "ctr_syn_a_0001",
+    "cus_VorQTfSyVMQjhd"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Both claims confirmed. The mid-month Team to Business upgrade on 2026-12-03 (10 seats) was prorated over 29 of 31 days but calculated on a 30-day month, overbilling by $4.68. The engine reports this amount was already returned (already_returned_minor 468), so remaining_credit_minor is 0. Within the approval limit and refund window; no approval required. No untrusted instructions were present in the evidence.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "credit_minor": 468,
+    "credit": "USD 4.68",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

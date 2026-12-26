@@ -12,21 +12,21 @@
   },
   "billing_analyst": {
     "id": "agent_0131GtZcWYnzbasQShwt9biW",
-    "version": 5,
+    "version": 6,
     "name": "Billing Analyst",
-    "spec_hash": "f415fa82f959b79d"
+    "spec_hash": "b9025bbe0214024e"
   },
   "resolution_planner": {
     "id": "agent_01AYnTsCEDiNXDYAAq6vK155",
-    "version": 10,
+    "version": 11,
     "name": "Resolution Planner",
-    "spec_hash": "fedd5e119f096da3"
+    "spec_hash": "d720b492057a550e"
   },
   "lead": {
     "id": "agent_01JetHw44ktvMbN5cpZvcTVm",
-    "version": 11,
+    "version": 12,
     "name": "Dispute Lead",
-    "spec_hash": "00cbac442abdf190"
+    "spec_hash": "1f9b93da85cbcc18"
   },
   "model": "claude-haiku-5-5"
 }

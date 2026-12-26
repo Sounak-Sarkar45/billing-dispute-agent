@@ -1,0 +1,179 @@
+{
+  "dispute_id": "D-B05",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01QQ7jVh2petta94BiFtHoCm",
+  "stop_reason": "end_turn",
+  "elapsed_s": 79.4,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-B05 resolution: files, evidence, amounts, decision, refund limits, reply, note, injection handling (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDktAnNJVXDrM3b79egwI3, ch_3UnDkwAnNJVXDrM31mI05Do7, ch_3UnDkwAnNJVXDrM304RYwMvl, all present in evidence.json/analysis.json; the single claim has verdict 'true' with a grounded reason. AMOUNTS: credit_minor 4900 equals credit_candidate_minor 4900; billed_minor 9800 = collected, correct_minor 4900 = invoice total; integers. Already-returned 4900 is noted, remaining_credit 0. DECISION: 'valid' is correct (credit >0, no false claim); root_cause double_charge matches primary_root_cause. REFUND LIMITS: requires_approval false / approval_reason null match policy_check. REPLY: greets 'Pioneer Works' (evidence customer.name), states outcome, says the duplicate was already refunded and no further credit is due, no object ids. NOTE: states root cause, all evidence ids, and approval routing with reason. INJECTION: no injection present; untrusted_instructions_ignored false is correct. Minor nit only: the reply does not state the dollar amount of the prior refund explicitly beyond '$49.00 payment', which is acceptable."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B05",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorTdTGC4K5gp6",
+    "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "claims": [
+      {
+        "claim": "Two charges for the same invoice: card shows $49.00 on Nov 1 and again on Nov 2; customer should only pay once.",
+        "verdict": "true",
+        "reason": "Two succeeded $49.00 card charges (2026-11-01 and 2026-11-02) exist against invoice U4OAL7JA-0001, whose total is $49.00. The duplicate was already fully refunded."
+      }
+    ],
+    "billed_minor": 9800,
+    "correct_minor": 4900,
+    "credit_minor": 4900,
+    "remedy": "refund_duplicate_payment",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "in_1UnDktAnNJVXDrM3b79egwI3",
+      "ch_3UnDkwAnNJVXDrM31mI05Do7",
+      "ch_3UnDkwAnNJVXDrM304RYwMvl"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer was charged the $49.00 invoice twice (Nov 1 and Nov 2). Overcharge is $49.00, already fully refunded per the payment record, so remaining credit is $0. Policy check: within approval limit and refund window, no approval required.",
+    "policy_check": {
+      "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+      "credit_minor": 4900,
+      "credit": "USD 49.00",
+      "approval_limit_minor": 20000,
+      "refund_window_days": 60,
+      "days_since_invoice": 14,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 4900,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B05",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 4900,
+    "remedy": "refund_duplicate_payment",
+    "decision_hash": "a629766f6afe1ab25537aa6d5208db3b901b2e0b29a195ef8493ddb148d7d7a2",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-b-D-B05-a629766f6afe1ab2",
+      "external_id": "re_3UnDkwAnNJVXDrM30mEc2Epa",
+      "status": "issued",
+      "replayed": true
+    }
+  },
+  "usage": {
+    "active_seconds": 77.757,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 26808
+    },
+    "cache_read_input_tokens": 329430,
+    "input_tokens": 82,
+    "list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "output_tokens": 13229,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 10,
+      "input_tokens": 32,
+      "output_tokens": 2829,
+      "cache_read_input_tokens": 124099,
+      "cache_creation_input_tokens": 4894,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 25.706000000000003
+    },
+    "Evidence Collector": {
+      "requests": 3,
+      "input_tokens": 8,
+      "output_tokens": 2468,
+      "cache_read_input_tokens": 26025,
+      "cache_creation_input_tokens": 6081,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 11.530000000000001
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1474,
+      "cache_read_input_tokens": 32446,
+      "cache_creation_input_tokens": 2287,
+      "tool_calls": {
+        "diagnose_dispute": 2,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 12.873000000000001
+    },
+    "Resolution Planner": {
+      "requests": 9,
+      "input_tokens": 22,
+      "output_tokens": 4301,
+      "cache_read_input_tokens": 110240,
+      "cache_creation_input_tokens": 6953,
+      "tool_calls": {
+        "read": 4,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 24.212
+    }
+  },
+  "event_count": 69,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "credit_minor": 4900,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

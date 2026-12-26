@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-C04",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTYCdmyLiXkU",
+  "invoice_id": "in_1UnDko9D16k1yNS93jIiZ8Fr",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Customer is an education company and should be exempt from sales tax.",
+      "verdict": "false",
+      "reason": "No tax exemption is recorded for the customer (tax_exempt none) and no exemption certificate is on file; the contract applies NY sales tax unless a certificate is on file. The tax charged is correct."
+    }
+  ],
+  "billed_minor": 653250,
+  "correct_minor": 653250,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTYCdmyLiXkU",
+    "in_1UnDko9D16k1yNS93jIiZ8Fr",
+    "ii_1UnDkp9D16k1yNS9rPvewJ6r",
+    "ch_3UnDkq9D16k1yNS90b4lPKxX",
+    "in_1UnDkk9D16k1yNS9Trj0tJs8",
+    "sub_syn_c_0004",
+    "ctr_syn_c_0004"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer (Harbor Labs) disputes NY sales tax on renewal invoice A1UEDZEL-0002, claiming education-company exemption. No exemption is recorded and no certificate is on file, so the tax of $532.50 was correctly charged. No billing error found; no credit due. Refund request is a request, not a claim. No untrusted instructions seen.",
+  "policy_check": {
+    "invoice_id": "in_1UnDko9D16k1yNS93jIiZ8Fr",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 10000,
+    "refund_window_days": 45,
+    "days_since_invoice": 36,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}
