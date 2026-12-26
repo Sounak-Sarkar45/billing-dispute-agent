@@ -338,3 +338,36 @@ GRANT SELECT, INSERT, UPDATE ON dispute_results, dispute_events, webhook_endpoin
   external_links TO bda_app;
 GRANT SELECT ON tenant_settings, slack_approvers TO bda_app;
 RESET ROLE;
+
+-- ---------------------------------------------------------------- Area 6: approval limit enforced by the database
+-- A credit above the tenant's approval limit can be recorded only with an approved approval for the same dispute,
+-- the same amount and the dispute's current decision. The service records a credit (status 'pending') before it
+-- calls Stripe, so this refusal happens before any money moves, whatever the application code does.
+-- The limit lives in tenants, which the application role can read but not change. No limit recorded = every
+-- credit needs approval (fail closed). The service refuses to start if these limits differ from the policy file.
+SET ROLE bda_owner;
+ALTER TABLE tenants ADD COLUMN IF NOT EXISTS approval_limit_minor bigint CHECK (approval_limit_minor >= 0);
+
+CREATE OR REPLACE FUNCTION credits_require_approval() RETURNS trigger LANGUAGE plpgsql
+  SET search_path = public, pg_temp
+AS $$
+DECLARE
+  lim bigint;
+BEGIN
+  SELECT t.approval_limit_minor INTO lim FROM tenants t WHERE t.tenant_id = NEW.tenant_id;
+  IF lim IS NOT NULL AND NEW.amount_minor <= lim THEN
+    RETURN NEW;
+  END IF;
+  IF EXISTS (SELECT 1 FROM approvals a JOIN decisions d ON d.tenant_id = a.tenant_id AND d.dispute_id = a.dispute_id
+             WHERE a.tenant_id = NEW.tenant_id AND a.dispute_id = NEW.dispute_id AND a.status = 'approved'
+               AND a.credit_minor = NEW.amount_minor AND a.decision_hash = d.decision_hash) THEN
+    RETURN NEW;
+  END IF;
+  RAISE EXCEPTION 'credit of % on dispute % is above the approval limit (%) and has no matching approved approval',
+    NEW.amount_minor, NEW.dispute_id, coalesce(lim::text, 'not set') USING ERRCODE = 'check_violation';
+END $$;
+REVOKE ALL ON FUNCTION credits_require_approval() FROM PUBLIC;
+DROP TRIGGER IF EXISTS credits_approval_guard ON credits;
+CREATE TRIGGER credits_approval_guard BEFORE INSERT OR UPDATE ON credits
+  FOR EACH ROW EXECUTE FUNCTION credits_require_approval();
+RESET ROLE;

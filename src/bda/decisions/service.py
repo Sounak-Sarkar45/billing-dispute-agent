@@ -15,11 +15,14 @@ import functools
 import uuid
 from collections import defaultdict
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Protocol
 
 from bda.engine import diagnose_invoice, evaluate_credit
 
 from .store import SQLiteStore, PgStore, dumps, now
+
+DATA = Path(__file__).resolve().parents[3] / "data" / "synthetic"
 
 
 class CreditWriter(Protocol):
@@ -89,8 +92,15 @@ def decision_hash(dispute_id: str, invoice_id: str, credit_minor: int, remedy: s
 
 
 class DecisionService:
-    def __init__(self, store: SQLiteStore | PgStore, writers: dict[str, CreditWriter]):
+    def __init__(self, store: SQLiteStore | PgStore, writers: dict[str, CreditWriter],
+                 limits: dict[str, int] | None = None):
+        """`limits`: each tenant's approval limit from its policy (default: the policy file). The database guard on
+        credits enforces them independently of this code; the store registers or verifies them here."""
         self.store, self.writers = store, writers
+        if limits is None:
+            from bda.engine import load_policies
+            limits = {t: p["approval_limit_minor"] for t, p in load_policies(DATA).items() if t in writers}
+        store.ensure_limits(limits)
 
     # -------------------------------------------------------------- record
     @_serialised

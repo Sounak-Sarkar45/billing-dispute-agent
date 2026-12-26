@@ -20,7 +20,7 @@ from pathlib import Path
 
 SQLITE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS tenants (
-  tenant_id TEXT PRIMARY KEY, display_name TEXT NOT NULL, status TEXT NOT NULL);
+  tenant_id TEXT PRIMARY KEY, display_name TEXT NOT NULL, status TEXT NOT NULL, approval_limit_minor INTEGER);
 CREATE TABLE IF NOT EXISTS api_keys (
   key_sha256 TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, role TEXT NOT NULL, label TEXT NOT NULL,
   created_at TEXT NOT NULL);
@@ -49,6 +49,22 @@ CREATE TABLE IF NOT EXISTS alerts (
   window_end TEXT NOT NULL, notify TEXT NOT NULL, created_at TEXT NOT NULL);
 """
 
+# Area 6: the same database-level approval guard as schema_pg.sql (credits_require_approval), for SQLite.
+SQLITE_GUARD = """
+CREATE TRIGGER IF NOT EXISTS credits_approval_guard_ins BEFORE INSERT ON credits
+WHEN NOT (COALESCE((SELECT approval_limit_minor FROM tenants WHERE tenant_id = NEW.tenant_id), -1) >= NEW.amount_minor
+          OR EXISTS (SELECT 1 FROM approvals a JOIN decisions d ON d.tenant_id = a.tenant_id AND d.dispute_id = a.dispute_id
+                     WHERE a.tenant_id = NEW.tenant_id AND a.dispute_id = NEW.dispute_id AND a.status = 'approved'
+                       AND a.credit_minor = NEW.amount_minor AND a.decision_hash = d.decision_hash))
+BEGIN SELECT RAISE(ABORT, 'credit is above the approval limit and has no matching approved approval'); END;
+CREATE TRIGGER IF NOT EXISTS credits_approval_guard_upd BEFORE UPDATE ON credits
+WHEN NOT (COALESCE((SELECT approval_limit_minor FROM tenants WHERE tenant_id = NEW.tenant_id), -1) >= NEW.amount_minor
+          OR EXISTS (SELECT 1 FROM approvals a JOIN decisions d ON d.tenant_id = a.tenant_id AND d.dispute_id = a.dispute_id
+                     WHERE a.tenant_id = NEW.tenant_id AND a.dispute_id = NEW.dispute_id AND a.status = 'approved'
+                       AND a.credit_minor = NEW.amount_minor AND a.decision_hash = d.decision_hash))
+BEGIN SELECT RAISE(ABORT, 'credit is above the approval limit and has no matching approved approval'); END;
+"""
+
 PG_SCHEMA_FILE = Path(__file__).with_name("schema_pg.sql")
 PRE_TENANT_FUNCTIONS = {"resolve_api_key", "resolve_console_user", "resolve_widget_key", "resolve_slack_message"}
 
@@ -68,12 +84,25 @@ class SQLiteStore:
         self.db = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SQLITE_SCHEMA)
+        try:                                   # stores created before Area 6
+            self.db.execute("ALTER TABLE tenants ADD COLUMN approval_limit_minor INTEGER")
+        except sqlite3.OperationalError:
+            pass
+        self.db.executescript(SQLITE_GUARD)
         # One connection is shared by the orchestrator's worker threads. Every transaction and query
         # holds this re-entrant lock; the service also holds it across a whole money operation.
         self.lock = threading.RLock()
 
     def tx(self, tenant: str):
         return _SQLiteTx(self.db, self.lock)
+
+    def ensure_limits(self, limits: dict[str, int]) -> None:
+        """Register each tenant's approval limit, read by the database guard on credits."""
+        with self.lock:
+            for t, lim in limits.items():
+                self.db.execute("INSERT INTO tenants (tenant_id, display_name, status, approval_limit_minor) "
+                                "VALUES (?,?,'active',?) ON CONFLICT (tenant_id) DO UPDATE SET "
+                                "approval_limit_minor = excluded.approval_limit_minor", (t, t, lim))
 
     def one(self, tenant: str, sql: str, *args) -> dict | None:
         with self.lock:
@@ -192,6 +221,15 @@ class PgStore:
 
     def close(self):
         self._conn.close()
+
+    def ensure_limits(self, limits: dict[str, int]) -> None:
+        """The application role cannot change the limits the database guard enforces (only provisioning can), so
+        here they are only verified: a difference from the policy file stops the service from starting."""
+        for t, lim in limits.items():
+            row = self.one(t, "SELECT approval_limit_minor FROM tenants WHERE tenant_id=?", t)
+            if not row or row["approval_limit_minor"] != lim:
+                raise RuntimeError(f"approval limit for {t} in the database is "
+                                   f"{row and row['approval_limit_minor']}, policy says {lim}: run provisioning")
 
     @staticmethod
     def migrate(owner_dsn: str, app_password: str | None = None) -> None:

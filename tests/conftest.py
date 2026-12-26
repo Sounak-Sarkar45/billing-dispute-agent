@@ -16,6 +16,8 @@ from bda.decisions.store import PgStore, SQLiteStore
 
 PG_DSN = os.environ.get("BDA_TEST_PG_DSN")
 TENANTS = [("tenant-a", "Seatwise"), ("tenant-b", "Callgrid"), ("tenant-c", "Annualis")]
+LIMITS = {t: p["approval_limit_minor"] for t, p in __import__("bda.engine", fromlist=["load_policies"]).load_policies(
+    __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "synthetic").items()}
 
 
 def _dsn(base: str, **kw) -> str:
@@ -40,7 +42,7 @@ class PgFactory:
         PgStore.migrate(owner)
         with self.psycopg.connect(owner, autocommit=True) as c:
             for t, n in TENANTS:
-                c.execute("INSERT INTO tenants VALUES (%s, %s, 'active')", (t, n))
+                c.execute("INSERT INTO tenants VALUES (%s, %s, 'active', %s)", (t, n, LIMITS[t]))
         return owner, _dsn(PG_DSN, dbname=name, user="bda_app")
 
     def store(self) -> PgStore:

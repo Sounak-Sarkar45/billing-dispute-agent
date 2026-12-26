@@ -3,7 +3,8 @@
 Reads NEON_DATABASE_URL (owner) and FRESHDESK_DOMAIN / SLACK_APPROVALS_CHANNEL / SLACK_APPROVER_IDS from .env.
   1. Migrates the schema (roles, tables, row-level security, lookup functions).
   2. Gives the application role a fresh password and writes BDA_DATABASE_URL (application role) to .env.
-  3. Registers the three tenants and their settings (helpdesk, Slack channel, daily limit).
+  3. Registers the three tenants, their approval limits (enforced by the database, Area 6) and settings
+     (helpdesk, Slack channel, daily limit).
   4. Creates per tenant: a REST caller key and an approver key, and two desk accounts (approver, support).
      The plain values are written once to .frontends_credentials.json (git-ignored); the database stores
      only SHA-256 of keys and scrypt hashes of passwords. Existing keys and accounts are kept.
@@ -30,9 +31,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from bda.api import auth  # noqa: E402
 from bda.decisions.store import PgStore  # noqa: E402
+from bda.engine import load_policies  # noqa: E402
 
 ENV = ROOT / ".env"
 CREDS = ROOT / ".frontends_credentials.json"
+POL = load_policies(ROOT / "data" / "synthetic")       # approval limits for the database guard (Area 6)
 TENANTS = {"tenant-a": ("Seatwise", "seatwise"), "tenant-b": ("Callgrid", "callgrid"), "tenant-c": ("Annualis", "annualis")}
 
 
@@ -81,7 +84,8 @@ def main() -> int:
         c.execute("SET ROLE bda_owner")          # the owner of the tables; row-level security still applies
         for t, (name, _) in TENANTS.items():
             c.execute("SELECT set_config('app.tenant_id', %s, false)", (t,))
-            c.execute("INSERT INTO tenants VALUES (%s,%s,'active') ON CONFLICT (tenant_id) DO NOTHING", (t, name))
+            c.execute("INSERT INTO tenants VALUES (%s,%s,'active',%s) ON CONFLICT (tenant_id) DO UPDATE SET "
+                      "approval_limit_minor = excluded.approval_limit_minor", (t, name, POL[t]["approval_limit_minor"]))
             c.execute("INSERT INTO tenant_settings (tenant_id, freshdesk_domain, freshdesk_key_ref, slack_channel) "
                       "VALUES (%s,%s,%s,%s) ON CONFLICT (tenant_id) DO UPDATE SET freshdesk_domain=excluded.freshdesk_domain, "
                       "freshdesk_key_ref=excluded.freshdesk_key_ref, slack_channel=excluded.slack_channel",

@@ -35,7 +35,7 @@ PgStore.migrate(owner)
 priv, pub = auth.new_widget_keypair()
 with psycopg.connect(owner, autocommit=True) as c:
     for t, n in [("tenant-a", "Seatwise"), ("tenant-b", "Callgrid"), ("tenant-c", "Annualis")]:
-        c.execute("INSERT INTO tenants VALUES (%s,%s,'active')", (t, n))
+        c.execute("INSERT INTO tenants VALUES (%s,%s,'active',%s)", (t, n, POL[t]["approval_limit_minor"]))
     c.execute("INSERT INTO console_users VALUES ('ops@seatwise.test','tenant-a','approver',%s,'Asha Rao',now())",
               (auth.hash_password("local-demo"),))
     c.execute("INSERT INTO widget_keys (key_id, tenant_id, public_key) VALUES ('wk_local','tenant-a',%s)", (pub,))

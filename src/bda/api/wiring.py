@@ -33,7 +33,7 @@ def build(store, sources: dict, writers: dict, settings: Settings,
           slack_token: str | None = None, freshdesk_keys: dict[str, str] | None = None,
           http: httpx.Client | None = None, webhook_backoff_s: float = 2.0, workers: int = 2) -> Service:
     http = http or httpx.Client(timeout=15)
-    decisions = DecisionService(store, writers)
+    decisions = DecisionService(store, writers, {t: src.policy["approval_limit_minor"] for t, src in sources.items()})
     freshdesk_keys = freshdesk_keys or {}
 
     def settings_row(tenant):
