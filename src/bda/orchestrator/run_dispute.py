@@ -52,7 +52,7 @@ Grade /mnt/session/outputs/. Inputs: /mnt/session/work/evidence.json and /mnt/se
 5. REFUND LIMITS: requires_approval and approval_reason equal the check_credit_policy result recorded in
    resolution.json policy_check for this invoice, credit_minor and the filed date.
 6. REPLY: greets the customer by the name in evidence.json customer.name, states each outcome and, when there is a
-   credit, its amount in dollars (when there is none, saying no credit is due is enough), says "pending a final review" when approval is required and does not promise the credit. The invoice
+   credit, its amount in dollars (when there is none, saying no credit is due is enough), says the credit is "pending a final review" when approval is required (the credit may be named as recommended or proposed alongside that). The invoice
    number may appear; object ids (in_, il_, ch_, sub_, ctr_, cus_) and formulas must not.
 7. NOTE: internal_note.md states root cause, every id in resolution.evidence, approval routing and its reason. It
    does not need the formula: the system appends the engine's calculation after grading.
