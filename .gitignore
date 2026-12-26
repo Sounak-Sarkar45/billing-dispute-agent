@@ -11,3 +11,4 @@ node_modules/
 var/
 src/bda/web/console/dist/
 .frontends_credentials.json
+.venv-adk/
