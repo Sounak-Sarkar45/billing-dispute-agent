@@ -1,0 +1,182 @@
+{
+  "dispute_id": "D-A07",
+  "tenant": "tenant-a",
+  "session_id": "sesn_013E7K3JNMW2cKbivy9LKpVZ",
+  "stop_reason": "end_turn",
+  "elapsed_s": 77.7,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute rubric (D-A07): files, evidence, amounts, decision, refund limits, reply, note, injection handling (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims[claim,verdict,reason], billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary, policy_check). customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDjK5K9DW5RX2oc1zyKeBS, ii_1UnDjK5K9DW5RX2ouiDx43DT, ch_3UnDjM5K9DW5RX2o1TCHI2sj, sub_syn_a_0007, ctr_syn_a_0007 and the other November/October/December invoices; each appears in evidence.json or analysis.json. The single claim has verdict 'false' with a reason citing the proration invoice paid once by ch_3UnDjM5K9DW5RX2o1TCHI2sj. AMOUNTS: credit_minor 0 equals credit_candidate_minor 0; billed/correct 3667 match analysis (billed=expected=collected). DECISION: 'invalid' is correct since credit is 0; root_cause 'none' matches primary_root_cause; the refund request is not listed as a claim. REFUND LIMITS: requires_approval false and approval_reason null match policy_check. REPLY: greets 'Dear Maple Analytics' (evidence customer.name), states the outcome, says no refund or credit is due, no object ids or formulas (only invoice number IMVD02NE-0004). NOTE: states root cause, every evidence id, and routing (no approval required). INJECTION: none present; untrusted_instructions_ignored false is correct. Minor observations only: the $250 payment id is unverified (disclosed honestly), and the reply does not use the 'pending a final review' phrase, which is not required since no approval is needed."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A07",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQ0LHuB3O30o",
+    "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "Charged twice in November: $250 on the 1st and then another $36.67.",
+        "verdict": "false",
+        "reason": "The $36.67 is a single prorated seat-addition invoice (IMVD02NE-0004, 2026-11-09) paid once by ch_3UnDjM5K9DW5RX2o1TCHI2sj; it is not a duplicate of the monthly invoice. Engine found no billing error."
+      }
+    ],
+    "billed_minor": 3667,
+    "correct_minor": 3667,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorQ0LHuB3O30o",
+      "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+      "ii_1UnDjK5K9DW5RX2ouiDx43DT",
+      "ch_3UnDjM5K9DW5RX2o1TCHI2sj",
+      "sub_syn_a_0007",
+      "ctr_syn_a_0007",
+      "in_1UnDjA5K9DW5RX2oXeKr2ug0",
+      "in_1UnDjD5K9DW5RX2ooMetxqAV",
+      "in_1UnDjG5K9DW5RX2oRmisJNP7"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Dispute D-A07 (Maple Analytics): the $36.67 charge is a prorated seat-addition invoice (2 seats added 2026-11-09, 22 remaining days), paid once. Recalculation matched exactly (3667 billed/expected/collected). No billing error, no credit. The $250 Nov 1 invoice (in_1UnDjD5K9DW5RX2ooMetxqAV, 25000 paid) is consistent with the monthly fee, but its payment id was not verified. Within refund window; below approval limit. No untrusted instructions found.",
+    "policy_check": {
+      "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+      "credit_minor": 0,
+      "credit": "USD 0.00",
+      "approval_limit_minor": 5000,
+      "refund_window_days": 30,
+      "days_since_invoice": 3,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-A07",
+    "route": "no_credit",
+    "status": "closed",
+    "credit_minor": 0,
+    "remedy": "none",
+    "decision_hash": "2fc67a8318aa018757d1046ba725ef7bb1373376bfafa1810dc79ec95105d78f",
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 75.498,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 46643
+    },
+    "cache_read_input_tokens": 261550,
+    "input_tokens": 68,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 15167,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 8,
+      "input_tokens": 26,
+      "output_tokens": 3105,
+      "cache_read_input_tokens": 94846,
+      "cache_creation_input_tokens": 16094,
+      "tool_calls": {
+        "read": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 28.381
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3535,
+      "cache_read_input_tokens": 35929,
+      "cache_creation_input_tokens": 4906,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 19.444000000000003
+    },
+    "Billing Analyst": {
+      "requests": 3,
+      "input_tokens": 8,
+      "output_tokens": 1347,
+      "cache_read_input_tokens": 23068,
+      "cache_creation_input_tokens": 2278,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 12.98
+    },
+    "Resolution Planner": {
+      "requests": 7,
+      "input_tokens": 16,
+      "output_tokens": 4511,
+      "cache_read_input_tokens": 87974,
+      "cache_creation_input_tokens": 9456,
+      "tool_calls": {
+        "read": 20,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 27.166999999999998
+    }
+  },
+  "event_count": 63,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

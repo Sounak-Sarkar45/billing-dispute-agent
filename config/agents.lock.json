@@ -6,27 +6,27 @@
   },
   "evidence_collector": {
     "id": "agent_016rUCtSuP5uawPmC3GUihbd",
-    "version": 4,
+    "version": 5,
     "name": "Evidence Collector",
-    "spec_hash": "0eb45920add07c87"
+    "spec_hash": "0afdb0ee9cdde7f4"
   },
   "billing_analyst": {
     "id": "agent_0131GtZcWYnzbasQShwt9biW",
-    "version": 3,
+    "version": 4,
     "name": "Billing Analyst",
-    "spec_hash": "988d1005134a7224"
+    "spec_hash": "46c7c39f3977ea35"
   },
   "resolution_planner": {
     "id": "agent_01AYnTsCEDiNXDYAAq6vK155",
-    "version": 8,
+    "version": 9,
     "name": "Resolution Planner",
-    "spec_hash": "91287d8d9216c81e"
+    "spec_hash": "e3e237e801cedc82"
   },
   "lead": {
     "id": "agent_01JetHw44ktvMbN5cpZvcTVm",
-    "version": 8,
+    "version": 9,
     "name": "Dispute Lead",
-    "spec_hash": "29f3be3451aed6aa"
+    "spec_hash": "b63af13565fd056c"
   },
   "model": "claude-haiku-5-5"
 }

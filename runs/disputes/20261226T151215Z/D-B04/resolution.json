@@ -1,0 +1,54 @@
+{
+  "dispute_id": "D-B04",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTfkPBmvMvIF",
+  "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "The November overage is way above normal.",
+      "verdict": "unverifiable",
+      "reason": "The 8400 overage line is correct (210,000 billable calls x 0.0004 after 100,000 included). Nov 20-21 were about 3-4x a typical day, but no prior-month usage was available to establish what is normal."
+    },
+    {
+      "claim": "The metering is broken.",
+      "verdict": "false",
+      "reason": "Usage reconciles to 310,000 across 30 daily batches with no gaps or duplicates; no metering incident or correction found for tenant-b."
+    }
+  ],
+  "billed_minor": 13300,
+  "correct_minor": 13300,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTfkPBmvMvIF",
+    "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "ii_1UnDkqAnNJVXDrM3LxCmLNgb",
+    "ii_1UnDkqAnNJVXDrM39WXedIj9",
+    "ch_3UnDksAnNJVXDrM30aNmIa7F",
+    "sub_syn_b_0004",
+    "ctr_syn_b_0004",
+    "in_1UnDkmAnNJVXDrM3FjpnGyeu",
+    "batch_20261120_00267",
+    "batch_20261121_00268",
+    "mtr_syn_b_0281"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "No billing error found. The November invoice recalculates to 13300 minor units, equal to billed and collected, with no tax difference. The overage is correct per contract. Usage reconciles, so no metering fault. The 'way above normal' claim cannot be confirmed without prior-month usage. No credit.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

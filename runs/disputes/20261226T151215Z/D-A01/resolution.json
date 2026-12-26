@@ -1,0 +1,53 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQTfSyVMQjhd",
+  "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "Customer moved from Team to Business on December 3rd for 10 seats.",
+      "verdict": "true",
+      "reason": "Subscription history shows a 2026-12-03 upgrade from team to business, 10 seats, effective immediately."
+    },
+    {
+      "claim": "The upgrade charge seems higher than it should be for the rest of the month.",
+      "verdict": "true",
+      "reason": "Analysis found the proration used a 30-day month instead of the 31-day billing month, overbilling by the credit amount."
+    }
+  ],
+  "billed_minor": 14500,
+  "correct_minor": 14032,
+  "credit_minor": 468,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQTfSyVMQjhd",
+    "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "ii_1UnDiA5K9DW5RX2outYN59Za",
+    "ii_1UnDiA5K9DW5RX2oBiizl9fJ",
+    "ch_3UnDiC5K9DW5RX2o0GEUY5Uw",
+    "sub_syn_a_0001",
+    "ctr_syn_a_0001",
+    "in_1UnDi05K9DW5RX2oBQtzANrP",
+    "in_1UnDi35K9DW5RX2oIyynDlaP",
+    "in_1UnDi65K9DW5RX2o2HhNFL1R"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade proration used a 30-day month instead of 31 (overbilled 468 cents). Both claims confirmed. Credit note of 468 is under the approval limit and inside the refund window; no approval needed. Plan rate figures not verified by a tool.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "credit_minor": 468,
+    "credit": "USD 4.68",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

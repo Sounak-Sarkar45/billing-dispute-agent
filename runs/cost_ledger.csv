@@ -100,3 +100,9 @@ utc_time,run_id,purpose,session_id,model,input_tokens,output_tokens,cache_read_t
 2026-12-26T12:45:22+00:00,ADV-1,dispute-run,sesn_01MKmSZYKMzMSo2S7zPLfR4V,claude-haiku-5-5,76,18508,309630,90.274,2
 2026-12-26T12:45:47+00:00,ADV-2,dispute-run,sesn_015V4q7TtTtFg8ZV6LbC8Rc3,claude-haiku-5-5,106,23937,531869,115.383,3
 2026-12-26T12:46:11+00:00,ADV-3,dispute-run,sesn_01AYMomGnVAqSC4E75NE9mhm,claude-haiku-5-5,108,29436,509924,141.279,3
+2026-12-26T15:13:44+00:00,D-A07,dispute-run,sesn_013E7K3JNMW2cKbivy9LKpVZ,claude-haiku-5-5,68,15167,261550,75.498,2
+2026-12-26T15:13:45+00:00,D-A01,dispute-run,sesn_019SpAM9DV2PbTC7oyf9uVfj,claude-haiku-5-5,74,14770,277030,77.474,2
+2026-12-26T15:14:33+00:00,D-B04,dispute-run,sesn_01DjNwrc6STeMgpXmE6BodP1,claude-haiku-5-5,118,22657,557167,122.386,3
+2026-12-26T15:15:06+00:00,D-C01,dispute-run,sesn_019JqK8DW2ftAJdHRwxFMLkK,claude-haiku-5-5,74,13959,288325,68.125,2
+2026-12-26T15:15:57+00:00,D-C06,dispute-run,sesn_01DrJtic2CEvCKPX5zdshbGp,claude-haiku-5-5,94,17326,403952,74.705,2
+2026-12-26T15:16:04+00:00,D-B05,dispute-run,sesn_01WxqhnF3ut9Ku8gtZiRBUH8,claude-haiku-5-5,100,25787,461618,123.352,3

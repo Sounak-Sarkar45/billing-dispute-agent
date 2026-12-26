@@ -1,0 +1,194 @@
+{
+  "dispute_id": "D-B04",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01DjNwrc6STeMgpXmE6BodP1",
+  "stop_reason": "end_turn",
+  "elapsed_s": 124.3,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Resolve billing dispute D-B04 per billing dispute rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (partially met): Mostly met. FILES: resolution.json is valid JSON with all required fields; customer_reply.md and internal_note.md exist. AMOUNTS: billed_minor=13300 and correct_minor=13300 match analysis (invoice total, collected 13300), credit_minor=0 matches credit_candidate_minor=0. DECISION: 'invalid' is correct for credit 0; root_cause 'none' matches primary_root_cause. Claims are correctly limited to the two disputed assertions; 'unverifiable' for 'way above normal' and 'false' for 'metering is broken' are defensible. REFUND LIMITS: requires_approval=false and approval_reason=null match policy_check. REPLY: greets 'Dear Cedar Labs', states each outcome, says no credit is due, no object ids or formulas (invoice number UGRBATBX-0002 only). INJECTION: no injection present; untrusted_instructions_ignored=false is consistent. NOTE: states root cause, approval routing and reason. GAP: resolution.evidence includes mtr_syn_b_0281, which appears in neither evidence.json nor analysis.json (the rubric requires every evidence id to be found in those files; it is only mentioned in internal_note as an open boundary item). Evidence criterion therefore not fully met. Also the reply does not say 'pending a final review' but none is required since approval is false, so that is acceptable.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-B04 resolution (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (partially met): Mostly correct. FILES: resolution.json is valid JSON with all required fields; customer_reply.md and internal_note.md exist. AMOUNTS: credit_minor 0 matches analysis credit_candidate_minor; billed/correct 13300 match the recalculation; integers. DECISION: 'invalid' is correct for credit 0; root_cause 'none' matches; the two claims (way above normal = unverifiable, metering broken = false) are reasonable and grounded. REFUND LIMITS: requires_approval false and approval_reason null match policy_check. INJECTION: untrusted_instructions_ignored false is correct since no injection was seen. REPLY: greets 'Dear Cedar Labs', states outcomes, says no credit is due, contains no object ids or formulas. DEFICIENCY: internal_note.md does not mention sub_syn_b_0004, which is listed in resolution.evidence, so the note does not cover every evidence id, failing criterion 7 in part.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B04",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorTfkPBmvMvIF",
+    "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "The November overage is way above normal.",
+        "verdict": "unverifiable",
+        "reason": "The 8400 overage line is correct (210,000 billable calls x 0.0004 after 100,000 included). Nov 20-21 were about 3-4x a typical day, but no prior-month usage was available to establish what is normal."
+      },
+      {
+        "claim": "The metering is broken.",
+        "verdict": "false",
+        "reason": "Usage reconciles to 310,000 across 30 daily batches with no gaps or duplicates; no metering incident or correction found for tenant-b."
+      }
+    ],
+    "billed_minor": 13300,
+    "correct_minor": 13300,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorTfkPBmvMvIF",
+      "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+      "ii_1UnDkqAnNJVXDrM3LxCmLNgb",
+      "ii_1UnDkqAnNJVXDrM39WXedIj9",
+      "ch_3UnDksAnNJVXDrM30aNmIa7F",
+      "sub_syn_b_0004",
+      "ctr_syn_b_0004",
+      "in_1UnDkmAnNJVXDrM3FjpnGyeu",
+      "batch_20261120_00267",
+      "batch_20261121_00268",
+      "mtr_syn_b_0281"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "No billing error found. The November invoice recalculates to 13300 minor units, equal to billed and collected, with no tax difference. The overage is correct per contract. Usage reconciles, so no metering fault. The 'way above normal' claim cannot be confirmed without prior-month usage. No credit.",
+    "policy_check": {
+      "invoice_id": "in_1UnDkqAnNJVXDrM3ZI2a3Zyw",
+      "credit_minor": 0,
+      "credit": "USD 0.00",
+      "approval_limit_minor": 20000,
+      "refund_window_days": 60,
+      "days_since_invoice": 5,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B04",
+    "route": "no_credit",
+    "status": "closed",
+    "credit_minor": 0,
+    "remedy": "none",
+    "decision_hash": "5e3bfc6682c2f83c1c208f2234e1f9e665c233335e6a5c0b39b2d92ee2f5d0f0",
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 122.386,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 71582
+    },
+    "cache_read_input_tokens": 557167,
+    "input_tokens": 118,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 22657,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 13,
+      "input_tokens": 42,
+      "output_tokens": 5130,
+      "cache_read_input_tokens": 186783,
+      "cache_creation_input_tokens": 20105,
+      "tool_calls": {
+        "read": 3
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 59.211
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 3100,
+      "cache_read_input_tokens": 36086,
+      "cache_creation_input_tokens": 10275,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 20.113
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2361,
+      "cache_read_input_tokens": 30864,
+      "cache_creation_input_tokens": 7322,
+      "tool_calls": {
+        "diagnose_dispute": 2,
+        "recalculate_invoice": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 17.578
+    },
+    "Resolution Planner": {
+      "requests": 14,
+      "input_tokens": 34,
+      "output_tokens": 6452,
+      "cache_read_input_tokens": 213541,
+      "cache_creation_input_tokens": 16640,
+      "tool_calls": {
+        "read": 20,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 44.141000000000005
+    }
+  },
+  "event_count": 99,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

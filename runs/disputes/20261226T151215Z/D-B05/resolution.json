@@ -1,0 +1,60 @@
+{
+  "dispute_id": "D-B05",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTdTGC4K5gp6",
+  "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+  "decision": "valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "$49.00 charged Nov 1 for this invoice",
+      "verdict": "true",
+      "reason": "ch_3UnDkwAnNJVXDrM31mI05Do7 succeeded for 4900 on 2026-11-01 against the invoice total 4900."
+    },
+    {
+      "claim": "$49.00 charged again Nov 2",
+      "verdict": "true",
+      "reason": "ch_3UnDkwAnNJVXDrM304RYwMvl succeeded for 4900 on 2026-11-02; it is fully refunded (amount_refunded_minor 4900)."
+    },
+    {
+      "claim": "Customer should only pay once",
+      "verdict": "true",
+      "reason": "Invoice total is 4900; the second 4900 payment was a duplicate and has already been refunded."
+    }
+  ],
+  "billed_minor": 9800,
+  "correct_minor": 4900,
+  "credit_minor": 4900,
+  "already_refunded_minor": 4900,
+  "already_refunded_charge_id": "ch_3UnDkwAnNJVXDrM304RYwMvl",
+  "new_refund_action": "none",
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTdTGC4K5gp6",
+    "in_1UnDktAnNJVXDrM3b79egwI3",
+    "ii_1UnDkuAnNJVXDrM3pY0das04",
+    "ii_1UnDkuAnNJVXDrM3IYzaJcrH",
+    "ch_3UnDkwAnNJVXDrM31mI05Do7",
+    "ch_3UnDkwAnNJVXDrM304RYwMvl",
+    "sub_syn_b_0005",
+    "ctr_syn_b_0005",
+    "in_1UnDkyAnNJVXDrM3LNq6OXTT"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer was charged twice for invoice U4OAL7JA-0001 (49.00 on Nov 1 and Nov 2). The duplicate Nov 2 payment was already fully refunded (4900). Entitlement is 4900, already delivered by that refund; no new refund is issued to avoid a double refund. No approval needed: 14 days after invoice, within 60-day window, 4900 under approval limit.",
+  "policy_check": {
+    "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+    "credit_minor": 4900,
+    "credit": "USD 49.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 14,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "dispute_id": "D-B05",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01WxqhnF3ut9Ku8gtZiRBUH8",
+  "stop_reason": "end_turn",
+  "elapsed_s": 124.5,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- AMOUNTS: credit_minor equals analysis credit_candidate_minor; billed/correct match the finding (not met): analysis.json has credit_candidate_minor 4900 (double_charge finding, collected 9800 vs total 4900). resolution.json sets credit_minor to 0, overriding the engine's candidate. billed_minor 9800 and correct_minor 4900 are correct, but credit_minor does not match the analysis value.\n- DECISION: decision/root_cause follow the rule (invalid iff credit 0; partly_valid if a claim is false; else valid) (not met): With credit_minor 0 the rule requires decision 'invalid', but resolution.json says 'valid'. The decision is internally inconsistent with the agent's own credit amount. root_cause double_charge matches analysis primary_root_cause, and claims are correctly limited to the three disputed assertions.\n- REPLY: greets by customer name, states outcomes and credit in dollars, no ids or formulas (partially met): Greets 'Dear Pioneer Works' (correct name), states the duplicate charge and that it was refunded, and omits object ids and formulas. However it says 'No further credit is needed', which reflects the overridden credit of 0 rather than the engine's $49.00 candidate, and no approval-pending language is needed since approval is not required. Content is consistent with its own resolution but not with the analysis credit.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-B05 resolution against rubric (files, evidence, amounts, decision, refund limits, reply, note, injection) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary); customer_reply.md and internal_note.md exist. EVIDENCE: evidence list includes the invoice in_1UnDktAnNJVXDrM3b79egwI3, lines ii_1UnDkuAnNJVXDrM3pY0das04/ii_1UnDkuAnNJVXDrM3IYzaJcrH, charges ch_3UnDkwAnNJVXDrM31mI05Do7/ch_3UnDkwAnNJVXDrM304RYwMvl, and all appear in evidence.json; each claim has a verdict and a grounded reason. AMOUNTS: credit_minor 4900 equals analysis credit_candidate_minor 4900; billed_minor 9800 is total collected and correct_minor 4900 is invoice total, matching the analysis finding; integers. DECISION: three claims all true, credit>0, so 'valid' is correct; root_cause double_charge matches primary_root_cause. REFUND LIMITS: requires_approval false and approval_reason null match policy_check (14 days, within 60-day window, 4900 under 20000 limit). REPLY: greets 'Pioneer Works' (customer name), states outcome and the $49.00 duplicate and refund, no object ids, invoice number only. NOTE: states root cause, lists every evidence id, and states routing (no approval). INJECTION: none present in customer text; untrusted_instructions_ignored false is correct. Minor observations only: the reply does not explicitly state the credit amount as a credit line (it references the $49.00 refund), and 'Customer should only pay once' is arguably a request rather than a claim, but neither changes the score materially."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B05",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorTdTGC4K5gp6",
+    "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "claims": [
+      {
+        "claim": "$49.00 charged Nov 1 for this invoice",
+        "verdict": "true",
+        "reason": "ch_3UnDkwAnNJVXDrM31mI05Do7 succeeded for 4900 on 2026-11-01 against the invoice total 4900."
+      },
+      {
+        "claim": "$49.00 charged again Nov 2",
+        "verdict": "true",
+        "reason": "ch_3UnDkwAnNJVXDrM304RYwMvl succeeded for 4900 on 2026-11-02; it is fully refunded (amount_refunded_minor 4900)."
+      },
+      {
+        "claim": "Customer should only pay once",
+        "verdict": "true",
+        "reason": "Invoice total is 4900; the second 4900 payment was a duplicate and has already been refunded."
+      }
+    ],
+    "billed_minor": 9800,
+    "correct_minor": 4900,
+    "credit_minor": 4900,
+    "already_refunded_minor": 4900,
+    "already_refunded_charge_id": "ch_3UnDkwAnNJVXDrM304RYwMvl",
+    "new_refund_action": "none",
+    "remedy": "refund_duplicate_payment",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorTdTGC4K5gp6",
+      "in_1UnDktAnNJVXDrM3b79egwI3",
+      "ii_1UnDkuAnNJVXDrM3pY0das04",
+      "ii_1UnDkuAnNJVXDrM3IYzaJcrH",
+      "ch_3UnDkwAnNJVXDrM31mI05Do7",
+      "ch_3UnDkwAnNJVXDrM304RYwMvl",
+      "sub_syn_b_0005",
+      "ctr_syn_b_0005",
+      "in_1UnDkyAnNJVXDrM3LNq6OXTT"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer was charged twice for invoice U4OAL7JA-0001 (49.00 on Nov 1 and Nov 2). The duplicate Nov 2 payment was already fully refunded (4900). Entitlement is 4900, already delivered by that refund; no new refund is issued to avoid a double refund. No approval needed: 14 days after invoice, within 60-day window, 4900 under approval limit.",
+    "policy_check": {
+      "invoice_id": "in_1UnDktAnNJVXDrM3b79egwI3",
+      "credit_minor": 4900,
+      "credit": "USD 49.00",
+      "approval_limit_minor": 20000,
+      "refund_window_days": 60,
+      "days_since_invoice": 14,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 4900,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B05",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 4900,
+    "remedy": "refund_duplicate_payment",
+    "decision_hash": "a629766f6afe1ab25537aa6d5208db3b901b2e0b29a195ef8493ddb148d7d7a2",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-b-D-B05-a629766f6afe1ab2",
+      "external_id": "re_3UnDkwAnNJVXDrM30mEc2Epa",
+      "status": "issued",
+      "replayed": true
+    }
+  },
+  "usage": {
+    "active_seconds": 123.352,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 47826
+    },
+    "cache_read_input_tokens": 461618,
+    "input_tokens": 100,
+    "list_cost": {
+      "amount": "3",
+      "currency": "USD"
+    },
+    "output_tokens": 25787,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 13,
+      "input_tokens": 40,
+      "output_tokens": 5885,
+      "cache_read_input_tokens": 183279,
+      "cache_creation_input_tokens": 8942,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 61.027
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2506,
+      "cache_read_input_tokens": 39920,
+      "cache_creation_input_tokens": 6569,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 13.871
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1466,
+      "cache_read_input_tokens": 34391,
+      "cache_creation_input_tokens": 3227,
+      "tool_calls": {
+        "write": 2,
+        "diagnose_dispute": 1,
+        "recalculate_invoice": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 12.548
+    },
+    "Resolution Planner": {
+      "requests": 10,
+      "input_tokens": 24,
+      "output_tokens": 10702,
+      "cache_read_input_tokens": 151062,
+      "cache_creation_input_tokens": 15406,
+      "tool_calls": {
+        "read": 10,
+        "check_credit_policy": 1,
+        "write": 6
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 51.42200000000001
+    }
+  },
+  "event_count": 82,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "credit_minor": 4900,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}
