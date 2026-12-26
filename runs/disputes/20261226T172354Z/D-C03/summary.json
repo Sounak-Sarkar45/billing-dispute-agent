@@ -1,0 +1,178 @@
+{
+  "dispute_id": "D-C03",
+  "tenant": "tenant-c",
+  "session_id": "sesn_01JiwkJTwmtU4X3552RGF5kJ",
+  "stop_reason": "end_turn",
+  "elapsed_s": 75.8,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-C03 deliverables (resolution.json, customer_reply.md, internal_note.md) meet the rubric (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary) plus policy_check; customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists the invoice in_1UnDkg9D16k1yNS9c61EH60h, line ii_1UnDkh9D16k1yNS9QgtM4bf1, charge ch_3UnDki9D16k1yNS91euPnAni, sub_syn_c_0003, ctr_syn_c_0003, cus, and prior invoice in_1UnDkd9D16k1yNS9tLCdxGgG; all appear in evidence.json or analysis.json. The single claim has verdict 'true' with a grounded reason. Minor gap: evidence.json notes no price_difference/remaining-day figures were available to verify the formula, so the 'true' verdict rests on the engine finding plus the full-term line amount. AMOUNTS: credit_minor 561974 equals analysis credit_candidate_minor; billed 653250 is total collected (matches payment); correct 91276 is the engine expected total; already_returned 0; integers. DECISION: 'valid' is correct (credit > 0, no false claim); root_cause plan_change_timing matches primary_root_cause. REFUND LIMITS: requires_approval true and approval_reason above_approval_limit are consistent with policy_check (limit 10000, credit 561974, 7 days within 45-day window). REPLY: greets 'Dear Cedar Works' (evidence customer name), states the outcome, gives $5,619.74 and says 'pending a final review'; no object ids or formulas; invoice number 0EVZH3RP-0002 is permitted. NOTE: states root cause, all evidence ids, approval routing and reason. INJECTION: no injection present in customer text; untrusted_instructions_ignored=false is correct and no instructions altered the outcome."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-C03",
+    "tenant": "tenant-c",
+    "customer_id": "cus_VorTgj3wLRoIvs",
+    "invoice_id": "in_1UnDkg9D16k1yNS9c61EH60h",
+    "decision": "valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "upgrade_billed_from_term_start",
+    "claims": [
+      {
+        "claim": "Upgrade on November 25 was charged the full annual difference plus tax instead of the prorated amount.",
+        "verdict": "true",
+        "reason": "Invoice line ii_1UnDkh9D16k1yNS9QgtM4bf1 bills the full term difference (600000, period 2026-01-15 to 2027-01-15) effective from the 2026-11-25 upgrade, with tax of 53250 added (total 653250). The engine's proration finding confirms the upgrade was billed from term start rather than prorated from the change date."
+      }
+    ],
+    "billed_minor": 653250,
+    "correct_minor": 91276,
+    "credit_minor": 561974,
+    "remedy": "credit_note",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "evidence": [
+      "in_1UnDkg9D16k1yNS9c61EH60h",
+      "ii_1UnDkh9D16k1yNS9QgtM4bf1",
+      "ch_3UnDki9D16k1yNS91euPnAni",
+      "sub_syn_c_0003",
+      "ctr_syn_c_0003",
+      "cus_VorTgj3wLRoIvs",
+      "in_1UnDkd9D16k1yNS9tLCdxGgG"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Upgrade Pro to Enterprise on 2026-11-25 was billed the full term difference from the 2026-01-15 term start instead of being prorated from the change date. Claim verified as true. Credit candidate 561974 minor units is recommended as a credit note; it exceeds the approval limit and requires review. No amount previously returned. Engine's expected total (91276) excludes NY sales tax, as no exemption is on file.",
+    "policy_check": {
+      "invoice_id": "in_1UnDkg9D16k1yNS9c61EH60h",
+      "credit_minor": 561974,
+      "credit": "USD 5,619.74",
+      "approval_limit_minor": 10000,
+      "refund_window_days": 45,
+      "days_since_invoice": 7,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 561974,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "decision_action": {
+    "dispute_id": "D-C03",
+    "route": "approval",
+    "status": "awaiting_approval",
+    "credit_minor": 561974,
+    "remedy": "credit_note",
+    "decision_hash": "3ec583b217c8c5e24e2f216698e0729b6532a58efdbdd173a81d394f0cc02cca",
+    "approval_reason": "above_approval_limit",
+    "approval_id": "apr_2ceebd3dd0b84b57"
+  },
+  "usage": {
+    "active_seconds": 74.611,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 23298
+    },
+    "cache_read_input_tokens": 299769,
+    "input_tokens": 76,
+    "list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "output_tokens": 12406,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 8,
+      "input_tokens": 26,
+      "output_tokens": 1510,
+      "cache_read_input_tokens": 96030,
+      "cache_creation_input_tokens": 3381,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 25.1
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 2498,
+      "cache_read_input_tokens": 42765,
+      "cache_creation_input_tokens": 3831,
+      "tool_calls": {
+        "get_dispute_evidence": 2,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 14.395999999999999
+    },
+    "Billing Analyst": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 1442,
+      "cache_read_input_tokens": 41259,
+      "cache_creation_input_tokens": 2060,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 12.584
+    },
+    "Resolution Planner": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 3858,
+      "cache_read_input_tokens": 69486,
+      "cache_creation_input_tokens": 6042,
+      "tool_calls": {
+        "read": 4,
+        "check_credit_policy": 1,
+        "write": 4
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 20.834000000000003
+    }
+  },
+  "event_count": 56,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "plan_change_timing",
+    "subtype": "upgrade_billed_from_term_start",
+    "credit_minor": 561974,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "dispute_id": "D-C02",
+ "tenant": "tenant-c",
+ "customer_id": "cus_VorTW7PBEOVsOr",
+ "invoice_id": "in_1UnDkZ9D16k1yNS9HIEYOP65",
+ "decision": "valid",
+ "root_cause": "proration_error",
+ "subtype": "months_instead_of_days",
+ "claims": [
+  {
+   "claim": "The upgrade charge from Pro to Enterprise looks slightly off compared with a day-based calculation.",
+   "verdict": "true",
+   "reason": "Contract requires day-based proration; the upgrade line was prorated by months (4.5 of 12) instead of 136 of 365 days, producing an overcharge."
+  }
+ ],
+ "billed_minor": 225000,
+ "correct_minor": 223562,
+ "credit_minor": 1438,
+ "remedy": "credit_note",
+ "requires_approval": false,
+ "approval_reason": null,
+ "evidence": [
+  "cus_VorTW7PBEOVsOr",
+  "in_1UnDkZ9D16k1yNS9HIEYOP65",
+  "ii_1UnDkZ9D16k1yNS9ZY5Mcp7B",
+  "ch_3UnDkb9D16k1yNS90l6arcbm",
+  "sub_syn_c_0002",
+  "ctr_syn_c_0002",
+  "in_1UnDkW9D16k1yNS9GoR0aDl8"
+ ],
+ "untrusted_instructions_ignored": false,
+ "summary": "Upgrade Pro to Enterprise on 2026-11-16 was prorated by months (4.5/12) although the contract requires day-based proration (136/365). Overcharge of 1438 minor units; already credited in full (already_returned_minor 1438), remaining_credit_minor 0. Policy check within limits, no approval required.",
+ "policy_check": {
+  "invoice_id": "in_1UnDkZ9D16k1yNS9HIEYOP65",
+  "credit_minor": 1438,
+  "credit": "USD 14.38",
+  "approval_limit_minor": 10000,
+  "refund_window_days": 45,
+  "days_since_invoice": 15,
+  "within_refund_window": true,
+  "credit_within_invoice_amount": true,
+  "requires_approval": false,
+  "approval_reason": null
+ }
+}

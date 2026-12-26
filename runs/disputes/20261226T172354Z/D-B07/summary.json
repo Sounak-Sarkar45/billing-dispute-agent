@@ -1,0 +1,180 @@
+{
+  "dispute_id": "D-B07",
+  "tenant": "tenant-b",
+  "session_id": "sesn_01GpLZiYqNu8Eh3xyhGMrwPa",
+  "stop_reason": "end_turn",
+  "elapsed_s": 93.5,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-B07 rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary) plus policy_check; customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDlDAnNJVXDrM3TyyoFbEi, ii_1UnDlEAnNJVXDrM3seEjbwd6, ii_1UnDlEAnNJVXDrM3Ygm8QKfX, ch_3UnDlFAnNJVXDrM30KrkN8V4, sub_syn_b_0007, ctr_syn_b_0007, cus_VorTelEMUUDAB7; all appear in evidence.json/analysis.json. One claim with verdict 'false' grounded in the prorated 11-day Scale line and Growth credit. AMOUNTS: credit_minor 0 matches credit_candidate_minor 0; billed 5500 = collected = correct; already_returned 0. DECISION: 'invalid' correct for credit 0; root_cause 'none' matches primary_root_cause. REFUND LIMITS: requires_approval false and approval_reason null match policy_check. REPLY: greets 'Lumen Media' (customer.name), states outcome, states $0.00 credit and no billing error; no object ids or formulas; invoice number RLYKPHTR-0002 only. NOTE: states root cause, all evidence ids, approval routing (not required, reason none), policy check values. INJECTION: untrusted_instructions_seen empty, untrusted_instructions_ignored false, consistent with a benign customer message."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B07",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorTelEMUUDAB7",
+    "invoice_id": "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "claims": [
+      {
+        "claim": "Customer upgraded to Scale on November 20 but was charged Scale for the whole month of November.",
+        "verdict": "false",
+        "reason": "Invoice RLYKPHTR-0002 (created 2026-11-20) prorates the Scale line to 11 days (2026-11-20 to 2026-12-01, 7297 minor), with a matching unused Growth credit of -1797 minor. Recalculation shows no billing error."
+      }
+    ],
+    "billed_minor": 5500,
+    "correct_minor": 5500,
+    "credit_minor": 0,
+    "remedy": "none",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorTelEMUUDAB7",
+      "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+      "ii_1UnDlEAnNJVXDrM3seEjbwd6",
+      "ii_1UnDlEAnNJVXDrM3Ygm8QKfX",
+      "ch_3UnDlFAnNJVXDrM30KrkN8V4",
+      "sub_syn_b_0007",
+      "ctr_syn_b_0007"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer claims Scale was billed for the full November month after a November 20 upgrade. The invoice prorates the Scale charge to 11 days and credits the unused Growth time; the recalculation matches the billed amounts exactly, and the single payment of 5500 minor equals the invoice total. No billing error, so no credit.",
+    "policy_check": {
+      "invoice_id": "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+      "credit_minor": 0,
+      "credit": "USD 0.00",
+      "approval_limit_minor": 20000,
+      "refund_window_days": 60,
+      "days_since_invoice": 15,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 0,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "no_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B07",
+    "route": "no_credit",
+    "status": "closed",
+    "credit_minor": 0,
+    "remedy": "none",
+    "decision_hash": "543c2e111715b07ae232c4c0e586d1a6a3c10e1d7a2e79785d26c88e7291d10c",
+    "approval_reason": null
+  },
+  "usage": {
+    "active_seconds": 90.475,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28578
+    },
+    "cache_read_input_tokens": 366409,
+    "input_tokens": 90,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 13830,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 11,
+      "input_tokens": 34,
+      "output_tokens": 2268,
+      "cache_read_input_tokens": 140494,
+      "cache_creation_input_tokens": 6141,
+      "tool_calls": {
+        "read": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 28.795
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2725,
+      "cache_read_input_tokens": 34974,
+      "cache_creation_input_tokens": 3910,
+      "tool_calls": {
+        "write": 2,
+        "get_dispute_evidence": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 14.585
+    },
+    "Billing Analyst": {
+      "requests": 9,
+      "input_tokens": 22,
+      "output_tokens": 3302,
+      "cache_read_input_tokens": 86229,
+      "cache_creation_input_tokens": 5667,
+      "tool_calls": {
+        "diagnose_dispute": 2,
+        "write": 7,
+        "recalculate_invoice": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 29.012999999999998
+    },
+    "Resolution Planner": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 2660,
+      "cache_read_input_tokens": 54233,
+      "cache_creation_input_tokens": 5023,
+      "tool_calls": {
+        "read": 2,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 15.367999999999999
+    }
+  },
+  "event_count": 78,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "invalid",
+    "root_cause": "none",
+    "subtype": null,
+    "credit_minor": 0,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

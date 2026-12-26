@@ -1,0 +1,51 @@
+{
+  "dispute_id": "D-C05",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTuMGTxDGCZY",
+  "invoice_id": "in_1UnDkw9D16k1yNS9tGnhMk9C",
+  "decision": "partly_valid",
+  "root_cause": "contract_mismatch",
+  "subtype": "included_item_charged",
+  "claims": [
+    {
+      "claim": "Renewal price increased without notice.",
+      "verdict": "false",
+      "reason": "Contract notice was sent 2026-09-15, 77 days before renewal (60 required). The uplift of 4.35% is within the 5% contract cap."
+    },
+    {
+      "claim": "Charged for premium support, which is included in Enterprise.",
+      "verdict": "true",
+      "reason": "Contract states premium support is included at no charge on Enterprise plans; the subscription has no premium support item, yet a 1,200.00 premium support line was billed."
+    }
+  ],
+  "billed_minor": 1437150,
+  "correct_minor": 1306500,
+  "credit_minor": 130650,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "cus_VorTuMGTxDGCZY",
+    "in_1UnDkw9D16k1yNS9tGnhMk9C",
+    "ii_1UnDkw9D16k1yNS9v3YrPIpi",
+    "ii_1UnDkx9D16k1yNS9gsfXECeq",
+    "ch_3UnDkz9D16k1yNS91JEexNQ9",
+    "sub_syn_c_0005",
+    "ctr_syn_c_0005",
+    "in_1UnDks9D16k1yNS9bkBHMqXR"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer's premium support charge (USD 1,200.00) is included at no charge under the Enterprise contract, so a credit of USD 1,306.50 is due (the invoice's full overcharge; no amount previously returned). The renewal price increase claim is not supported: notice was given 77 days before renewal and the 4.35% uplift is within the 5% cap. Credit exceeds the approval limit and requires review.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkw9D16k1yNS9tGnhMk9C",
+    "credit_minor": 130650,
+    "credit": "USD 1,306.50",
+    "approval_limit_minor": 10000,
+    "refund_window_days": 45,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

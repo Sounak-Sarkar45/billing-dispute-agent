@@ -1,0 +1,49 @@
+{
+  "dispute_id": "D-A06",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQtdlMD5wIKa",
+  "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "The prorated charge for the October upgrade to Business does not match the pricing page.",
+      "verdict": "unverifiable",
+      "reason": "No pricing page or list prices are in the records, so the pricing-page comparison cannot be confirmed or refuted. The records do show a proration error on this invoice (wrong days-in-month), which accounts for a 2.13 overcharge."
+    }
+  ],
+  "billed_minor": 6600,
+  "correct_minor": 6387,
+  "credit_minor": 213,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "outside_refund_window",
+  "evidence": [
+    "cus_VorQtdlMD5wIKa",
+    "in_1UnDj65K9DW5RX2oD9hSURJo",
+    "1Z0JZNH3-0004",
+    "ii_1UnDj65K9DW5RX2oEWTd0ChW",
+    "ii_1UnDj75K9DW5RX2oyBp8gmbn",
+    "ch_3UnDj85K9DW5RX2o03VRO1Ro",
+    "sub_syn_a_0006",
+    "ctr_syn_a_0006",
+    "in_1UnDiz5K9DW5RX2owe252csq",
+    "in_1UnDj25K9DW5RX2omUcbLNut",
+    "in_1UnDiw5K9DW5RX2oVsEOZVzk"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Billing error confirmed: proration used a 30-day month instead of the actual 31-day October billing month, overcharging the Team credit and Business charge lines by 213 minor units. Credit of 213 recommended as a credit note. Pricing-page comparison unverifiable. Routed for approval because the invoice is 53 days old, outside the 30-day refund window. No untrusted instructions seen.",
+  "policy_check": {
+    "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+    "credit_minor": 213,
+    "credit": "USD 2.13",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 53,
+    "within_refund_window": false,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "outside_refund_window"
+  }
+}

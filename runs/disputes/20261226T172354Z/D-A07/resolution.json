@@ -1,0 +1,46 @@
+{
+  "dispute_id": "D-A07",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQ0LHuB3O30o",
+  "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Charged twice in November: $250 on the 1st and then another $36.67.",
+      "verdict": "false",
+      "reason": "The $250 charge (IMVD02NE-0002, 2026-11-01) and the $36.67 charge (IMVD02NE-0004, 2026-11-09) are different invoices. The $36.67 is a prorated charge for 2 seats added on 2026-11-09 (22 remaining days), not a duplicate. No billing error was found."
+    }
+  ],
+  "billed_minor": 3667,
+  "correct_minor": 3667,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQ0LHuB3O30o",
+    "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "ii_1UnDjK5K9DW5RX2ouiDx43DT",
+    "ch_3UnDjM5K9DW5RX2o1TCHI2sj",
+    "in_1UnDjD5K9DW5RX2ooMetxqAV",
+    "sub_syn_a_0007",
+    "ctr_syn_a_0007"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes a second November charge of $36.67, saying it duplicates the $250 charge on the 1st. The $36.67 is a prorated invoice for 2 seats added on 2026-11-09 under the contract's immediate-proration terms; it is a separate charge, not a duplicate. Analysis found no billing error, so no credit is due. The refund request for the $36.67 is not granted.",
+  "policy_check": {
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 3,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null,
+    "invoice_id": "in_1UnDjK5K9DW5RX2oc1zyKeBS",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "filed_at": "2026-11-12"
+  }
+}

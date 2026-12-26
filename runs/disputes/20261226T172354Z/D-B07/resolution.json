@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-B07",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorTelEMUUDAB7",
+  "invoice_id": "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Customer upgraded to Scale on November 20 but was charged Scale for the whole month of November.",
+      "verdict": "false",
+      "reason": "Invoice RLYKPHTR-0002 (created 2026-11-20) prorates the Scale line to 11 days (2026-11-20 to 2026-12-01, 7297 minor), with a matching unused Growth credit of -1797 minor. Recalculation shows no billing error."
+    }
+  ],
+  "billed_minor": 5500,
+  "correct_minor": 5500,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorTelEMUUDAB7",
+    "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+    "ii_1UnDlEAnNJVXDrM3seEjbwd6",
+    "ii_1UnDlEAnNJVXDrM3Ygm8QKfX",
+    "ch_3UnDlFAnNJVXDrM30KrkN8V4",
+    "sub_syn_b_0007",
+    "ctr_syn_b_0007"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer claims Scale was billed for the full November month after a November 20 upgrade. The invoice prorates the Scale charge to 11 days and credits the unused Growth time; the recalculation matches the billed amounts exactly, and the single payment of 5500 minor equals the invoice total. No billing error, so no credit.",
+  "policy_check": {
+    "invoice_id": "in_1UnDlDAnNJVXDrM3TyyoFbEi",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 15,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

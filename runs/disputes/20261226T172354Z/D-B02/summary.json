@@ -1,0 +1,193 @@
+{
+  "dispute_id": "D-B02",
+  "tenant": "tenant-b",
+  "session_id": "sesn_019AVqbYGjFiLUNjVMeGCD6Z",
+  "stop_reason": "end_turn",
+  "elapsed_s": 107.2,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "needs_revision",
+      "explanation": "An independent grader found the following criteria are not fully met:\n\n- Resolve billing dispute D-B02 per rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (partially met): Mostly correct. FILES: resolution.json has all required fields, plus customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists in_1UnDkaAnNJVXDrM3Aw7RPnlM, ii_1UnDkbAnNJVXDrM3Gs5QAoO7, ch_3UnDkcAnNJVXDrM30O6CZKOH, mtr_syn_b_0119 and cus_, all of which appear in evidence.json or analysis.json. Both claims are marked false with grounded reasons. AMOUNTS: credit_minor 260 matches credit_candidate_minor; billed 1860 and correct 1600 match the finding; already_returned 260 is handled, so remaining credit is 0. DECISION: partly_valid is correct (credit > 0 and claims false); root_cause metering_bug matches. REFUND LIMITS: requires_approval false and approval_reason null match policy_check. REPLY: greets 'Quartz Collective' (correct name), gives $2.60, says it was already refunded or credited, no object ids. NOTE: states root cause, all five evidence ids, and routing with reason. DEFECT: untrusted_instructions_ignored is set to true, but the customer message is a plain correction request with no injection, and evidence.json's untrusted_instructions_seen says 'no prompt injection detected'. Per the rubric this flag should be false, so the flag is wrong. Minor: the second claim ('overage should be removed') largely restates the first, though it is not a fatal error.\n\nPlease revise your work to address these gaps."
+    },
+    {
+      "iteration": 1,
+      "result": "max_iterations_reached",
+      "explanation": "Reached 2 revision cycles without satisfying the rubric. An independent grader found the following criteria are not fully met:\n\n- Billing dispute D-B02 deliverables (resolution.json, customer_reply.md, internal_note.md) meet the rubric (partially met): Mostly correct: all three files exist; resolution.json has every required field; credit_minor 260, billed 1860, correct 1600, root cause metering_bug, decision partly_valid, requires_approval false (matches policy_check), and the reply greets 'Quartz Collective', states $2.60 already refunded with nothing further due, and avoids object ids. Defect: resolution.claims lists two entries, but the second ('November overage charge should be removed.') is a restatement of the customer's request, not a separate disputed assertion, which rubric item 4 says must not be listed. Claim 1's reason also cites the pre-deduplication 146,500 count without noting the 140,000 unique figure from analysis.json. untrusted_instructions_ignored=false is correct since no injection was present.\n\nPlease revise your work to address these gaps."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-B02",
+    "tenant": "tenant-b",
+    "customer_id": "cus_VorTvR3noI5U7D",
+    "invoice_id": "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+    "decision": "partly_valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "claims": [
+      {
+        "claim": "We never go over our 100k included calls, so the November overage charge should be zero.",
+        "verdict": "false",
+        "reason": "November usage was 146,500 calls, above the 100,000 included, so an overage applies."
+      },
+      {
+        "claim": "November overage charge should be removed.",
+        "verdict": "false",
+        "reason": "An overage is owed for November; the billed line was overstated by 260 minor units due to a duplicate usage batch, not wholly invalid."
+      }
+    ],
+    "billed_minor": 1860,
+    "correct_minor": 1600,
+    "credit_minor": 260,
+    "remedy": "credit_note",
+    "requires_approval": false,
+    "approval_reason": null,
+    "evidence": [
+      "cus_VorTvR3noI5U7D",
+      "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+      "ii_1UnDkbAnNJVXDrM3Gs5QAoO7",
+      "ch_3UnDkcAnNJVXDrM30O6CZKOH",
+      "mtr_syn_b_0119"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Customer disputes the November overage (146,500 calls vs 100,000 included). Usage did exceed the included calls, so zero overage is not supported. Analysis found usage batch batch_20261114_00117 was ingested twice, overbilling the overage line by 260 minor units (1,860 billed vs 1,600 expected). Credit of 260 equals the amount already returned; remaining credit is 0. Within policy; no approval required.",
+    "policy_check": {
+      "invoice_id": "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+      "credit_minor": 260,
+      "credit": "USD 2.60",
+      "approval_limit_minor": 20000,
+      "refund_window_days": 60,
+      "days_since_invoice": 3,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": false,
+      "approval_reason": null
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 260,
+    "policy": {
+      "requires_approval": false,
+      "approval_reason": null
+    },
+    "route": "auto_credit"
+  },
+  "decision_action": {
+    "dispute_id": "D-B02",
+    "route": "auto_credit",
+    "status": "approved",
+    "credit_minor": 260,
+    "remedy": "credit_note",
+    "decision_hash": "332dc24a0ffcba7998a1e72321163c356d7854cf01b967c488875d900cd0ccab",
+    "approval_reason": null,
+    "credit": {
+      "idempotency_key": "bda-tenant-b-D-B02-332dc24a0ffcba79",
+      "external_id": "cn_1UnLpAAnNJVXDrM3CUdUCH8L",
+      "status": "issued",
+      "replayed": true
+    }
+  },
+  "usage": {
+    "active_seconds": 103.071,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 48446
+    },
+    "cache_read_input_tokens": 492063,
+    "input_tokens": 114,
+    "list_cost": {
+      "amount": "2",
+      "currency": "USD"
+    },
+    "output_tokens": 18025,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 15,
+      "input_tokens": 46,
+      "output_tokens": 3993,
+      "cache_read_input_tokens": 205781,
+      "cache_creation_input_tokens": 7903,
+      "tool_calls": {
+        "read": 2
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 49.047
+    },
+    "Evidence Collector": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 2675,
+      "cache_read_input_tokens": 39405,
+      "cache_creation_input_tokens": 6251,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 13.913
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1192,
+      "cache_read_input_tokens": 28526,
+      "cache_creation_input_tokens": 5717,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 7.027
+    },
+    "Resolution Planner": {
+      "requests": 12,
+      "input_tokens": 30,
+      "output_tokens": 5539,
+      "cache_read_input_tokens": 156081,
+      "cache_creation_input_tokens": 13415,
+      "tool_calls": {
+        "read": 4,
+        "check_credit_policy": 1,
+        "write": 5
+      },
+      "list_cost": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "active_seconds": 31.894
+    }
+  },
+  "event_count": 97,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "partly_valid",
+    "root_cause": "metering_bug",
+    "subtype": "duplicate_ingestion",
+    "credit_minor": 260,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

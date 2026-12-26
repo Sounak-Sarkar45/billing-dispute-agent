@@ -1,0 +1,182 @@
+{
+  "dispute_id": "D-A06",
+  "tenant": "tenant-a",
+  "session_id": "sesn_01NbN2AdmRg8a3m7zv9WHPcv",
+  "stop_reason": "end_turn",
+  "elapsed_s": 69.6,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-A06 deliverables meet the rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary, policy_check); customer_reply.md and internal_note.md exist. EVIDENCE: evidence lists in_1UnDj65K9DW5RX2oD9hSURJo, ii_1UnDj65K9DW5RX2oEWTd0ChW, ii_1UnDj75K9DW5RX2oyBp8gmbn, ch_3UnDj85K9DW5RX2o03VRO1Ro, sub_syn_a_0006, ctr_syn_a_0006 and the other invoices, all present in evidence.json/analysis.json. The single claim (pricing-page mismatch) is marked unverifiable with a reason grounded in evidence.json (no pricing page data). AMOUNTS: billed 6600 = invoice total/collected; correct 6387 matches analysis expected_total_minor; credit 213 = analysis credit_candidate_minor; already_returned 0 so remaining equals whole credit. Integers in cents. DECISION: credit>0 and no false claims, so 'valid' is correct; root_cause proration_error matches analysis. REFUND LIMITS: requires_approval true / outside_refund_window matches policy_check (53 days since 2026-10-10 invoice, 30-day window). REPLY: greets Cedar Collective (name in evidence.json), states the unverifiable pricing comparison and the proration error, gives $2.13, says pending a final review; no object ids or formulas. Invoice number 1Z0JZNH3-0004 only. NOTE: states root cause, all evidence ids, approval routing and reason. INJECTION: no injection in customer message; untrusted_instructions_ignored=false is correct. Minor caveat: the check_credit_policy output itself was not independently re-run, but the recorded policy_check is internally consistent with the dates and amounts."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A06",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQtdlMD5wIKa",
+    "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "claims": [
+      {
+        "claim": "The prorated charge for the October upgrade to Business does not match the pricing page.",
+        "verdict": "unverifiable",
+        "reason": "No pricing page or list prices are in the records, so the pricing-page comparison cannot be confirmed or refuted. The records do show a proration error on this invoice (wrong days-in-month), which accounts for a 2.13 overcharge."
+      }
+    ],
+    "billed_minor": 6600,
+    "correct_minor": 6387,
+    "credit_minor": 213,
+    "remedy": "credit_note",
+    "requires_approval": true,
+    "approval_reason": "outside_refund_window",
+    "evidence": [
+      "cus_VorQtdlMD5wIKa",
+      "in_1UnDj65K9DW5RX2oD9hSURJo",
+      "1Z0JZNH3-0004",
+      "ii_1UnDj65K9DW5RX2oEWTd0ChW",
+      "ii_1UnDj75K9DW5RX2oyBp8gmbn",
+      "ch_3UnDj85K9DW5RX2o03VRO1Ro",
+      "sub_syn_a_0006",
+      "ctr_syn_a_0006",
+      "in_1UnDiz5K9DW5RX2owe252csq",
+      "in_1UnDj25K9DW5RX2omUcbLNut",
+      "in_1UnDiw5K9DW5RX2oVsEOZVzk"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Billing error confirmed: proration used a 30-day month instead of the actual 31-day October billing month, overcharging the Team credit and Business charge lines by 213 minor units. Credit of 213 recommended as a credit note. Pricing-page comparison unverifiable. Routed for approval because the invoice is 53 days old, outside the 30-day refund window. No untrusted instructions seen.",
+    "policy_check": {
+      "invoice_id": "in_1UnDj65K9DW5RX2oD9hSURJo",
+      "credit_minor": 213,
+      "credit": "USD 2.13",
+      "approval_limit_minor": 5000,
+      "refund_window_days": 30,
+      "days_since_invoice": 53,
+      "within_refund_window": false,
+      "credit_within_invoice_amount": true,
+      "requires_approval": true,
+      "approval_reason": "outside_refund_window"
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 213,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "outside_refund_window"
+    },
+    "route": "approval"
+  },
+  "decision_action": {
+    "dispute_id": "D-A06",
+    "route": "approval",
+    "status": "awaiting_approval",
+    "credit_minor": 213,
+    "remedy": "credit_note",
+    "decision_hash": "55da7b350362bf37ebd94a22ae80b133567673b814978378e1e205ca7af103c7",
+    "approval_reason": "outside_refund_window",
+    "approval_id": "apr_cd795e5e4a7f4cae"
+  },
+  "usage": {
+    "active_seconds": 67.208,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 22997
+    },
+    "cache_read_input_tokens": 259886,
+    "input_tokens": 68,
+    "list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "output_tokens": 11402,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 8,
+      "input_tokens": 26,
+      "output_tokens": 1623,
+      "cache_read_input_tokens": 96414,
+      "cache_creation_input_tokens": 3501,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 21.33
+    },
+    "Evidence Collector": {
+      "requests": 3,
+      "input_tokens": 8,
+      "output_tokens": 2239,
+      "cache_read_input_tokens": 24078,
+      "cache_creation_input_tokens": 4014,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 13.607
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1156,
+      "cache_read_input_tokens": 32189,
+      "cache_creation_input_tokens": 1917,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 8.233
+    },
+    "Resolution Planner": {
+      "requests": 6,
+      "input_tokens": 14,
+      "output_tokens": 3623,
+      "cache_read_input_tokens": 69233,
+      "cache_creation_input_tokens": 5956,
+      "tool_calls": {
+        "read": 4,
+        "check_credit_policy": 1,
+        "write": 4
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 20.182000000000002
+    }
+  },
+  "event_count": 56,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "proration_error",
+    "subtype": "wrong_period_days",
+    "credit_minor": 213,
+    "requires_approval": true,
+    "approval_reason": "outside_refund_window"
+  }
+}

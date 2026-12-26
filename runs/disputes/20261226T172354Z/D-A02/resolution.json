@@ -1,0 +1,52 @@
+{
+  "dispute_id": "D-A02",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQgko4yDcUxK",
+  "invoice_id": "in_1UnDiG5K9DW5RX2oofzYQtbm",
+  "decision": "valid",
+  "root_cause": "double_charge",
+  "subtype": "duplicate_payment",
+  "claims": [
+    {
+      "claim": "Two charges of $96.00 on November 1 on the customer's card.",
+      "verdict": "true",
+      "reason": "Two succeeded card payments of 9600 cents each dated 2026-11-01 on the same card (ending 4444); invoice total is 9600."
+    },
+    {
+      "claim": "Customer has only one subscription.",
+      "verdict": "true",
+      "reason": "Only one subscription (sub_syn_a_0002, starter x 8 seats) is returned for this customer."
+    }
+  ],
+  "billed_minor": 19200,
+  "correct_minor": 9600,
+  "credit_minor": 9600,
+  "remedy": "refund_duplicate_payment",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "cus_VorQgko4yDcUxK",
+    "in_1UnDiG5K9DW5RX2oofzYQtbm",
+    "ii_1UnDiH5K9DW5RX2oplILf3dT",
+    "ch_3UnDiJ5K9DW5RX2o0X1w3Zlq",
+    "ch_3UnDiI5K9DW5RX2o00O4C6o9",
+    "sub_syn_a_0002",
+    "in_1UnDiD5K9DW5RX2oP8xcc0rK",
+    "in_1UnDiL5K9DW5RX2oFikwGv5x",
+    "ctr_syn_a_0002"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Invoice UUR6A9WB-0002 (USD 96.00) was collected twice on 2026-11-01 on the same card. Both customer claims are confirmed: two $96.00 charges and one subscription. The duplicate payment of USD 96.00 is refundable. Amount exceeds the approval limit, so it is routed for human approval. No prior refunds or credits on this invoice.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiG5K9DW5RX2oofzYQtbm",
+    "credit_minor": 9600,
+    "credit": "USD 96.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 19,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

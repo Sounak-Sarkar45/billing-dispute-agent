@@ -1,0 +1,45 @@
+{
+  "dispute_id": "D-C03",
+  "tenant": "tenant-c",
+  "customer_id": "cus_VorTgj3wLRoIvs",
+  "invoice_id": "in_1UnDkg9D16k1yNS9c61EH60h",
+  "decision": "valid",
+  "root_cause": "plan_change_timing",
+  "subtype": "upgrade_billed_from_term_start",
+  "claims": [
+    {
+      "claim": "Upgrade on November 25 was charged the full annual difference plus tax instead of the prorated amount.",
+      "verdict": "true",
+      "reason": "Invoice line ii_1UnDkh9D16k1yNS9QgtM4bf1 bills the full term difference (600000, period 2026-01-15 to 2027-01-15) effective from the 2026-11-25 upgrade, with tax of 53250 added (total 653250). The engine's proration finding confirms the upgrade was billed from term start rather than prorated from the change date."
+    }
+  ],
+  "billed_minor": 653250,
+  "correct_minor": 91276,
+  "credit_minor": 561974,
+  "remedy": "credit_note",
+  "requires_approval": true,
+  "approval_reason": "above_approval_limit",
+  "evidence": [
+    "in_1UnDkg9D16k1yNS9c61EH60h",
+    "ii_1UnDkh9D16k1yNS9QgtM4bf1",
+    "ch_3UnDki9D16k1yNS91euPnAni",
+    "sub_syn_c_0003",
+    "ctr_syn_c_0003",
+    "cus_VorTgj3wLRoIvs",
+    "in_1UnDkd9D16k1yNS9tLCdxGgG"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade Pro to Enterprise on 2026-11-25 was billed the full term difference from the 2026-01-15 term start instead of being prorated from the change date. Claim verified as true. Credit candidate 561974 minor units is recommended as a credit note; it exceeds the approval limit and requires review. No amount previously returned. Engine's expected total (91276) excludes NY sales tax, as no exemption is on file.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkg9D16k1yNS9c61EH60h",
+    "credit_minor": 561974,
+    "credit": "USD 5,619.74",
+    "approval_limit_minor": 10000,
+    "refund_window_days": 45,
+    "days_since_invoice": 7,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

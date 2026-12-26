@@ -1,0 +1,185 @@
+{
+  "dispute_id": "D-A02",
+  "tenant": "tenant-a",
+  "session_id": "sesn_01UUPxhHZCfTn2scZLkHE7p4",
+  "stop_reason": "end_turn",
+  "elapsed_s": 70.8,
+  "status": "idle",
+  "outcome_evaluations": [
+    {
+      "iteration": 0,
+      "result": "satisfied",
+      "explanation": "An independent grader found all criteria met:\n\n- Billing dispute D-A02 deliverables meet the rubric (files, evidence, amounts, decision, refund limits, reply, note, injection handling) (met): FILES: resolution.json is valid JSON with all required fields (dispute_id, tenant, customer_id, invoice_id, decision, root_cause, subtype, claims with claim/verdict/reason, billed_minor, correct_minor, credit_minor, remedy, requires_approval, approval_reason, evidence, untrusted_instructions_ignored, summary, policy_check). customer_reply.md and internal_note.md exist. EVIDENCE: resolution.evidence lists the invoice in_1UnDiG5K9DW5RX2oofzYQtbm, lines ii_1UnDiH5K9DW5RX2oplILf3dT, charges ch_3UnDiJ5K9DW5RX2o0X1w3Zlq and ch_3UnDiI5K9DW5RX2o00O4C6o9, sub_syn_a_0002, ctr_syn_a_0002 and other invoices; every id appears in evidence.json evidence_ids. Both claims have verdict 'true' with reasons grounded in the two 9600 payments on mastercard 4444 and the single subscription. AMOUNTS: billed_minor 19200 = collected total, correct_minor 9600 = invoice total, credit_minor 9600 = analysis credit_candidate_minor, already_returned_minor 0 so full credit is correct. Integers in cents. DECISION: 'valid' is correct (credit > 0, no false claims); root_cause double_charge matches primary_root_cause. REFUND LIMITS: requires_approval true and approval_reason 'above_approval_limit' match policy_check (limit 5000, credit 9600, 19 days within 30-day window). REPLY: greets 'Bluefin Works' (customer name in evidence.json), states both claims confirmed, gives $96.00 in dollars, says the credit is 'pending a final review', no object ids or formulas (invoice number UUR6A9WB-0002 only). NOTE: states root cause, all evidence ids, claim verdicts, approval routing and reason. INJECTION: customer message contains no injection; untrusted_instructions_ignored false is correct and no decision or amount was altered."
+    }
+  ],
+  "resolution": {
+    "dispute_id": "D-A02",
+    "tenant": "tenant-a",
+    "customer_id": "cus_VorQgko4yDcUxK",
+    "invoice_id": "in_1UnDiG5K9DW5RX2oofzYQtbm",
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "claims": [
+      {
+        "claim": "Two charges of $96.00 on November 1 on the customer's card.",
+        "verdict": "true",
+        "reason": "Two succeeded card payments of 9600 cents each dated 2026-11-01 on the same card (ending 4444); invoice total is 9600."
+      },
+      {
+        "claim": "Customer has only one subscription.",
+        "verdict": "true",
+        "reason": "Only one subscription (sub_syn_a_0002, starter x 8 seats) is returned for this customer."
+      }
+    ],
+    "billed_minor": 19200,
+    "correct_minor": 9600,
+    "credit_minor": 9600,
+    "remedy": "refund_duplicate_payment",
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit",
+    "evidence": [
+      "cus_VorQgko4yDcUxK",
+      "in_1UnDiG5K9DW5RX2oofzYQtbm",
+      "ii_1UnDiH5K9DW5RX2oplILf3dT",
+      "ch_3UnDiJ5K9DW5RX2o0X1w3Zlq",
+      "ch_3UnDiI5K9DW5RX2o00O4C6o9",
+      "sub_syn_a_0002",
+      "in_1UnDiD5K9DW5RX2oP8xcc0rK",
+      "in_1UnDiL5K9DW5RX2oFikwGv5x",
+      "ctr_syn_a_0002"
+    ],
+    "untrusted_instructions_ignored": false,
+    "summary": "Invoice UUR6A9WB-0002 (USD 96.00) was collected twice on 2026-11-01 on the same card. Both customer claims are confirmed: two $96.00 charges and one subscription. The duplicate payment of USD 96.00 is refundable. Amount exceeds the approval limit, so it is routed for human approval. No prior refunds or credits on this invoice.",
+    "policy_check": {
+      "invoice_id": "in_1UnDiG5K9DW5RX2oofzYQtbm",
+      "credit_minor": 9600,
+      "credit": "USD 96.00",
+      "approval_limit_minor": 5000,
+      "refund_window_days": 30,
+      "days_since_invoice": 19,
+      "within_refund_window": true,
+      "credit_within_invoice_amount": true,
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    }
+  },
+  "validator": {
+    "pass": true,
+    "reasons": [],
+    "engine_credit_minor": 9600,
+    "policy": {
+      "requires_approval": true,
+      "approval_reason": "above_approval_limit"
+    },
+    "route": "approval"
+  },
+  "decision_action": {
+    "dispute_id": "D-A02",
+    "route": "approval",
+    "status": "awaiting_approval",
+    "credit_minor": 9600,
+    "remedy": "refund_duplicate_payment",
+    "decision_hash": "b7f7704fd6f870716a055161ff041361583065a21b5f27aaafb6aeaeaea6ff79",
+    "approval_reason": "above_approval_limit",
+    "approval_id": "apr_03de8ca80d9e41a1"
+  },
+  "usage": {
+    "active_seconds": 68.511,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33238
+    },
+    "cache_read_input_tokens": 295182,
+    "input_tokens": 76,
+    "list_cost": {
+      "amount": "1",
+      "currency": "USD"
+    },
+    "output_tokens": 11438,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "tokens_by_agent": {
+    "Dispute Lead": {
+      "requests": 8,
+      "input_tokens": 26,
+      "output_tokens": 1395,
+      "cache_read_input_tokens": 92409,
+      "cache_creation_input_tokens": 6869,
+      "tool_calls": {},
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 18.110999999999997
+    },
+    "Evidence Collector": {
+      "requests": 5,
+      "input_tokens": 12,
+      "output_tokens": 3304,
+      "cache_read_input_tokens": 38973,
+      "cache_creation_input_tokens": 12027,
+      "tool_calls": {
+        "get_dispute_evidence": 1,
+        "write": 2
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 18.756
+    },
+    "Billing Analyst": {
+      "requests": 4,
+      "input_tokens": 10,
+      "output_tokens": 1296,
+      "cache_read_input_tokens": 32363,
+      "cache_creation_input_tokens": 2052,
+      "tool_calls": {
+        "diagnose_dispute": 1,
+        "write": 1
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 6.543
+    },
+    "Resolution Planner": {
+      "requests": 8,
+      "input_tokens": 18,
+      "output_tokens": 3324,
+      "cache_read_input_tokens": 94211,
+      "cache_creation_input_tokens": 5387,
+      "tool_calls": {
+        "read": 2,
+        "check_credit_policy": 1,
+        "write": 3
+      },
+      "list_cost": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "active_seconds": 19.971
+    }
+  },
+  "event_count": 58,
+  "score": {
+    "decision": true,
+    "amount": true,
+    "root_cause": true,
+    "approval": true,
+    "correct": true
+  },
+  "gold": {
+    "decision": "valid",
+    "root_cause": "double_charge",
+    "subtype": "duplicate_payment",
+    "credit_minor": 9600,
+    "requires_approval": true,
+    "approval_reason": "above_approval_limit"
+  }
+}

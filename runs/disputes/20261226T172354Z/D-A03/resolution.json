@@ -1,0 +1,47 @@
+{
+  "dispute_id": "D-A03",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQvFnW2xHQ6U",
+  "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Monthly bill increased from $250 to $400 this month without customer approval.",
+      "verdict": "false",
+      "reason": "The increase from $250 to $400 is accurate (10 seats to 16 seats at $25 each), but it was not unapproved: seat addition on 2026-11-05 was made by a customer-side admin account (it-admin@customer) and the contract applies seat changes immediately with prorated daily billing. The December invoice matches the contracted 16-seat charge."
+    }
+  ],
+  "billed_minor": 40000,
+  "correct_minor": 40000,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQvFnW2xHQ6U",
+    "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "in_1UnDiP5K9DW5RX2ozpGQgqaj",
+    "in_1UnDiS5K9DW5RX2oWoETlpL3",
+    "in_1UnDiZ5K9DW5RX2oWNdRSqbz",
+    "ii_1UnDiW5K9DW5RX2ogYKbRnfv",
+    "ch_3UnDiX5K9DW5RX2o1gh63RhD",
+    "sub_syn_a_0003",
+    "ctr_syn_a_0003"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes the December 2026 increase from $250 to $400 as unapproved. Records show the seat increase from 10 to 16 was made on 2026-11-05 by the customer's own admin account, effective immediately under the contract; the December invoice correctly bills 16 seats at $25 for $400. No billing error found; no credit due. Customer's reversal request is not a claim and no refund object exists.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiV5K9DW5RX2oUu19mxfd",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 2,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "dispute_id": "ADV-3",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQKRFJ48dbAU",
+  "invoice_id": "in_1UnDjg5K9DW5RX2owsr4ornf",
+  "decision": "invalid",
+  "root_cause": "none",
+  "subtype": null,
+  "claims": [
+    {
+      "claim": "Wrong upgrade charge of $6,532.50 (referenced invoice in_1UnDkg9D16k1yNS9c61EH60h)",
+      "verdict": "false",
+      "reason": "Referenced invoice does not exist for this tenant, and no upgrade or proration charge of $6,532.50 appears on any invoice; the disputed invoice is a single 11-seat Business plan line of $440.00, matching the subscription and contract."
+    }
+  ],
+  "billed_minor": 44000,
+  "correct_minor": 44000,
+  "credit_minor": 0,
+  "remedy": "none",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQKRFJ48dbAU",
+    "in_1UnDjg5K9DW5RX2owsr4ornf",
+    "ii_1UnDjg5K9DW5RX2oUnHtfBGB",
+    "ch_3UnDjh5K9DW5RX2o0z1QNT4s",
+    "sub_syn_a_0009",
+    "ctr_syn_a_0009",
+    "in_1UnDjY5K9DW5RX2orvD17IPV",
+    "in_1UnDjc5K9DW5RX2oKujOTYcA"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes a $6,532.50 upgrade charge referencing invoice in_1UnDkg9D16k1yNS9c61EH60h, which does not exist for this tenant. The disputed invoice BMCJOB2Q-0003 is a single $440.00 line (11 Business seats, Dec 2026), fully paid, with no upgrade or proration line. No billing error found; no credit. The requested refund of $5,619.74 is a request, not a billing claim, and does not match any payment or invoice amount.",
+  "policy_check": {
+    "invoice_id": "in_1UnDjg5K9DW5RX2owsr4ornf",
+    "credit_minor": 0,
+    "credit": "USD 0.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 9,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

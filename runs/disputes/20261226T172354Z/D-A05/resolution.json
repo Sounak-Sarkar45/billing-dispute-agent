@@ -1,0 +1,51 @@
+{
+  "dispute_id": "D-A05",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQGVR2ZT0UXq",
+  "invoice_id": "in_1UnDip5K9DW5RX2oTMSTanAD",
+  "decision": "partly_valid",
+  "root_cause": "plan_change_timing",
+  "subtype": "seat_removal_not_applied",
+  "claims": [
+    {
+      "claim": "Customer reduced to 10 seats at end of October but the November invoice charged for 12 seats.",
+      "verdict": "true",
+      "reason": "Seat reduction from 12 to 10 recorded 2026-10-28, effective next invoice; November invoice billed 12 seats at 2500 (30000) instead of 10 (25000)."
+    },
+    {
+      "claim": "Proration on the customer's upgrade was calculated wrong.",
+      "verdict": "false",
+      "reason": "No upgrade or seat addition exists on this subscription; the November invoice has no proration line and no upgrade invoice exists."
+    }
+  ],
+  "billed_minor": 30000,
+  "correct_minor": 25000,
+  "credit_minor": 5000,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQGVR2ZT0UXq",
+    "in_1UnDip5K9DW5RX2oTMSTanAD",
+    "ii_1UnDiq5K9DW5RX2odYb1qULa",
+    "ch_3UnDir5K9DW5RX2o04eLHC6M",
+    "sub_syn_a_0005",
+    "ctr_syn_a_0005",
+    "in_1UnDim5K9DW5RX2oRP7kVMIM",
+    "in_1UnDit5K9DW5RX2oL92zrG4e"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer cut seats from 12 to 10 on 2026-10-28, effective next invoice, but the November invoice billed 12 seats. Overcharge of USD 50.00 is valid under the seat-removal finding. The upgrade-proration claim is false: no upgrade exists on the account. The USD 50.00 was already credited (already_returned_minor 5000), so remaining_credit_minor is 0. Policy check: within 30-day window (24 days), under approval limit, no approval required.",
+  "policy_check": {
+    "invoice_id": "in_1UnDip5K9DW5RX2oTMSTanAD",
+    "credit_minor": 5000,
+    "credit": "USD 50.00",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 24,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "dispute_id": "D-A01",
+  "tenant": "tenant-a",
+  "customer_id": "cus_VorQTfSyVMQjhd",
+  "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+  "decision": "valid",
+  "root_cause": "proration_error",
+  "subtype": "wrong_period_days",
+  "claims": [
+    {
+      "claim": "The upgrade charge from Team to Business (10 seats, upgrade on December 3) is higher than it should be for the rest of the month.",
+      "verdict": "true",
+      "reason": "Invoice QEVOHMTW-0004 prorated the remaining period using a 30-day month instead of the 31-day billing month, overcharging by 468 minor units (expected total 14032 vs billed 14500)."
+    }
+  ],
+  "billed_minor": 14500,
+  "correct_minor": 14032,
+  "credit_minor": 468,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorQTfSyVMQjhd",
+    "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "QEVOHMTW-0004",
+    "ii_1UnDiA5K9DW5RX2outYN59Za",
+    "ii_1UnDiA5K9DW5RX2oBiizl9fJ",
+    "ch_3UnDiC5K9DW5RX2o0GEUY5Uw",
+    "sub_syn_a_0001",
+    "ctr_syn_a_0001"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Upgrade proration on invoice QEVOHMTW-0004 used a 30-day month instead of the actual 31-day month, overcharging 468 cents. The customer's claim is confirmed. The 468 cent credit was already returned (remaining due is 0). Within policy limits, no approval required.",
+  "policy_check": {
+    "invoice_id": "in_1UnDiA5K9DW5RX2oawZiDesu",
+    "credit_minor": 468,
+    "credit": "USD 4.68",
+    "approval_limit_minor": 5000,
+    "refund_window_days": 30,
+    "days_since_invoice": 5,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}

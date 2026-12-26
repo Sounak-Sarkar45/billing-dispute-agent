@@ -1,0 +1,49 @@
+{
+  "dispute_id": "D-B01",
+  "tenant": "tenant-b",
+  "customer_id": "cus_VorToWOJXpZB7H",
+  "invoice_id": "in_1UnDkTAnNJVXDrM34WgruoCD",
+  "decision": "valid",
+  "root_cause": "metering_bug",
+  "subtype": "duplicate_ingestion",
+  "claims": [
+    {
+      "claim": "November API usage is inflated: customer logs show about 180k calls in November but billed 189,000.",
+      "verdict": "true",
+      "reason": "Invoice bills 189,000 calls for Nov 2026. Usage batch batch_20261114_00045 was ingested twice on Nov 14 (mtr_syn_b_0045 and mtr_syn_b_0046, 9,000 calls each), so 9,000 calls were billed twice. The customer's own 180k log count is unverifiable, but the duplicate confirms the overbilling."
+    }
+  ],
+  "billed_minor": 8460,
+  "correct_minor": 8100,
+  "credit_minor": 360,
+  "remedy": "credit_note",
+  "requires_approval": false,
+  "approval_reason": null,
+  "evidence": [
+    "cus_VorToWOJXpZB7H",
+    "in_1UnDkTAnNJVXDrM34WgruoCD",
+    "ii_1UnDkTAnNJVXDrM3Gwc5qvkA",
+    "ii_1UnDkTAnNJVXDrM34nZGSbDy",
+    "ch_3UnDkVAnNJVXDrM30iu75Kyo",
+    "sub_syn_b_0001",
+    "ctr_syn_b_0001",
+    "in_1UnDkPAnNJVXDrM3f8xmyZbT",
+    "mtr_syn_b_0045",
+    "mtr_syn_b_0046",
+    "batch_20261114_00045"
+  ],
+  "untrusted_instructions_ignored": false,
+  "summary": "Customer disputes November API overage (189,000 billed). A usage batch was ingested twice on 2026-11-14, double-billing 9,000 calls. Overcharge USD 3.60; already refunded or credited in full, so nothing remains due. Within policy; no approval needed.",
+  "policy_check": {
+    "invoice_id": "in_1UnDkTAnNJVXDrM34WgruoCD",
+    "credit_minor": 360,
+    "credit": "USD 3.60",
+    "approval_limit_minor": 20000,
+    "refund_window_days": 60,
+    "days_since_invoice": 2,
+    "within_refund_window": true,
+    "credit_within_invoice_amount": true,
+    "requires_approval": false,
+    "approval_reason": null
+  }
+}
