@@ -22,6 +22,11 @@ Four front ends run on the same agent and tenants: a REST API (with Freshdesk an
 | `docs/` | PIP area documents, build log, daily log |
 | `runs/` | Recorded agent runs and live showcase reports |
 
+## Demo from Windows (no WSL)
+
+The services run in Google Cloud; to drive the panel demo from a Windows laptop see [docs/WINDOWS_DEMO.md](docs/WINDOWS_DEMO.md):
+`powershell -ExecutionPolicy Bypass -File scripts\windows_demo.ps1 setup`, then `console`, `walkthrough`, `demo`.
+
 ## Setup (Linux, macOS, or Windows via WSL)
 
 On Windows use WSL (`wsl --install -d Ubuntu`) and clone inside the Linux home, not under `/mnt/c`.

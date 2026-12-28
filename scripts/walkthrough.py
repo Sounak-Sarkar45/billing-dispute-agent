@@ -1,8 +1,9 @@
 """Event-by-event walkthrough of one dispute, with tokens and cost per step (Area 7).
 
     python scripts/walkthrough.py runs/disputes/20261226T172354Z/D-C01        # a recorded run (no API calls)
-    python scripts/walkthrough.py --session sesn_...                           # any session, e.g. one the panel
-                                                                               # filed through the console (Mac only)
+    python scripts/walkthrough.py --session sesn_...                           # any session (needs ANTHROPIC_API_KEY)
+    python scripts/walkthrough.py --dispute dsp_... --tenant tenant-a          # a dispute filed live (console, widget,
+                                                                               # API): looks up its session first
 
 Every model request of every agent thread is one step: when it ended, which agent, what the model did with it (the
 tool calls, messages to other agents, or its final message), and its tokens (new input, cache write, cache read,
@@ -156,8 +157,7 @@ def from_run(d: Path) -> tuple[dict, list[dict], dict[str, list[dict]]]:
 
 def from_session(sid: str, out: Path) -> tuple[dict, list[dict], dict[str, list[dict]]]:
     import anthropic
-    from bda.config import load_env
-    from bda.orchestrator.run_dispute import BETA, dump
+    from bda.orchestrator.run_dispute import BETA, dump, load_env
     load_env()
     client = anthropic.Anthropic()
     out.mkdir(parents=True, exist_ok=True)
@@ -183,12 +183,37 @@ def from_session(sid: str, out: Path) -> tuple[dict, list[dict], dict[str, list[
     return meta, sev, threads
 
 
+def session_of(dispute_id: str, tenant: str) -> str:
+    """The agents' session for a dispute filed on the live service, read with the tenant's approver key."""
+    import urllib.request
+    creds = json.loads((ROOT / ".frontends_credentials.json").read_text())
+    key = creds["api_keys"][f"{tenant}-approver"]
+    req = urllib.request.Request(f"{API}/v1/disputes/{dispute_id}",
+                                 headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        x = json.loads(r.read())
+    sid = (x.get("result") or {}).get("session_id")
+    if not sid:
+        sys.exit(f"{dispute_id}: no agent session yet (status {(x.get('dispute') or {}).get('status')}); try again shortly")
+    return sid
+
+
+API = "https://bda-api-2qhub6z6ea-el.a.run.app"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("run_dir", nargs="?")
     g.add_argument("--session")
+    g.add_argument("--dispute")
+    ap.add_argument("--tenant", choices=["tenant-a", "tenant-b", "tenant-c"])
     a = ap.parse_args()
+    if a.dispute:
+        if not a.tenant:
+            ap.error("--dispute needs --tenant")
+        a.session = session_of(a.dispute, a.tenant)
+        print(f"{a.dispute}: session {a.session}", flush=True)
     if a.session:
         out = ROOT / "runs" / "walkthrough" / a.session
         meta, sev, threads = from_session(a.session, out)
@@ -196,7 +221,8 @@ def main() -> int:
         out = Path(a.run_dir)
         meta, sev, threads = from_run(out)
     md = render(meta, steps(threads, thread_names(sev, *threads.values())), sev)
-    (out / "walkthrough.md").write_text(md)
+    (out / "walkthrough.md").write_text(md, encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     print(md)
     return 0
 
