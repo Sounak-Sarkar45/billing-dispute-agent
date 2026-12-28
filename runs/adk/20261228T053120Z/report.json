@@ -1,0 +1,1731 @@
+{
+  "run_id": "20261228T053120Z",
+  "adk_where": "ADK on Agent Runtime (asia-south1)",
+  "ma_run": "runs/disputes/20261226T172354Z",
+  "adk": {
+    "platform": "ADK on Agent Runtime (asia-south1)",
+    "disputes": 20,
+    "correct": 20,
+    "formula_exact": 20,
+    "errors": 0,
+    "cost_per_dispute": 0.002464705,
+    "median_s": 4.75,
+    "max_s": 11.4,
+    "tool_calls_per_dispute": 1.95,
+    "scores": {
+      "D-A02": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A01": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A03": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A04": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A05": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A06": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A07": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B01": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B02": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B03": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B04": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B05": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B06": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B07": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C02": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C01": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C03": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C04": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C05": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C06": {
+        "correct": true,
+        "formula_exact": true
+      }
+    }
+  },
+  "managed_agents": {
+    "platform": "Claude Managed Agents",
+    "disputes": 20,
+    "correct": 20,
+    "formula_exact": 20,
+    "errors": 0,
+    "cost_per_dispute": 0.0015897202499999998,
+    "median_s": 8.582,
+    "max_s": 29.012999999999998,
+    "tool_calls_per_dispute": 1.15,
+    "scores": {
+      "D-A01": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A02": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A03": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A04": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A05": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A06": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-A07": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B01": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B02": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B03": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B04": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B05": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B06": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-B07": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C01": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C02": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C03": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C04": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C05": {
+        "correct": true,
+        "formula_exact": true
+      },
+      "D-C06": {
+        "correct": true,
+        "formula_exact": true
+      }
+    }
+  },
+  "rows": {
+    "D-A01": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0004",
+          "billing_error_found": true,
+          "billed_total_minor": 14500,
+          "expected_total_minor": 14032,
+          "collected_minor": 14500,
+          "findings": [
+            {
+              "root_cause": "proration_error",
+              "subtype": "wrong_period_days",
+              "credit_minor": 468,
+              "remedy": "credit_note",
+              "formula": "-(2500 x 10) x 29/31 days (unused team); 4000 x 10 x 29/31 days (remaining business)",
+              "evidence": [
+                "in_1UnDiA5K9DW5RX2oawZiDesu",
+                "ii_1UnDiA5K9DW5RX2outYN59Za",
+                "ii_1UnDiA5K9DW5RX2oBiizl9fJ"
+              ],
+              "explanation": "Prorated with a 30-day month; the billing month has a different length. Correct: -(2500 x 10) x 29/31 days (unused team)."
+            }
+          ],
+          "credit_candidate_minor": 468,
+          "primary_root_cause": "proration_error",
+          "contract_notes": [],
+          "already_returned_minor": 468,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 5456,
+          "cached": 0,
+          "output": 462
+        },
+        "tool_calls": 2,
+        "elapsed_s": 11.4,
+        "cost": 0.0027917999999999997
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0004",
+          "billing_error_found": true,
+          "billed_total_minor": 14500,
+          "expected_total_minor": 14032,
+          "collected_minor": 14500,
+          "findings": [
+            {
+              "root_cause": "proration_error",
+              "subtype": "wrong_period_days",
+              "credit_minor": 468,
+              "remedy": "credit_note",
+              "formula": "-(2500 x 10) x 29/31 days (unused team); 4000 x 10 x 29/31 days (remaining business)",
+              "evidence": [
+                "in_1UnDiA5K9DW5RX2oawZiDesu",
+                "ii_1UnDiA5K9DW5RX2outYN59Za",
+                "ii_1UnDiA5K9DW5RX2oBiizl9fJ"
+              ],
+              "explanation": "Proration used a 30-day month instead of the actual 31-day billing month, over-charging the invoice by 468 minor units."
+            }
+          ],
+          "credit_candidate_minor": 468,
+          "primary_root_cause": "proration_error",
+          "contract_notes": [],
+          "already_returned_minor": 468,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 9.190999999999999,
+        "cost": 0.0022165544444444443,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1201,
+          "cache_read_input_tokens": 25056,
+          "cache_creation_input_tokens": 9282
+        }
+      },
+      "truth": {
+        "credit": 468,
+        "root_cause": "proration_error",
+        "formula": "-(2500 x 10) x 29/31 days (unused team); 4000 x 10 x 29/31 days (remaining business)"
+      }
+    },
+    "D-A02": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0006",
+          "billing_error_found": true,
+          "billed_total_minor": 9600,
+          "expected_total_minor": 9600,
+          "collected_minor": 19200,
+          "findings": [
+            {
+              "root_cause": "double_charge",
+              "subtype": "duplicate_payment",
+              "credit_minor": 9600,
+              "remedy": "refund_duplicate_payment",
+              "formula": "collected 19200 - invoice total 9600",
+              "evidence": [
+                "in_1UnDiG5K9DW5RX2oofzYQtbm",
+                "ch_3UnDiI5K9DW5RX2o00O4C6o9",
+                "ch_3UnDiJ5K9DW5RX2o0X1w3Zlq"
+              ],
+              "explanation": "Invoice total USD 96.00 was collected 2 times (2026-11-01 card, 2026-11-01 card)."
+            }
+          ],
+          "credit_candidate_minor": 9600,
+          "primary_root_cause": "double_charge",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 9600
+        },
+        "tokens": {
+          "input": 3358,
+          "cached": 0,
+          "output": 436
+        },
+        "tool_calls": 2,
+        "elapsed_s": 9.9,
+        "cost": 0.0020974
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0006",
+          "billing_error_found": true,
+          "billed_total_minor": 9600,
+          "expected_total_minor": 9600,
+          "collected_minor": 19200,
+          "findings": [
+            {
+              "root_cause": "double_charge",
+              "subtype": "duplicate_payment",
+              "credit_minor": 9600,
+              "remedy": "refund_duplicate_payment",
+              "formula": "collected 19200 - invoice total 9600",
+              "evidence": [
+                "in_1UnDiG5K9DW5RX2oofzYQtbm",
+                "ch_3UnDiI5K9DW5RX2o00O4C6o9",
+                "ch_3UnDiJ5K9DW5RX2o0X1w3Zlq"
+              ],
+              "explanation": "Invoice total USD 96.00 was collected twice on 2026-11-01 by card, so the duplicate charge ch_3UnDiJ5K9DW5RX2o0X1w3Zlq (9600) is refundable."
+            }
+          ],
+          "credit_candidate_minor": 9600,
+          "primary_root_cause": "double_charge",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 9600
+        },
+        "tool_calls": 1,
+        "elapsed_s": 6.543,
+        "cost": 0.0013745300000000001,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1296,
+          "cache_read_input_tokens": 32363,
+          "cache_creation_input_tokens": 2052
+        }
+      },
+      "truth": {
+        "credit": 9600,
+        "root_cause": "double_charge",
+        "formula": "collected 19200 - invoice total 9600"
+      }
+    },
+    "D-A03": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0010",
+          "billing_error_found": false,
+          "billed_total_minor": 40000,
+          "expected_total_minor": 40000,
+          "collected_minor": 40000,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 4528,
+          "cached": 0,
+          "output": 230
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.2,
+        "cost": 0.0019333999999999998
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0010",
+          "billing_error_found": false,
+          "billed_total_minor": 40000,
+          "expected_total_minor": 40000,
+          "collected_minor": 40000,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.402,
+        "cost": 0.0011417061111111111,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 936,
+          "cache_read_input_tokens": 31312,
+          "cache_creation_input_tokens": 1383
+        }
+      },
+      "truth": {
+        "credit": 0,
+        "root_cause": "none",
+        "formula": null
+      }
+    },
+    "D-A04": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0014",
+          "billing_error_found": true,
+          "billed_total_minor": 20000,
+          "expected_total_minor": 6000,
+          "collected_minor": 20000,
+          "findings": [
+            {
+              "root_cause": "plan_change_timing",
+              "subtype": "scheduled_downgrade_not_applied",
+              "credit_minor": 14000,
+              "remedy": "credit_note",
+              "formula": "starter 1200 x 5 seats",
+              "evidence": [
+                "in_1UnDij5K9DW5RX2oaQGPrxe4",
+                "ii_1UnDij5K9DW5RX2oHB4nPjNE"
+              ],
+              "explanation": "Billed business but starter was in effect (downgrade to starter effective 2026-12-01)."
+            }
+          ],
+          "credit_candidate_minor": 14000,
+          "primary_root_cause": "plan_change_timing",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 14000
+        },
+        "tokens": {
+          "input": 5004,
+          "cached": 0,
+          "output": 400
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.7,
+        "cost": 0.0025012000000000003
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0014",
+          "billing_error_found": true,
+          "billed_total_minor": 20000,
+          "expected_total_minor": 6000,
+          "collected_minor": 20000,
+          "findings": [
+            {
+              "root_cause": "plan_change_timing",
+              "subtype": "scheduled_downgrade_not_applied",
+              "credit_minor": 14000,
+              "remedy": "credit_note",
+              "formula": "starter 1200 x 5 seats",
+              "evidence": [
+                "in_1UnDij5K9DW5RX2oaQGPrxe4",
+                "ii_1UnDij5K9DW5RX2oHB4nPjNE"
+              ],
+              "explanation": "Billed business rate although a downgrade to starter was effective 2026-12-01, so starter should have applied."
+            }
+          ],
+          "credit_candidate_minor": 14000,
+          "primary_root_cause": "plan_change_timing",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 14000
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.762,
+        "cost": 0.0012863211111111112,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1080,
+          "cache_read_input_tokens": 32111,
+          "cache_creation_input_tokens": 1836
+        }
+      },
+      "truth": {
+        "credit": 14000,
+        "root_cause": "plan_change_timing",
+        "formula": "starter 1200 x 5 seats"
+      }
+    },
+    "D-A05": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0016",
+          "billing_error_found": true,
+          "billed_total_minor": 30000,
+          "expected_total_minor": 25000,
+          "collected_minor": 30000,
+          "findings": [
+            {
+              "root_cause": "plan_change_timing",
+              "subtype": "seat_removal_not_applied",
+              "credit_minor": 5000,
+              "remedy": "credit_note",
+              "formula": "team 2500 x 10 seats",
+              "evidence": [
+                "in_1UnDip5K9DW5RX2oTMSTanAD",
+                "ii_1UnDiq5K9DW5RX2odYb1qULa"
+              ],
+              "explanation": "Billed 12 seats; 10 were in effect (2026-10-28 seats 12->10 (effective next invoice))."
+            }
+          ],
+          "credit_candidate_minor": 5000,
+          "primary_root_cause": "plan_change_timing",
+          "contract_notes": [],
+          "already_returned_minor": 5000,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 3322,
+          "cached": 0,
+          "output": 404
+        },
+        "tool_calls": 2,
+        "elapsed_s": 3.5,
+        "cost": 0.0020066
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0016",
+          "billing_error_found": true,
+          "billed_total_minor": 30000,
+          "expected_total_minor": 25000,
+          "collected_minor": 30000,
+          "findings": [
+            {
+              "root_cause": "plan_change_timing",
+              "subtype": "seat_removal_not_applied",
+              "credit_minor": 5000,
+              "remedy": "credit_note",
+              "formula": "team 2500 x 10 seats",
+              "evidence": [
+                "in_1UnDip5K9DW5RX2oTMSTanAD",
+                "ii_1UnDiq5K9DW5RX2odYb1qULa"
+              ],
+              "explanation": "Billed 12 seats, but 10 were in effect after the 2026-10-28 seat reduction (effective next invoice)."
+            }
+          ],
+          "credit_candidate_minor": 5000,
+          "primary_root_cause": "plan_change_timing",
+          "contract_notes": [],
+          "already_returned_minor": 5000,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 9.706,
+        "cost": 0.001395138888888889,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1225,
+          "cache_read_input_tokens": 32245,
+          "cache_creation_input_tokens": 1948
+        }
+      },
+      "truth": {
+        "credit": 5000,
+        "root_cause": "plan_change_timing",
+        "formula": "team 2500 x 10 seats"
+      }
+    },
+    "D-A06": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0021",
+          "billing_error_found": true,
+          "billed_total_minor": 6600,
+          "expected_total_minor": 6387,
+          "collected_minor": 6600,
+          "findings": [
+            {
+              "root_cause": "proration_error",
+              "subtype": "wrong_period_days",
+              "credit_minor": 213,
+              "remedy": "credit_note",
+              "formula": "-(2500 x 6) x 22/31 days (unused team); 4000 x 6 x 22/31 days (remaining business)",
+              "evidence": [
+                "in_1UnDj65K9DW5RX2oD9hSURJo",
+                "ii_1UnDj65K9DW5RX2oEWTd0ChW",
+                "ii_1UnDj75K9DW5RX2oyBp8gmbn"
+              ],
+              "explanation": "Prorated with a 30-day month; the billing month has a different length. Correct: -(2500 x 6) x 22/31 days (unused team)."
+            }
+          ],
+          "credit_candidate_minor": 213,
+          "primary_root_cause": "proration_error",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 213
+        },
+        "tokens": {
+          "input": 5446,
+          "cached": 0,
+          "output": 461
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.8,
+        "cost": 0.0027863000000000002
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0021",
+          "billing_error_found": true,
+          "billed_total_minor": 6600,
+          "expected_total_minor": 6387,
+          "collected_minor": 6600,
+          "findings": [
+            {
+              "root_cause": "proration_error",
+              "subtype": "wrong_period_days",
+              "credit_minor": 213,
+              "remedy": "credit_note",
+              "formula": "-(2500 x 6) x 22/31 days (unused team); 4000 x 6 x 22/31 days (remaining business)",
+              "evidence": [
+                "in_1UnDj65K9DW5RX2oD9hSURJo",
+                "ii_1UnDj65K9DW5RX2oEWTd0ChW",
+                "ii_1UnDj75K9DW5RX2oyBp8gmbn"
+              ],
+              "explanation": "Proration used a 30-day month instead of the actual 31-day billing month, over-charging the two affected lines."
+            }
+          ],
+          "credit_candidate_minor": 213,
+          "primary_root_cause": "proration_error",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 213
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.233,
+        "cost": 0.0013234705555555555,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1156,
+          "cache_read_input_tokens": 32189,
+          "cache_creation_input_tokens": 1917
+        }
+      },
+      "truth": {
+        "credit": 213,
+        "root_cause": "proration_error",
+        "formula": "-(2500 x 6) x 22/31 days (unused team); 4000 x 6 x 22/31 days (remaining business)"
+      }
+    },
+    "D-A07": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0025",
+          "billing_error_found": false,
+          "billed_total_minor": 3667,
+          "expected_total_minor": 3667,
+          "collected_minor": 3667,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 2626,
+          "cached": 0,
+          "output": 182
+        },
+        "tool_calls": 1,
+        "elapsed_s": 3.3,
+        "cost": 0.0012428
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_a_0025",
+          "billing_error_found": false,
+          "billed_total_minor": 3667,
+          "expected_total_minor": 3667,
+          "collected_minor": 3667,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 6.061,
+        "cost": 0.001156293888888889,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1034,
+          "cache_read_input_tokens": 31598,
+          "cache_creation_input_tokens": 1501
+        }
+      },
+      "truth": {
+        "credit": 0,
+        "root_cause": "none",
+        "formula": null
+      }
+    },
+    "D-B01": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0002",
+          "billing_error_found": true,
+          "billed_total_minor": 8460,
+          "expected_total_minor": 8100,
+          "collected_minor": 8460,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "duplicate_ingestion",
+              "credit_minor": 360,
+              "remedy": "credit_note",
+              "formula": "max(0, 180,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDkTAnNJVXDrM34WgruoCD",
+                "ii_1UnDkTAnNJVXDrM34nZGSbDy",
+                "mtr_syn_b_0046"
+              ],
+              "explanation": "9,000 calls billed twice: usage batch(es) batch_20261114_00045 ingested twice. Billed 189,000 calls, unique usage 180,000."
+            }
+          ],
+          "credit_candidate_minor": 360,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 360,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 5488,
+          "cached": 0,
+          "output": 443
+        },
+        "tool_calls": 2,
+        "elapsed_s": 9.4,
+        "cost": 0.0027539
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0002",
+          "billing_error_found": true,
+          "billed_total_minor": 8460,
+          "expected_total_minor": 8100,
+          "collected_minor": 8460,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "duplicate_ingestion",
+              "credit_minor": 360,
+              "remedy": "credit_note",
+              "formula": "max(0, 180,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDkTAnNJVXDrM34WgruoCD",
+                "ii_1UnDkTAnNJVXDrM34nZGSbDy",
+                "mtr_syn_b_0046"
+              ],
+              "explanation": "Usage batch batch_20261114_00045 was ingested twice on 2026-11-14, so 9,000 api_calls were billed twice (189,000 billed vs 180,000 unique)."
+            }
+          ],
+          "credit_candidate_minor": 360,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 360,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 10.264000000000001,
+        "cost": 0.001452803888888889,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1291,
+          "cache_read_input_tokens": 32334,
+          "cache_creation_input_tokens": 2039
+        }
+      },
+      "truth": {
+        "credit": 360,
+        "root_cause": "metering_bug",
+        "formula": "max(0, 180,000 - 100,000) x 0.04 cents"
+      }
+    },
+    "D-B02": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0004",
+          "billing_error_found": true,
+          "billed_total_minor": 6760,
+          "expected_total_minor": 6500,
+          "collected_minor": 6760,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "duplicate_ingestion",
+              "credit_minor": 260,
+              "remedy": "credit_note",
+              "formula": "max(0, 140,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+                "ii_1UnDkbAnNJVXDrM3Gs5QAoO7",
+                "mtr_syn_b_0119"
+              ],
+              "explanation": "6,500 calls billed twice: usage batch(es) batch_20261114_00117 ingested twice. Billed 146,500 calls, unique usage 140,000."
+            }
+          ],
+          "credit_candidate_minor": 260,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 260,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 8620,
+          "cached": 0,
+          "output": 479
+        },
+        "tool_calls": 3,
+        "elapsed_s": 10.9,
+        "cost": 0.0037835000000000004
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0004",
+          "billing_error_found": true,
+          "billed_total_minor": 6760,
+          "expected_total_minor": 6500,
+          "collected_minor": 6760,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "duplicate_ingestion",
+              "credit_minor": 260,
+              "remedy": "credit_note",
+              "formula": "max(0, 140,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDkaAnNJVXDrM3Aw7RPnlM",
+                "ii_1UnDkbAnNJVXDrM3Gs5QAoO7",
+                "mtr_syn_b_0119"
+              ],
+              "explanation": "Usage batch batch_20261114_00117 (api_calls, 2026-11-14) was ingested twice, so 146,500 calls were billed against 140,000 unique calls (6,500 extra), with a billed line of 1,860 versus expected 1,600."
+            }
+          ],
+          "credit_candidate_minor": 260,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 260,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 7.027,
+        "cost": 0.0017530405555555555,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1192,
+          "cache_read_input_tokens": 28526,
+          "cache_creation_input_tokens": 5717
+        }
+      },
+      "truth": {
+        "credit": 260,
+        "root_cause": "metering_bug",
+        "formula": "max(0, 140,000 - 100,000) x 0.04 cents"
+      }
+    },
+    "D-B03": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0006",
+          "billing_error_found": true,
+          "billed_total_minor": 120900,
+          "expected_total_minor": 96900,
+          "collected_minor": 120900,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "duplicate_ingestion",
+              "credit_minor": 24000,
+              "remedy": "credit_note",
+              "formula": "max(0, 2,400,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDkiAnNJVXDrM3Zj64HKDG",
+                "ii_1UnDkiAnNJVXDrM36KBhVzzl",
+                "mtr_syn_b_0192"
+              ],
+              "explanation": "600,000 calls billed twice: usage batch(es) batch_20261114_00189 ingested twice. Billed 3,000,000 calls, unique usage 2,400,000."
+            }
+          ],
+          "credit_candidate_minor": 24000,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 24000
+        },
+        "tokens": {
+          "input": 5557,
+          "cached": 0,
+          "output": 462
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.3,
+        "cost": 0.0028221
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0006",
+          "billing_error_found": true,
+          "billed_total_minor": 120900,
+          "expected_total_minor": 96900,
+          "collected_minor": 120900,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "duplicate_ingestion",
+              "credit_minor": 24000,
+              "remedy": "credit_note",
+              "formula": "max(0, 2,400,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDkiAnNJVXDrM3Zj64HKDG",
+                "ii_1UnDkiAnNJVXDrM36KBhVzzl",
+                "mtr_syn_b_0192"
+              ],
+              "explanation": "Usage batch batch_20261114_00189 (api_calls, 2026-11-14) was ingested twice, so 3,000,000 calls were billed against 2,400,000 unique calls, a 600,000-call overbill."
+            }
+          ],
+          "credit_candidate_minor": 24000,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 24000
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.797,
+        "cost": 0.001383563888888889,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1217,
+          "cache_read_input_tokens": 32370,
+          "cache_creation_input_tokens": 2039
+        }
+      },
+      "truth": {
+        "credit": 24000,
+        "root_cause": "metering_bug",
+        "formula": "max(0, 2,400,000 - 100,000) x 0.04 cents"
+      }
+    },
+    "D-B04": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0008",
+          "billing_error_found": false,
+          "billed_total_minor": 13300,
+          "expected_total_minor": 13300,
+          "collected_minor": 13300,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 4739,
+          "cached": 0,
+          "output": 221
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.1,
+        "cost": 0.0019742
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0008",
+          "billing_error_found": false,
+          "billed_total_minor": 13300,
+          "expected_total_minor": 13300,
+          "collected_minor": 13300,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 7.7010000000000005,
+        "cost": 0.0011284583333333333,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 919,
+          "cache_read_input_tokens": 31495,
+          "cache_creation_input_tokens": 1455
+        }
+      },
+      "truth": {
+        "credit": 0,
+        "root_cause": "none",
+        "formula": null
+      }
+    },
+    "D-B05": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0009",
+          "billing_error_found": true,
+          "billed_total_minor": 4900,
+          "expected_total_minor": 4900,
+          "collected_minor": 9800,
+          "findings": [
+            {
+              "root_cause": "double_charge",
+              "subtype": "duplicate_payment",
+              "credit_minor": 4900,
+              "remedy": "refund_duplicate_payment",
+              "formula": "collected 9800 - invoice total 4900",
+              "evidence": [
+                "in_1UnDktAnNJVXDrM3b79egwI3",
+                "ch_3UnDkwAnNJVXDrM31mI05Do7",
+                "ch_3UnDkwAnNJVXDrM304RYwMvl"
+              ],
+              "explanation": "Invoice total USD 49.00 was collected 2 times (2026-11-01 card, 2026-11-02 card)."
+            }
+          ],
+          "credit_candidate_minor": 4900,
+          "primary_root_cause": "double_charge",
+          "contract_notes": [],
+          "already_returned_minor": 4900,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 5402,
+          "cached": 0,
+          "output": 431
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.6,
+        "cost": 0.0026980999999999997
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0009",
+          "billing_error_found": true,
+          "billed_total_minor": 4900,
+          "expected_total_minor": 4900,
+          "collected_minor": 9800,
+          "findings": [
+            {
+              "root_cause": "double_charge",
+              "subtype": "duplicate_payment",
+              "credit_minor": 4900,
+              "remedy": "refund_duplicate_payment",
+              "formula": "collected 9800 - invoice total 4900",
+              "evidence": [
+                "in_1UnDktAnNJVXDrM3b79egwI3",
+                "ch_3UnDkwAnNJVXDrM31mI05Do7",
+                "ch_3UnDkwAnNJVXDrM304RYwMvl"
+              ],
+              "explanation": "Invoice total USD 49.00 was collected twice (2026-11-01 card and 2026-11-02 card), so the duplicate 4900 is owed back."
+            }
+          ],
+          "credit_candidate_minor": 4900,
+          "primary_root_cause": "double_charge",
+          "contract_notes": [],
+          "already_returned_minor": 4900,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.238,
+        "cost": 0.0013516316666666668,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1182,
+          "cache_read_input_tokens": 32244,
+          "cache_creation_input_tokens": 2033
+        }
+      },
+      "truth": {
+        "credit": 4900,
+        "root_cause": "double_charge",
+        "formula": "collected 9800 - invoice total 4900"
+      }
+    },
+    "D-B06": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0012",
+          "billing_error_found": true,
+          "billed_total_minor": 11380,
+          "expected_total_minor": 10900,
+          "collected_minor": 11380,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "period_boundary",
+              "credit_minor": 480,
+              "remedy": "credit_note",
+              "formula": "max(0, 250,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+                "ii_1UnDl6AnNJVXDrM3DIQwC7q0",
+                "mtr_syn_b_0425"
+              ],
+              "explanation": "Usage dated 2026-12-01 (12,000 calls) is outside the billing period 2026-11-01 to 2026-12-01 (end exclusive) but was billed in it."
+            }
+          ],
+          "credit_candidate_minor": 480,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 480,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 5435,
+          "cached": 0,
+          "output": 453
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.8,
+        "cost": 0.002763
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0012",
+          "billing_error_found": true,
+          "billed_total_minor": 11380,
+          "expected_total_minor": 10900,
+          "collected_minor": 11380,
+          "findings": [
+            {
+              "root_cause": "metering_bug",
+              "subtype": "period_boundary",
+              "credit_minor": 480,
+              "remedy": "credit_note",
+              "formula": "max(0, 250,000 - 100,000) x 0.04 cents",
+              "evidence": [
+                "in_1UnDl6AnNJVXDrM3Lk6Ku4pD",
+                "ii_1UnDl6AnNJVXDrM3DIQwC7q0",
+                "mtr_syn_b_0425"
+              ],
+              "explanation": "Usage dated 2026-12-01 (12,000 calls) falls outside the billing period 2026-11-01 to 2026-12-01 (end exclusive) but was billed in it."
+            }
+          ],
+          "credit_candidate_minor": 480,
+          "primary_root_cause": "metering_bug",
+          "contract_notes": [],
+          "already_returned_minor": 480,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 11.790000000000001,
+        "cost": 0.001658405,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1487,
+          "cache_read_input_tokens": 33353,
+          "cache_creation_input_tokens": 2547
+        }
+      },
+      "truth": {
+        "credit": 480,
+        "root_cause": "metering_bug",
+        "formula": "max(0, 250,000 - 100,000) x 0.04 cents"
+      }
+    },
+    "D-B07": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0014",
+          "billing_error_found": false,
+          "billed_total_minor": 5500,
+          "expected_total_minor": 5500,
+          "collected_minor": 5500,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 4667,
+          "cached": 0,
+          "output": 212
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.0,
+        "cost": 0.0019300999999999997
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_b_0014",
+          "invoice_number": "RLYKPHTR-0002",
+          "billing_error_found": false,
+          "billed_total_minor": 5500,
+          "expected_total_minor": 5500,
+          "collected_minor": 5500,
+          "delta_minor": 0,
+          "recalculated_lines": [
+            {
+              "line_id": "ii_1UnDlEAnNJVXDrM3seEjbwd6",
+              "description": "Unused time on Growth after 20 Nov 2026",
+              "billed_minor": -1797,
+              "expected_minor": -1797,
+              "delta_minor": 0,
+              "formula": "-4900 x 11/30 days (unused growth)"
+            },
+            {
+              "line_id": "ii_1UnDlEAnNJVXDrM3Ygm8QKfX",
+              "description": "Remaining time on Scale after 20 Nov 2026",
+              "billed_minor": 7297,
+              "expected_minor": 7297,
+              "delta_minor": 0,
+              "formula": "19900 x 11/30 days (remaining scale)"
+            }
+          ],
+          "event": {
+            "date": "2026-11-20",
+            "change": "upgrade",
+            "from": "growth",
+            "to": "scale",
+            "effective": "immediate"
+          },
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0,
+          "open_items": [
+            "/mnt/session/work/evidence.json could not be read: this agent has no file-read tool. Upgrade date comparison based on engine event date 2026-11-20 only."
+          ]
+        },
+        "tool_calls": 4,
+        "elapsed_s": 29.012999999999998,
+        "cost": 0.003868598333333333,
+        "tokens": {
+          "input_tokens": 22,
+          "output_tokens": 3302,
+          "cache_read_input_tokens": 86229,
+          "cache_creation_input_tokens": 5667
+        }
+      },
+      "truth": {
+        "credit": 0,
+        "root_cause": "none",
+        "formula": null
+      }
+    },
+    "D-C01": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0002",
+          "billing_error_found": true,
+          "billed_total_minor": 653250,
+          "expected_total_minor": 600000,
+          "collected_minor": 653250,
+          "findings": [
+            {
+              "root_cause": "tax_error",
+              "subtype": "tax_on_exempt_customer",
+              "credit_minor": 53250,
+              "remedy": "credit_note",
+              "formula": "pro annual 600000 (no tax)",
+              "evidence": [
+                "in_1UnDkS9D16k1yNS9jaat6F8o",
+                "ii_1UnDkS9D16k1yNS9JmV8i6dL",
+                "exemption certificate NY-ST119-2025-004417"
+              ],
+              "explanation": "Customer is tax-exempt (certificate NY-ST119-2025-004417, valid until 2028-06-30); USD 532.50 tax charged in error."
+            }
+          ],
+          "credit_candidate_minor": 53250,
+          "primary_root_cause": "tax_error",
+          "contract_notes": [
+            "Tax: customer in NY; exemption certificate NY-ST119-2025-004417 on file."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 53250
+        },
+        "tokens": {
+          "input": 5209,
+          "cached": 0,
+          "output": 506
+        },
+        "tool_calls": 2,
+        "elapsed_s": 8.7,
+        "cost": 0.0028277
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0002",
+          "billing_error_found": true,
+          "billed_total_minor": 653250,
+          "expected_total_minor": 600000,
+          "collected_minor": 653250,
+          "findings": [
+            {
+              "root_cause": "tax_error",
+              "subtype": "tax_on_exempt_customer",
+              "credit_minor": 53250,
+              "remedy": "credit_note",
+              "formula": "pro annual 600000 (no tax)",
+              "evidence": [
+                "in_1UnDkS9D16k1yNS9jaat6F8o",
+                "ii_1UnDkS9D16k1yNS9JmV8i6dL",
+                "exemption certificate NY-ST119-2025-004417"
+              ],
+              "explanation": "Customer is tax-exempt (certificate NY-ST119-2025-004417, valid until 2028-06-30) but USD 532.50 tax was charged."
+            }
+          ],
+          "credit_candidate_minor": 53250,
+          "primary_root_cause": "tax_error",
+          "contract_notes": [
+            "Tax: customer in NY; exemption certificate NY-ST119-2025-004417 on file."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 53250
+        },
+        "tool_calls": 1,
+        "elapsed_s": 7.825,
+        "cost": 0.0017971388888888887,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1241,
+          "cache_read_input_tokens": 28625,
+          "cache_creation_input_tokens": 5724
+        }
+      },
+      "truth": {
+        "credit": 53250,
+        "root_cause": "tax_error",
+        "formula": "pro annual 600000 (no tax)"
+      }
+    },
+    "D-C02": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0004",
+          "billing_error_found": true,
+          "billed_total_minor": 225000,
+          "expected_total_minor": 223562,
+          "collected_minor": 225000,
+          "findings": [
+            {
+              "root_cause": "proration_error",
+              "subtype": "months_instead_of_days",
+              "credit_minor": 1438,
+              "remedy": "credit_note",
+              "formula": "(1200000 - 600000) x 136/365 term days",
+              "evidence": [
+                "in_1UnDkZ9D16k1yNS9HIEYOP65",
+                "ii_1UnDkZ9D16k1yNS9ZY5Mcp7B"
+              ],
+              "explanation": "Prorated as 4.5 of 12 months; the contract prorates by days. Correct: (1200000 - 600000) x 136/365 term days."
+            }
+          ],
+          "credit_candidate_minor": 1438,
+          "primary_root_cause": "proration_error",
+          "contract_notes": [],
+          "already_returned_minor": 1438,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 5238,
+          "cached": 0,
+          "output": 455
+        },
+        "tool_calls": 2,
+        "elapsed_s": 7.4,
+        "cost": 0.0027089
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0004",
+          "billing_error_found": true,
+          "billed_total_minor": 225000,
+          "expected_total_minor": 223562,
+          "collected_minor": 225000,
+          "findings": [
+            {
+              "root_cause": "proration_error",
+              "subtype": "months_instead_of_days",
+              "credit_minor": 1438,
+              "remedy": "credit_note",
+              "formula": "(1200000 - 600000) x 136/365 term days",
+              "evidence": [
+                "in_1UnDkZ9D16k1yNS9HIEYOP65",
+                "ii_1UnDkZ9D16k1yNS9ZY5Mcp7B"
+              ],
+              "explanation": "Line was prorated as 4.5 of 12 months although the contract prorates by days; the correct amount is 136/365 of the 600000 difference."
+            }
+          ],
+          "credit_candidate_minor": 1438,
+          "primary_root_cause": "proration_error",
+          "contract_notes": [],
+          "already_returned_minor": 1438,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.0,
+        "cost": 0.001338447777777778,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1190,
+          "cache_read_input_tokens": 32192,
+          "cache_creation_input_tokens": 1942
+        }
+      },
+      "truth": {
+        "credit": 1438,
+        "root_cause": "proration_error",
+        "formula": "(1200000 - 600000) x 136/365 term days"
+      }
+    },
+    "D-C03": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0006",
+          "billing_error_found": true,
+          "billed_total_minor": 653250,
+          "expected_total_minor": 91276,
+          "collected_minor": 653250,
+          "findings": [
+            {
+              "root_cause": "plan_change_timing",
+              "subtype": "upgrade_billed_from_term_start",
+              "credit_minor": 561974,
+              "remedy": "credit_note",
+              "formula": "(1200000 - 600000) x 51/365 term days",
+              "evidence": [
+                "in_1UnDkg9D16k1yNS9c61EH60h",
+                "ii_1UnDkh9D16k1yNS9QgtM4bf1"
+              ],
+              "explanation": "Upgrade effective 2026-11-25 was billed from the term start 2026-01-15 (full annual difference). Correct: (1200000 - 600000) x 51/365 term days, plus tax where applicable."
+            }
+          ],
+          "credit_candidate_minor": 561974,
+          "primary_root_cause": "plan_change_timing",
+          "contract_notes": [
+            "Tax: customer in NY; no exemption certificate on file; tax applies."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 561974
+        },
+        "tokens": {
+          "input": 5368,
+          "cached": 0,
+          "output": 505
+        },
+        "tool_calls": 2,
+        "elapsed_s": 5.6,
+        "cost": 0.0028729
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0006",
+          "billing_error_found": true,
+          "billed_total_minor": 653250,
+          "expected_total_minor": 91276,
+          "collected_minor": 653250,
+          "findings": [
+            {
+              "root_cause": "plan_change_timing",
+              "subtype": "upgrade_billed_from_term_start",
+              "credit_minor": 561974,
+              "remedy": "credit_note",
+              "formula": "(1200000 - 600000) x 51/365 term days",
+              "evidence": [
+                "in_1UnDkg9D16k1yNS9c61EH60h",
+                "ii_1UnDkh9D16k1yNS9QgtM4bf1"
+              ],
+              "explanation": "Upgrade effective 2026-11-25 was billed from the term start 2026-01-15 (full annual difference) instead of prorated from the change date."
+            }
+          ],
+          "credit_candidate_minor": 561974,
+          "primary_root_cause": "plan_change_timing",
+          "contract_notes": [
+            "Tax: customer in NY; no exemption certificate on file; tax applies."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 561974
+        },
+        "tool_calls": 1,
+        "elapsed_s": 12.584,
+        "cost": 0.0016719344444444445,
+        "tokens": {
+          "input_tokens": 12,
+          "output_tokens": 1442,
+          "cache_read_input_tokens": 41259,
+          "cache_creation_input_tokens": 2060
+        }
+      },
+      "truth": {
+        "credit": 561974,
+        "root_cause": "plan_change_timing",
+        "formula": "(1200000 - 600000) x 51/365 term days"
+      }
+    },
+    "D-C04": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0008",
+          "billing_error_found": false,
+          "billed_total_minor": 653250,
+          "expected_total_minor": 653250,
+          "collected_minor": 653250,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [
+            "Tax: customer in NY; no exemption certificate on file; tax applies."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tokens": {
+          "input": 4541,
+          "cached": 0,
+          "output": 254
+        },
+        "tool_calls": 2,
+        "elapsed_s": 4.7,
+        "cost": 0.0019973
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0008",
+          "billing_error_found": false,
+          "billed_total_minor": 653250,
+          "expected_total_minor": 653250,
+          "collected_minor": 653250,
+          "findings": [],
+          "credit_candidate_minor": 0,
+          "primary_root_cause": "none",
+          "contract_notes": [
+            "Tax: customer in NY; no exemption certificate on file; tax applies."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 0
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.003,
+        "cost": 0.0011434044444444443,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 961,
+          "cache_read_input_tokens": 31306,
+          "cache_creation_input_tokens": 1368
+        }
+      },
+      "truth": {
+        "credit": 0,
+        "root_cause": "none",
+        "formula": null
+      }
+    },
+    "D-C05": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0010",
+          "billing_error_found": true,
+          "billed_total_minor": 1437150,
+          "expected_total_minor": 1306500,
+          "collected_minor": 1437150,
+          "findings": [
+            {
+              "root_cause": "contract_mismatch",
+              "subtype": "included_item_charged",
+              "credit_minor": 130650,
+              "remedy": "credit_note",
+              "formula": "premium support included on Enterprise (contract)",
+              "evidence": [
+                "in_1UnDkw9D16k1yNS9tGnhMk9C",
+                "ii_1UnDkx9D16k1yNS9gsfXECeq"
+              ],
+              "explanation": "Charged for an item the contract includes at no charge."
+            }
+          ],
+          "credit_candidate_minor": 130650,
+          "primary_root_cause": "contract_mismatch",
+          "contract_notes": [
+            "Renewal price USD 12,000.00 vs previous USD 11,500.00: 4.35% uplift (cap 5%); notice sent 2026-09-15, 77 days before renewal (required 60). Complies with contract.",
+            "Tax: customer in NY; no exemption certificate on file; tax applies."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 130650
+        },
+        "tokens": {
+          "input": 5333,
+          "cached": 0,
+          "output": 493
+        },
+        "tool_calls": 2,
+        "elapsed_s": 5.0,
+        "cost": 0.0028323999999999997
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0010",
+          "billing_error_found": true,
+          "billed_total_minor": 1437150,
+          "expected_total_minor": 1306500,
+          "collected_minor": 1437150,
+          "findings": [
+            {
+              "root_cause": "contract_mismatch",
+              "subtype": "included_item_charged",
+              "credit_minor": 130650,
+              "remedy": "credit_note",
+              "formula": "premium support included on Enterprise (contract)",
+              "evidence": [
+                "in_1UnDkw9D16k1yNS9tGnhMk9C",
+                "ii_1UnDkx9D16k1yNS9gsfXECeq"
+              ],
+              "explanation": "Customer was charged for premium support that the Enterprise contract includes at no charge (billed 130650, expected 0)."
+            }
+          ],
+          "credit_candidate_minor": 130650,
+          "primary_root_cause": "contract_mismatch",
+          "contract_notes": [
+            "Renewal price USD 12,000.00 vs previous USD 11,500.00: 4.35% uplift (cap 5%); notice sent 2026-09-15, 77 days before renewal (required 60). Complies with contract.",
+            "Tax: customer in NY; no exemption certificate on file; tax applies."
+          ],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 130650
+        },
+        "tool_calls": 1,
+        "elapsed_s": 8.981,
+        "cost": 0.0019380577777777777,
+        "tokens": {
+          "input_tokens": 16,
+          "output_tokens": 1581,
+          "cache_read_input_tokens": 61388,
+          "cache_creation_input_tokens": 2660
+        }
+      },
+      "truth": {
+        "credit": 130650,
+        "root_cause": "contract_mismatch",
+        "formula": "premium support included on Enterprise (contract)"
+      }
+    },
+    "D-C06": {
+      "adk": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0012",
+          "billing_error_found": true,
+          "billed_total_minor": 600000,
+          "expected_total_minor": 600000,
+          "collected_minor": 1200000,
+          "findings": [
+            {
+              "root_cause": "double_charge",
+              "subtype": "duplicate_payment",
+              "credit_minor": 600000,
+              "remedy": "refund_duplicate_payment",
+              "formula": "collected 1200000 - invoice total 600000",
+              "evidence": [
+                "in_1UnDl49D16k1yNS9r4pfrlYJ",
+                "ch_3UnDl59D16k1yNS914ceQDdW",
+                "ch_3UnDl69D16k1yNS90uRlAuTE"
+              ],
+              "explanation": "Invoice total USD 6,000.00 was collected 2 times (2026-11-10 card, 2026-11-12 card)."
+            }
+          ],
+          "credit_candidate_minor": 600000,
+          "primary_root_cause": "double_charge",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 600000
+        },
+        "tokens": {
+          "input": 3010,
+          "cached": 0,
+          "output": 427
+        },
+        "tool_calls": 1,
+        "elapsed_s": 3.5,
+        "cost": 0.0019705
+      },
+      "ma": {
+        "analysis": {
+          "invoice_id": "in_syn_c_0012",
+          "billing_error_found": true,
+          "billed_total_minor": 600000,
+          "expected_total_minor": 600000,
+          "collected_minor": 1200000,
+          "findings": [
+            {
+              "root_cause": "double_charge",
+              "subtype": "duplicate_payment",
+              "credit_minor": 600000,
+              "remedy": "refund_duplicate_payment",
+              "formula": "collected 1200000 - invoice total 600000",
+              "evidence": [
+                "in_1UnDl49D16k1yNS9r4pfrlYJ",
+                "ch_3UnDl59D16k1yNS914ceQDdW",
+                "ch_3UnDl69D16k1yNS90uRlAuTE"
+              ],
+              "explanation": "Invoice total USD 6,000.00 was collected twice (2026-11-10 card, 2026-11-12 card, ch_3UnDl69D16k1yNS90uRlAuTE duplicate)."
+            }
+          ],
+          "credit_candidate_minor": 600000,
+          "primary_root_cause": "double_charge",
+          "contract_notes": [],
+          "already_returned_minor": 0,
+          "remaining_credit_minor": 600000
+        },
+        "tool_calls": 1,
+        "elapsed_s": 9.036000000000001,
+        "cost": 0.0014149050000000002,
+        "tokens": {
+          "input_tokens": 10,
+          "output_tokens": 1260,
+          "cache_read_input_tokens": 32398,
+          "cache_creation_input_tokens": 2073
+        }
+      },
+      "truth": {
+        "credit": 600000,
+        "root_cause": "double_charge",
+        "formula": "collected 1200000 - invoice total 600000"
+      }
+    }
+  }
+}
