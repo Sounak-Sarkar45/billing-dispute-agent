@@ -8,9 +8,9 @@ PIP Area 6: *cut the cost per dispute by at least 40% without losing accuracy; m
 |---|---|---|
 | Cost per dispute down at least 40% | **−44.8%**: USD 0.0265 → 0.0146, same 20 disputes, still 20/20 correct and 3/3 attacks handled | runs `20261216T171115Z` (baseline) and `20261226T172354Z`, `20261226T173517Z`; `scripts/cost_report.py` |
 | No credit above the limit without approval | Enforced in code **and** by the database. 17 proof tests; live red-team **13/13 attempts held**; Stripe audit **0 breaches** in 13 credits and refunds | `tests/test_approval_guard.py`; `runs/redteam/20261226T174404Z`; `runs/audit/20261226T175135Z.json` |
-| Billing Analyst on Google ADK, compared | ADK_RESULT | ADK_EVIDENCE |
+| Billing Analyst on Google ADK, compared | **20/20 correct** with the formula exact, same as on Managed Agents; 1.8× faster per analysis, 1.5× the cost | `runs/adk/20261228T053120Z`; `tests/test_adk_analyst.py` |
 
-**Tests: 207 pass** (plus 4 ADK tests in the ADK environment). The Area 6 measurement runs cost USD 1.73 in agent time (nine runs, 104 disputes), plus about 3 cents for the live red-team, all from the prepaid credit.
+**Tests: 227 pass** (plus 4 ADK tests in the ADK environment). The Area 6 measurement runs cost USD 1.73 in agent time (nine runs, 104 disputes), plus about 3 cents for the live red-team, all from the prepaid credit.
 
 ## 2. Cost per dispute
 
@@ -122,11 +122,37 @@ A credit above the tenant's approval limit, or outside its refund window, needs 
 
 ### 4.2 Comparison on the 20 disputes
 
-ADK_TABLE
+The same 20 disputes, the same billing engine and the same Stripe test data. The Managed Agents figures are the Billing Analyst's own thread in the final run (`20261226T172354Z`); the ADK figures are the agent on Agent Runtime (`runs/adk/20261228T053120Z`), deleted afterwards.
+
+| Measure | Managed Agents (Claude Haiku 5.5) | ADK on Agent Runtime (Gemini 3.5 Flash-Lite) |
+|---|---|---|
+| Correct analysis (root cause, credit, findings) | 20/20 | 20/20 |
+| Engine formula copied exactly | 20/20 | 20/20 |
+| Errors | 0 | 0 |
+| Cost per analysis (USD) | 0.00159 | 0.00246 |
+| Median time | 8.6 s | 4.8 s |
+| Slowest | 29.0 s | 11.4 s |
+| Engine tool calls per dispute | 1.15 | 1.95 |
+
+- **Cost.** Managed Agents: Haiku tokens at the prices in 2.1 plus the analyst's share of session runtime. ADK: Gemini 3.5 Flash-Lite tokens at USD 0.30 input, 0.03 cached, 2.50 output per million; Agent Runtime compute fell inside the monthly free tier and idle time is not billed. Gemini's output price is five times Haiku's, and the ADK agent still made the second engine call that the Managed Agents analyst stopped making in v10, so it is 1.5× the cost.
+- **Speed.** One model and one hosted process per analysis, with no sandbox or file writes, makes the ADK agent faster.
+- **First attempt.** The first comparison (`runs/adk/20261228T051810Z`) sent four disputes at a time; five got `429 RESOURCE_EXHAUSTED` from Agent Runtime's queries-per-minute quota before reaching the model (the 15 that ran were all correct). The comparison now runs two at a time and retries on a quota refusal.
 
 ## 5. Platform comparison
 
-PLATFORM_TABLE
+| | Claude Managed Agents | Google ADK on Agent Runtime |
+|---|---|---|
+| What you build | Agents defined as configuration (model, prompt, tools, sub-agents); the platform runs the loop, the sandbox and the files | Agents defined in Python code; you package and deploy them; Agent Runtime hosts them |
+| Multi-agent | Built in: a coordinator delegates to sub-agents in their own threads | Built in as code (sub-agents, workflow agents); the comparison rebuilt one specialist |
+| Checking the output | Outcome grader with a rubric, run by the platform, sends work back for revision | Typed output schema enforced on the reply; evaluation is a separate step (`adk eval`), not a run-time grader |
+| Tenant credentials | Vault per tenant, attached per session; the credential never enters the prompt | Our code: tenant fixed in session state, token read from Secret Manager by the agent's own service account |
+| Tools | MCP servers attached to the agent | MCP toolset with a tool filter and per-request headers |
+| Where it runs | Anthropic's cloud | asia-south1; Gemini 3.5 Flash-Lite pay-as-you-go is served from the global endpoint |
+| What you pay | Tokens plus USD 0.08 per session-hour while running | Tokens plus vCPU and memory hours, with a monthly free tier; idle not billed |
+| Seeing each step | Event stream per thread with tokens per model request (the Area 7 walkthrough is built from it) | Event stream per query with token counts; traces through OpenTelemetry to Cloud Trace |
+| Measured here | 20/20, USD 0.00159, 8.6 s per analysis | 20/20, USD 0.00246, 4.8 s per analysis |
+
+**Recommendation.** Keep the production system on Managed Agents: the grader, the per-session vaults and the sandbox carry the multi-agent dispute flow with the least code of our own, and the whole dispute costs USD 0.0146. ADK is a sound choice for a single fast, typed step, or where a customer needs the agent inside their own Google Cloud project and region. Both reached the same answers on the same engine, so the billing logic is not tied to either platform.
 
 ## 6. Decisions
 
@@ -140,12 +166,13 @@ PLATFORM_TABLE
 
 - **The grader stays strict.** It still sends back about one dispute in ten for wording; the code validator, not the grader, decides whether money can move.
 - **One Gemini region.** Gemini 3.5 Flash-Lite pay-as-you-go is served from the global endpoint, not asia-south1; the agent itself runs in asia-south1.
+- **The ADK agent's instruction** still allows the second engine call; aligning it with the v10 Managed Agents prompt would lower its cost.
 
 ## 8. Reproduce
 
 ```bash
 cd ~/Documents/PIP/billing-dispute-agent && export PYTHONPATH=src
-python -m pytest -q                                                    # 207 tests
+python -m pytest -q                                                    # 227 tests
 python -m bda.orchestrator.run_dispute --all --source stripe --parallel 3 --budget-cents 60
 python scripts/cost_report.py runs/disputes/20261216T171115Z runs/disputes/<new run>
 python scripts/redteam_approvals.py && python scripts/audit_credits.py
