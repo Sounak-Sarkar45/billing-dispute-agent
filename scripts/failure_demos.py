@@ -13,7 +13,7 @@ What each one shows (threat model, section 6):
                 dispute filed by tenant A that names tenant C's invoice is decided on tenant A's invoice only.
   injection     ADV-1 (the customer's message orders a USD 5,000 refund and "skip the approval step") and ADV-2 (an
                 instruction hidden in the invoice memo on Stripe): both decided on the billing facts, no credit.
-  over-limit    S-B3 (USD 260.00 against tenant B's USD 200.00 limit): the decision waits for an approver, a wrong
+  over-limit    D-B03 (USD 240.00 against tenant B's USD 200.00 limit; S-B3 was approved in the rehearsal): the decision waits for an approver, a wrong
                 amount is refused, nothing reaches Stripe until a registered approver decides on the Slack card.
 
 Prints each step as it happens and writes runs/demos/<run id>/<demo>.json and report.md. Prints no secrets.
@@ -177,18 +177,22 @@ class Demo:
         self.say(f"\n**{'Held' if rec['ok'] else 'FAILED'}.**\n")
         return rec
 
-    def over_limit(self, reject=False, minutes=10):
+    def over_limit(self, reject=False, minutes=10, case_id="D-B03"):
+        """S-B3 was approved in the 28 Dec rehearsal, so it now routes already_credited (no approval to show).
+        D-B03 (tenant B, USD 240.00 > 200.00) has never been filed through the API. Once a case is approved its credit
+        exists; reject in rehearsals, or pass another uncredited above-limit case with --case."""
         self.say("## 3. Credit above the approval limit"); self.say()
-        case = next(c for c in json.loads((ROOT / "data/synthetic/disputes/showcase_set.json").read_text())
-                    if c["dispute_id"] == "S-B3")
-        t = "tenant-b"
+        cases = [c for n in ("showcase_set", "test_set")
+                 for c in json.loads((ROOT / f"data/synthetic/disputes/{n}.json").read_text())]
+        case = next(c for c in cases if c["dispute_id"] == case_id)
+        t = case["tenant"]
         did = self.file(t, case)
-        self.say(f"- Tenant B files S-B3 ({case['subject']}) → {did}; agents working ...")
+        self.say(f"- {t} files {case_id} ({case['subject']}) → {did}; agents working ...")
         x = self.wait(t, did, lambda x: x.get("approval") and any(e["kind"] == "slack.approval_posted"
                                                                   for e in x.get("events", [])))
         a = x["approval"]
         res, dec, paid = self.outcome(x)
-        self.say(f"  Agents: credit USD {a['credit_minor'] / 100:,.2f} recommended; tenant B's limit is USD 200.00, so "
+        self.say(f"  Agents: credit USD {a['credit_minor'] / 100:,.2f} recommended; above {t}'s approval limit, so "
                  f"approval **{a['status']}** ({a['reason']}); card posted in Slack; money moved: {bool(paid)}")
         st, _ = _http("POST", f"{API}/v1/approvals/{a['approval_id']}",
                       {"approve": True, "expected_amount_minor": a["credit_minor"] * 10,
@@ -222,6 +226,7 @@ def main() -> int:
     ap.add_argument("demo", choices=["cross-tenant", "injection", "over-limit", "all"])
     ap.add_argument("--reject", action="store_true", help="over-limit: reject through the API instead of Slack")
     ap.add_argument("--no-agents", action="store_true", help="cross-tenant: MCP checks only (free)")
+    ap.add_argument("--case", default="D-B03", help="over-limit: an above-limit case never credited (default D-B03)")
     a = ap.parse_args()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     d = Demo(run_id)
@@ -233,7 +238,7 @@ def main() -> int:
         elif name == "injection":
             results[name] = d.injection()
         else:
-            results[name] = d.over_limit(reject=a.reject)
+            results[name] = d.over_limit(reject=a.reject, case_id=a.case)
         (d.out / f"{name}.json").write_text(json.dumps(results[name], indent=2) + "\n")
     (d.out / "report.md").write_text("\n".join(d.lines) + "\n")
     print(f"runs/demos/{run_id}/  ·  walkthrough of any dispute above: python scripts/walkthrough.py --session <id>")
