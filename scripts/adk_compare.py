@@ -89,17 +89,27 @@ async def adk_one(app, d, stripe_ids: dict) -> dict:
 async def run_adk(app, disputes, use_stripe: bool) -> dict:
     maps = {t: json.loads((ROOT / f"data/stripe/{t}_map.json").read_text()) for t in POL} if use_stripe else {}
     out = {}
-    sem = asyncio.Semaphore(4)
+    # Agent Runtime limits queries per minute per region (each dispute is three: create session, query, delete).
+    # The first run (20261228T051810Z) sent four at a time and five disputes got 429 RESOURCE_EXHAUSTED before
+    # reaching the model; so two at a time, and a quota refusal waits and retries (it is not an agent error).
+    sem = asyncio.Semaphore(2)
 
     async def one(did, d):
         async with sem:
-            for attempt in range(2):
+            for attempt in range(6):
                 try:
                     out[did] = await adk_one(app, d, maps.get(d["tenant"], {}))
                     break
                 except Exception as e:                       # record, do not hide
                     out[did] = {"error": repr(e)[:300], "analysis": None, "tokens": {}, "tool_calls": 0,
-                                "elapsed_s": None, "cost": 0}
+                                "elapsed_s": None, "cost": 0, "quota_retries": attempt}
+                    if "429" not in repr(e) and "RESOURCE_EXHAUSTED" not in repr(e):
+                        if attempt >= 1:
+                            break
+                        continue
+                    wait = 20 * (attempt + 1)
+                    print(f"  ADK {did}: quota limit, retrying in {wait}s", flush=True)
+                    await asyncio.sleep(wait)
             print(f"  ADK {did}: {'ok' if out[did].get('analysis') else 'no analysis'} "
                   f"{out[did].get('elapsed_s')}s", flush=True)
     await asyncio.gather(*(one(k, d) for k, d in disputes.items()))

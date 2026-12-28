@@ -45,4 +45,4 @@ source .venv-adk/bin/activate
 cd adk
 adk deploy agent_engine --project "$PROJECT" --region "$REGION" --display_name bda-billing-analyst \
   --description "Billing Analyst (ADK) for the Area 6 platform comparison" --service_account "$SA" \
-  --update_if_exists --trace_to_cloud billing_analyst
+  --update_if_exists --otel_to_cloud billing_analyst
