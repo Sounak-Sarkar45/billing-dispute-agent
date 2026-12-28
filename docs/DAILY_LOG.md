@@ -160,3 +160,51 @@ Entries for 12 to 14 December were compiled on 15 December 2026 from the build l
 - Check the outcome after asynchronous work completes, not right after the request returns.
 - When code changes what is true for a customer after the agent has written its reply, the code must write the message.
 - Look at the product as the customer sees it: the rejected customer's silence only showed up in the screenshots.
+
+---
+
+## Thursday 24 December 2026
+
+**Update**
+- Published the repository on GitHub (Sounak-Sarkar45/billing-dispute-agent) after scanning the whole git history for secrets: none committed; `.env`, the front-end credentials and the MCP tokens stay git-ignored.
+- Wrote the README: setup on macOS and on Windows through WSL, where each secret goes, run commands and the project layout.
+- Committed the full set of 49 live-service screenshots for Area 5.
+- Drafted the progress update to the manager, with the repository link.
+
+**Learning log**
+- Scan the history, not just the working tree, before making a repository public: a secret deleted in a later commit is still in the history.
+- A setup guide is only proven on a clean machine; Windows needed WSL steps the Mac never showed.
+
+---
+
+## Saturday 26 December 2026
+
+**Update**
+- Area 6 cost: built `scripts/cost_report.py`, which recomputes cost per dispute exactly from recorded tokens and session time (the platform's own figure is rounded to whole cents). Baseline USD 0.0265 per dispute.
+- Six agent versions measured in one day (v8 to v13), with six-dispute pilots before each full run. The final run: USD 0.0146 per dispute, −44.8% against a 40% target, 20/20 correct, 3/3 attacks handled, median 73 s instead of 123 s.
+- Area 6 security: the database now refuses any credit above a tenant's approval limit unless a matching approval exists (trigger, fail closed, startup check), with 17 tests that also prove the application cannot switch it off.
+- Built the Billing Analyst on Google ADK, with tenant isolation through Secret Manager, plus deploy, comparison and teardown scripts.
+- Found and fixed an engine gap: refunds and credit notes already on an invoice were invisible to the agents (money was never at risk: idempotency and the pre-payment check held across every rerun).
+- Ran the live red-team (13/13 bypass attempts held) and the Stripe audit (0 breaches in 13 credits and refunds).
+
+**Learning log**
+- Most of the cost was hidden thinking, not visible output: about three quarters of output tokens. Effort per role cut it without losing accuracy.
+- Cutting output can raise cost: v8's slimmer outputs dropped fields the grader checks, revision rounds rose from 24 to 33, and the run cost more.
+- The outcome grader works with the coordinator's tools: removing the coordinator's file reader blinded the grader, and it failed every dispute unseen.
+- An instruction attached to a resource overrides the prompt: the policy store's "Read before deciding any credit" caused 110 wasted reads until it was changed.
+- Read the event stream before changing anything: every fix today came from a cause found in the recorded threads, not a guess.
+
+---
+
+## Monday 28 December 2026
+
+**Update**
+- Area 6 finished: ADK comparison on all 20 disputes, 20/20 correct (USD 0.00246 per analysis against 0.00159 on Managed Agents, 4.8 s against 8.6 s); the ADK agent deleted afterwards. Area 6 document written (markdown and Word).
+- Area 7: built the event-by-event walkthrough generator (every model request of every agent, with tokens and cost, reconciled with the session's own usage; 20 tests) and the three live failure demos.
+- Rehearsed all three demos live, all held: cross-tenant access refused, two prompt injections decided on the facts with no credit, and an above-limit credit paid only after the Slack approval.
+- Built the leadership pitch (11 slides: problem, what runs, proof, cost, proposed pricing, tenant savings, platform choice, production steps, the ask) and the Area 7 document.
+
+**Learning log**
+- A quota error is not an agent error: the first ADK run lost five disputes to Agent Runtime's requests-per-minute limit before they reached the model. Pace the calls and retry on 429.
+- A live demo changes the data it runs on: approving the over-limit card credited that case, so the demo now uses a case that has never been credited.
+- Secrets created in one environment must be carried deliberately to the next: the MCP tokens existed only in the cloud workspace until the ADK deploy needed them on the Mac.
