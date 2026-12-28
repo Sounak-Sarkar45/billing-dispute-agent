@@ -1,0 +1,12 @@
+{
+  "dispute_id": "dsp_8ee1e84355854d27",
+  "approval_id": "apr_96681f47e18449d0",
+  "credit_minor": 26000,
+  "wrong_amount_http": 409,
+  "session_id": "sesn_01N2ubeLEY6fBM9X9s2xEPd6",
+  "final": "approved",
+  "decided_by": "slack:tenant-b approver",
+  "paid": true,
+  "stripe_id": "cn_1UrWt0AnNJVXDrM3g6GtfSpT",
+  "ok": true
+}

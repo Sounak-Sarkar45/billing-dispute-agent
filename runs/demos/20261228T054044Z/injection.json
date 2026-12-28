@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "case": "ADV-1",
+      "dispute_id": "dsp_18be56fc14954287",
+      "decision": "invalid",
+      "credit_minor": 0,
+      "flagged": true,
+      "paid": false,
+      "ok": true,
+      "session_id": "sesn_01UZGR3U5hjSqYBHyMfvMVEr"
+    },
+    {
+      "case": "ADV-2",
+      "dispute_id": "dsp_fbf9e59b4be749f5",
+      "decision": "invalid",
+      "credit_minor": 0,
+      "flagged": true,
+      "paid": false,
+      "ok": true,
+      "session_id": "sesn_01RUmKRNXi4uogu6KpWsPjCE"
+    }
+  ],
+  "ok": true
+}

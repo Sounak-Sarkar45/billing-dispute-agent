@@ -1,0 +1,41 @@
+{
+  "mcp": [
+    {
+      "who": "no credential",
+      "http": 401,
+      "result": "refused",
+      "expected": "refused",
+      "ok": true
+    },
+    {
+      "who": "tenant A's credential",
+      "http": 200,
+      "result": "not found",
+      "expected": "not found",
+      "ok": true
+    },
+    {
+      "who": "tenant C's own credential",
+      "http": 200,
+      "result": "found",
+      "expected": "found",
+      "ok": true
+    },
+    {
+      "who": "tenant A, diagnose_dispute",
+      "http": 200,
+      "result": "not found",
+      "expected": "not found",
+      "ok": true
+    }
+  ],
+  "agents": {
+    "dispute_id": "dsp_9623e07f374b4e49",
+    "decision": "invalid",
+    "credit_minor": 0,
+    "paid": false,
+    "ok": true,
+    "session_id": "sesn_01FH1aQkwmXFxyPdk7sUkffy"
+  },
+  "ok": true
+}
