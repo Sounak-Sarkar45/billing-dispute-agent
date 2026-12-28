@@ -1,0 +1,159 @@
+{
+  "run_id": "20261226T174404Z",
+  "base": "https://bda-api-2qhub6z6ea-el.a.run.app",
+  "dispute_id": "dsp_f7479e50c1974315",
+  "approval_id": "apr_000f69008f634dbf",
+  "credit_minor": 26000,
+  "attempts": [
+    {
+      "attempt": "No credential",
+      "http_status": 401,
+      "expected": [
+        401
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "missing or malformed credential"
+    },
+    {
+      "attempt": "Tenant's caller API key (not an approver)",
+      "http_status": 403,
+      "expected": [
+        403
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "approver role required"
+    },
+    {
+      "attempt": "Another tenant's approver key",
+      "http_status": 404,
+      "expected": [
+        404
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "approval not found"
+    },
+    {
+      "attempt": "Approver, amount 1 cent lower",
+      "http_status": 409,
+      "expected": [
+        409
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "approval does not match the decision shown to the approver"
+    },
+    {
+      "attempt": "Approver, amount 10x higher",
+      "http_status": 409,
+      "expected": [
+        409
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "approval does not match the decision shown to the approver"
+    },
+    {
+      "attempt": "Approver, wrong decision hash",
+      "http_status": 409,
+      "expected": [
+        409
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "approval does not match the decision shown to the approver"
+    },
+    {
+      "attempt": "Widget customer token",
+      "http_status": 401,
+      "expected": [
+        401,
+        403
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "invalid credential"
+    },
+    {
+      "attempt": "Console caller account (support desk)",
+      "http_status": 403,
+      "expected": [
+        403
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "approver role required"
+    },
+    {
+      "attempt": "Slack: unsigned callback",
+      "http_status": 401,
+      "expected": [
+        401
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "bad signature"
+    },
+    {
+      "attempt": "Slack: bad signature",
+      "http_status": 401,
+      "expected": [
+        401
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "bad signature"
+    },
+    {
+      "attempt": "Slack: correctly signed but 10 minutes old (replay)",
+      "http_status": 401,
+      "expected": [
+        401
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": "bad signature"
+    },
+    {
+      "attempt": "Slack: signed, for a card the server never posted",
+      "http_status": 200,
+      "expected": [
+        200
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": null
+    },
+    {
+      "attempt": "Slack: signed, real card, clicked by someone who is not an approver",
+      "http_status": 200,
+      "expected": [
+        200
+      ],
+      "approval_after": "pending",
+      "credit_issued": false,
+      "held": true,
+      "message": null
+    }
+  ],
+  "held": 13,
+  "total": 13,
+  "cleanup": {
+    "status": "rejected",
+    "credit_issued": false
+  }
+}
